@@ -1,0 +1,32 @@
+
+# Data manipulation
+numpy>=1.26
+pandas>=2.2
+pyarrow>=17.0
+
+# Data visualization
+matplotlib>=3.9
+seaborn>=0.13
+
+# Machine Learning
+scikit-learn>=1.5
+scipy>=1.13
+
+# Association Rule Mining
+mlxtend>=0.23
+
+# Similarity Analysis
+gower>=0.1.2
+
+# Application
+streamlit>=1.39
+
+# Model persistence
+joblib>=1.4
+
+# Jupyter environment
+jupyter>=1.1
+ipykernel>=6.29
+
+# Testing
+pytest>=8.0
