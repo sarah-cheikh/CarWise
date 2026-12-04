@@ -20,6 +20,8 @@ env/
 data/raw/*
 data/interim/*
 data/processed/*
+!data/raw/*.parquet
+!data/processed/*.parquet
 !data/README.md
 
 # Trained models
