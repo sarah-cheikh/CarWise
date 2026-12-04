@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from src.data.clean_and_normalize import clean_and_normalize
 from src.data.splits import assert_no_group_overlap, grouped_train_cal_test_split
@@ -12,6 +13,7 @@ from src.evaluation.metrics import (
     compute_regression_metrics,
     estimate_oof_smearing_factor,
     evaluate_segments,
+    get_top_makes,
 )
 from src.features.build_features import CarWiseFeatureBuilder
 from src.models.baselines import (
@@ -155,7 +157,97 @@ def test_models_oof_smearing_and_segment_eval_end_to_end() -> None:
     lo_log, hi_log, _, _ = conf.predict_intervals(pred_te)
 
     # min_n=5 verifies segment evaluation structure while min_n=500 filters small synthetic slices.
-    seg_small = evaluate_segments(test_df, y_te, pred_te, lo_log=lo_log, hi_log=hi_log, min_n=5)
+    top_makes_train = get_top_makes(train_df, top_n=15)
+    seg_small = evaluate_segments(
+        test_df, y_te, pred_te, lo_log=lo_log, hi_log=hi_log, min_n=5, top_makes=top_makes_train
+    )
     assert not seg_small.empty and "coverage_90" in seg_small.columns
-    seg_strict = evaluate_segments(test_df, y_te, pred_te, lo_log=lo_log, hi_log=hi_log, min_n=500)
+    assert "diagnostic_scope" in seg_small.columns
+    pb_rows = seg_small[seg_small["dimension"] == "price_band"]
+    if not pb_rows.empty:
+        assert set(pb_rows["diagnostic_scope"]) == {"retrospective_actual_price"}
+    seg_strict = evaluate_segments(
+        test_df, y_te, pred_te, lo_log=lo_log, hi_log=hi_log, min_n=500, top_makes=top_makes_train
+    )
     assert seg_strict.empty
+
+
+def test_grouped_split_treats_missing_group_ids_as_independent_singletons() -> None:
+    df = pd.DataFrame(
+        {
+            "listing_group_id": [None, np.nan, None, np.nan, None, np.nan, "g1", "g1", "g2", "g3"] * 3,
+            "val": np.arange(30),
+        }
+    )
+    train_df, cal_df, test_df = grouped_train_cal_test_split(
+        df, group_col="listing_group_id", train_size=0.70, cal_size=0.15, test_size=0.15, random_state=42
+    )
+    assert len(train_df) + len(cal_df) + len(test_df) == len(df)
+    # Missing rows are not grouped together into one split; they appear in multiple splits.
+    assert train_df["listing_group_id"].isna().sum() > 0
+    assert (cal_df["listing_group_id"].isna().sum() + test_df["listing_group_id"].isna().sum()) > 0
+    # Overlap assertion treats missing entries as singletons and passes.
+    assert_no_group_overlap(train_df, cal_df, test_df, group_col="listing_group_id")
+
+    # Named group overlap must still fail.
+    some_train_group = train_df["listing_group_id"].dropna().iloc[0]
+    bad_cal = pd.concat([cal_df, train_df[train_df["listing_group_id"] == some_train_group].head(1)])
+    with pytest.raises(AssertionError, match="Group overlap"):
+        assert_no_group_overlap(train_df, bad_cal, test_df, group_col="listing_group_id")
+
+
+def test_evaluate_segments_uses_training_top_makes_and_marks_retrospective_price_band() -> None:
+    train_df = pd.DataFrame({"make_clean": ["VW"] * 10 + ["BMW"] * 8 + ["Audi"] * 2})
+    top_makes = get_top_makes(train_df, top_n=2)
+    assert top_makes == ["VW", "BMW"]
+
+    test_df = pd.DataFrame(
+        {
+            "make_clean": ["Audi"] * 6 + ["VW"] * 6,
+            "mileage_km": [50.0] * 6 + [50_000.0] * 6,
+            "reg_year": [2025] * 6 + [2020] * 6,
+            "fuel_std": ["petrol"] * 12,
+            "seller_country": ["DE"] * 12,
+            "source_site": ["autoscout"] * 12,
+        }
+    )
+    y_true = np.full(12, np.log(20_000.0))
+    y_pred = np.full(12, np.log(20_000.0))
+
+    seg_df = evaluate_segments(test_df, y_true, y_pred, min_n=5, top_makes=top_makes)
+    top_make_segs = set(seg_df.loc[seg_df["dimension"] == "top_make", "segment"])
+    assert top_make_segs == {"VW"}  # Audi is excluded despite being tied in test_df
+
+    pb_scopes = set(seg_df.loc[seg_df["dimension"] == "price_band", "diagnostic_scope"])
+    assert pb_scopes == {"retrospective_actual_price"}
+    non_pb_scopes = set(seg_df.loc[seg_df["dimension"] != "price_band", "diagnostic_scope"])
+    assert non_pb_scopes == {"ex_ante_feature"}
+
+
+def test_conformal_validation_and_failed_refit_resets_state() -> None:
+    conf = SplitConformalRegressor(alpha=0.10)
+    with pytest.raises(ValueError, match="non-empty"):
+        conf.fit(np.array([]), np.array([]))
+    with pytest.raises(ValueError, match="equal length"):
+        conf.fit(np.array([1.0, 2.0]), np.array([1.0]))
+    with pytest.raises(ValueError, match="finite"):
+        conf.fit(np.array([1.0, np.nan]), np.array([1.0, 1.0]))
+
+    # Valid fit first
+    conf.fit(np.array([10.0, 10.2, 9.8, 10.1]), np.array([10.0, 10.0, 10.0, 10.0]))
+    assert np.isfinite(conf.q_hat_)
+
+    # Failed refit must invalidate old q_hat_
+    with pytest.raises(ValueError, match="finite"):
+        conf.fit(np.array([10.0, np.inf]), np.array([10.0, 10.0]))
+    assert np.isnan(conf.q_hat_)
+    assert conf.n_cal_ == 0
+    with pytest.raises(RuntimeError, match="fitted"):
+        conf.predict_intervals(np.array([10.0]))
+
+    # Re-fit cleanly and validate predict_intervals / evaluate input checks
+    conf.fit(np.array([10.0, 10.1, 9.9]), np.array([10.0, 10.0, 10.0]))
+    with pytest.raises(ValueError, match="finite"):
+        conf.predict_intervals(np.array([10.0, np.nan]))
+    with pytest.raises(ValueError, match="equal length"):
+        conf.evaluate(np.array([10.0, 10.1]), np.array([10.0]))

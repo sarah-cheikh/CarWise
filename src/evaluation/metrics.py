@@ -1,7 +1,17 @@
-"""Evaluation metrics, out-of-fold Duan smearing, and segment diagnostics."""
+"""Evaluation metrics, out-of-fold Duan smearing, and segment diagnostics.
+
+Methodological notes:
+1. Exponentiated log predictions `exp(pred_log)` estimate the conditional median
+   EUR price under a symmetric/zero-median log-error interpretation.
+2. Out-of-fold Duan smearing `exp(pred_log) * mean(exp(residuals))` estimates the
+   conditional mean EUR price on the original EUR scale.
+3. Segment evaluation by actual-price band (`price_band` built from `exp(y_log_true)`)
+   is a retrospective diagnostic only; realized price is unknown at inference time.
+"""
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Callable
 
 import numpy as np
@@ -16,12 +26,21 @@ def compute_regression_metrics(
     y_log_pred: np.ndarray,
     smearing_factor: float = 1.0,
 ) -> dict[str, float]:
-    """Compute log-space and EUR-space metrics (median and smearing-mean EUR)."""
+    """Compute log-space and EUR-space metrics.
+
+    Distinguishes two EUR-scale point estimates:
+    - Median EUR estimate (`exp(y_log_pred)` under log-error symmetry):
+      evaluated by `MdAE_eur`, `MAE_eur`, `RMSE_eur`, `MAPE_pct`, `MdAPE_pct`.
+    - Smearing-corrected mean EUR estimate (`exp(y_log_pred) * smearing_factor`):
+      evaluated by `MAE_eur_smear`, `RMSE_eur_smear`, `MdAE_eur_smear`.
+    """
     yt = np.asarray(y_log_true, dtype=np.float64)
     yp = np.asarray(y_log_pred, dtype=np.float64)
 
     eur_true = np.exp(yt)
+    # Conditional median EUR estimate under log-error interpretation
     eur_med = np.exp(yp)
+    # Duan smearing-corrected conditional mean EUR estimate
     eur_smear = eur_med * float(smearing_factor)
 
     abs_err_med = np.abs(eur_true - eur_med)
@@ -70,6 +89,15 @@ def estimate_oof_smearing_factor(
     return float(np.mean(np.exp(residuals)))
 
 
+def get_top_makes(
+    df_train: pd.DataFrame,
+    top_n: int = 15,
+    make_col: str = "make_clean",
+) -> list[str]:
+    """Return the top-N most frequent makes from training data."""
+    return df_train[make_col].dropna().value_counts().head(top_n).index.tolist()
+
+
 def evaluate_segments(
     df_test: pd.DataFrame,
     y_log_true: np.ndarray,
@@ -77,8 +105,16 @@ def evaluate_segments(
     lo_log: np.ndarray | None = None,
     hi_log: np.ndarray | None = None,
     min_n: int = 500,
+    top_makes: Iterable[str] | None = None,
 ) -> pd.DataFrame:
-    """Compute segment-level accuracy and conformal coverage for segments with n >= min_n."""
+    """Compute segment-level accuracy and conformal coverage for segments with n >= min_n.
+
+    `top_makes` should be determined from training data (e.g. via `get_top_makes(train_df)`)
+    so test-set evaluation does not leak test make frequencies.
+    `price_band` is binned on realized `exp(y_log_true)` and is explicitly marked as a
+    retrospective diagnostic (`diagnostic_scope="retrospective_actual_price"`).
+    EUR point errors (`MdAE_eur`, `MAE_eur`, `MdAPE_pct`) use median `exp(y_log_pred)`.
+    """
     yt = np.asarray(y_log_true, dtype=np.float64)
     yp = np.asarray(y_log_pred, dtype=np.float64)
     eur_true = np.exp(yt)
@@ -110,7 +146,11 @@ def evaluate_segments(
         labels=["0-100", "101-10k", "10k-30k", "30k-60k", "60k-100k", "100k-150k", "150k-200k", "200k-300k", ">300k"],
     ).astype(object).fillna("Missing").astype(str)
     work["fuel_std"] = df_test["fuel_std"].astype(object).fillna("Missing").astype(str)
-    top15_makes = set(df_test["make_clean"].value_counts().head(15).index.tolist())
+    top15_makes = (
+        set(top_makes)
+        if top_makes is not None
+        else set(df_test["make_clean"].value_counts().head(15).index.tolist())
+    )
     work["top_make"] = np.where(df_test["make_clean"].isin(top15_makes), df_test["make_clean"], "__OTHER__")
     work["seller_country"] = df_test["seller_country"].astype(object).fillna("Missing").astype(str)
     work["source_site"] = df_test["source_site"].astype(object).fillna("Missing").astype(str)
@@ -141,6 +181,9 @@ def evaluate_segments(
             ape = (abs_err / np.maximum(et_s, 1e-12)) * 100.0
             row = {
                 "dimension": dim,
+                "diagnostic_scope": (
+                    "retrospective_actual_price" if dim == "price_band" else "ex_ante_feature"
+                ),
                 "segment": str(seg_val),
                 "n_test": int(n_seg),
                 "MAE_log": float(mean_absolute_error(yt_s, yp_s)),

@@ -21,6 +21,7 @@ from src.evaluation.metrics import (
     compute_regression_metrics,
     estimate_oof_smearing_factor,
     evaluate_segments,
+    get_top_makes,
 )
 from src.features.build_features import CarWiseFeatureBuilder
 from src.models.baselines import (
@@ -241,8 +242,15 @@ def run_module1(output_root: str | Path = ".") -> dict[str, object]:
     # 6. Segment evaluation for primary model on test_filt
     assert primary_hgbr_preds_test is not None and primary_hgbr_conf is not None
     lo_log, hi_log, _, _ = primary_hgbr_conf.predict_intervals(primary_hgbr_preds_test)
+    top_makes_train = get_top_makes(train_filt, top_n=15)
     seg_df = evaluate_segments(
-        test_filt, y_te, primary_hgbr_preds_test, lo_log=lo_log, hi_log=hi_log, min_n=500
+        test_filt,
+        y_te,
+        primary_hgbr_preds_test,
+        lo_log=lo_log,
+        hi_log=hi_log,
+        min_n=500,
+        top_makes=top_makes_train,
     )
 
     # Save artifacts
@@ -283,7 +291,7 @@ def run_module1(output_root: str | Path = ".") -> dict[str, object]:
     axes[1].bar(pb_seg["segment"], pb_seg["coverage_90"] * 100.0, color="#1b9e77")
     axes[1].axhline(90.0, color="#d95f02", linestyle="--", linewidth=1.5, label="90% Target")
     axes[1].set_ylim(75, 100)
-    axes[1].set_title("HistGBR_Primary: 90% Conformal Coverage by Price Band")
+    axes[1].set_title("HistGBR_Primary: 90% Conformal Coverage by Actual Price Band (Retrospective)")
     axes[1].set_ylabel("Empirical Coverage (%)")
     axes[1].legend()
 

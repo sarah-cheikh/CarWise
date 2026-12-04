@@ -1,10 +1,26 @@
-"""Split conformal prediction for log-price regression with EUR intervals."""
+"""Split conformal prediction for log-price regression with EUR intervals.
+
+Methodological note:
+Standard split conformal prediction guarantees marginal finite-sample coverage
+(`>= 1 - alpha`) under exchangeability of calibration and test observations. It does
+NOT guarantee subgroup-specific (conditional) coverage across individual segments.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
 import numpy as np
+
+
+def _validate_1d_finite(arr: np.ndarray, name: str) -> np.ndarray:
+    """Validate that an array is 1D, non-empty, and contains only finite floats."""
+    out = np.asarray(arr, dtype=np.float64)
+    if out.ndim != 1 or len(out) == 0:
+        raise ValueError(f"{name} must be a non-empty 1D array.")
+    if not np.all(np.isfinite(out)):
+        raise ValueError(f"{name} must contain only finite values.")
+    return out
 
 
 @dataclass
@@ -14,6 +30,7 @@ class SplitConformalRegressor:
     Computes symmetric nonconformity residuals `s_i = |y_cal - pred_cal|` in
     `log_price` space and back-transforms endpoints to EUR, yielding naturally
     multiplicative prediction intervals whose width scales with vehicle value.
+    Guarantees marginal coverage under exchangeability, not subgroup coverage.
     """
 
     alpha: float = 0.10
@@ -22,12 +39,16 @@ class SplitConformalRegressor:
 
     def fit(self, y_log_cal: np.ndarray, pred_log_cal: np.ndarray) -> "SplitConformalRegressor":
         """Calibrate the finite-sample conformal quantile from calibration residuals."""
-        if not 0.0 < self.alpha < 1.0:
+        # Reset state first so a failed refit cannot leave an old quantile usable.
+        self.q_hat_ = np.nan
+        self.n_cal_ = 0
+
+        if not np.isfinite(self.alpha) or not 0.0 < self.alpha < 1.0:
             raise ValueError(f"alpha must lie in (0, 1), got {self.alpha}")
-        y_arr = np.asarray(y_log_cal, dtype=np.float64)
-        p_arr = np.asarray(pred_log_cal, dtype=np.float64)
-        if len(y_arr) != len(p_arr) or len(y_arr) == 0:
-            raise ValueError("Calibration targets and predictions must be non-empty and equal length.")
+        y_arr = _validate_1d_finite(y_log_cal, "y_log_cal")
+        p_arr = _validate_1d_finite(pred_log_cal, "pred_log_cal")
+        if len(y_arr) != len(p_arr):
+            raise ValueError("Calibration targets and predictions must have equal length.")
 
         scores = np.abs(y_arr - p_arr)
         n = len(scores)
@@ -40,9 +61,9 @@ class SplitConformalRegressor:
         self, pred_log: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """Return `(lo_log, hi_log, lo_eur, hi_eur)` for log-space point predictions."""
-        if np.isnan(self.q_hat_):
+        if not np.isfinite(self.q_hat_):
             raise RuntimeError("SplitConformalRegressor must be fitted before predict_intervals().")
-        p_arr = np.asarray(pred_log, dtype=np.float64)
+        p_arr = _validate_1d_finite(pred_log, "pred_log")
         lo_log = p_arr - self.q_hat_
         hi_log = p_arr + self.q_hat_
         return lo_log, hi_log, np.exp(lo_log), np.exp(hi_log)
@@ -51,8 +72,10 @@ class SplitConformalRegressor:
         self, y_log_test: np.ndarray, pred_log_test: np.ndarray
     ) -> dict[str, float]:
         """Evaluate empirical coverage and EUR/relative interval widths on a test set."""
-        y_arr = np.asarray(y_log_test, dtype=np.float64)
-        p_arr = np.asarray(pred_log_test, dtype=np.float64)
+        y_arr = _validate_1d_finite(y_log_test, "y_log_test")
+        p_arr = _validate_1d_finite(pred_log_test, "pred_log_test")
+        if len(y_arr) != len(p_arr):
+            raise ValueError("Test targets and predictions must have equal length.")
         lo_log, hi_log, lo_eur, hi_eur = self.predict_intervals(p_arr)
 
         covered = (y_arr >= lo_log) & (y_arr <= hi_log)
