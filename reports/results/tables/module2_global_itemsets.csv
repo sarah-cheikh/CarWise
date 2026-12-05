@@ -1,0 +1,1388 @@
+scope,itemset,length,support
+global,transmission_std=automatic,1,0.6708290282482705
+global,seller_country=DE,1,0.47296304925667904
+global,fuel_std=petrol,1,0.44696724801071525
+global,price_band=20k-35k,1,0.33296107308540107
+global,price_band=10k-20k,1,0.31783726351512076
+global,transmission_std=manual,1,0.31249184219418447
+global,fuel_std=diesel,1,0.30480002244540216
+global,body_type_std=suv_offroad,1,0.2760003757165146
+global,age_band=0-1,1,0.2593352745353253
+global,power_band=126-150,1,0.23848605762369063
+global,age_band=2-3,1,0.21676464166037424
+global,mileage_band=60k-100k,1,0.21035428359521668
+global,age_band=4-5,1,0.19432167920884838
+global,make_item=other_make,1,0.1915190535847381
+global,power_band=101-125,1,0.18652556153150834
+global,age_band=8+,1,0.1847714045576365
+global,price_band=35k-60k,1,0.1807678279315952
+global,mileage_band=30k-60k,1,0.17587497423048257
+global,mileage_band=10k-30k,1,0.1665705011301992
+global,power_band=151-200,1,0.16399049973956015
+global,mileage_band=100k-150k,1,0.1530562952643861
+global,seller_country=NL,1,0.15185351447423476
+global,age_band=6-7,1,0.14480700003781563
+global,fuel_std=hybrid,1,0.14232702706988692
+global,power_band=201-300,1,0.1342857177710252
+global,make_item=volkswagen,1,0.13117446786708906
+global,seller_country=IT,1,0.12966916209117957
+global,body_type_std=sedan,1,0.12042873157860709
+global,mileage_band=101-10k,1,0.11812258849160798
+global,make_item=mercedes-benz,1,0.1149857215525875
+global,power_band=<=100,1,0.11227092576305218
+global,body_type_std=estate,1,0.10562879452332187
+global,mileage_band=>150k,1,0.09687630753616576
+global,power_band=>300,1,0.0959815410964335
+global,price_band=<10k,1,0.09137718400472329
+global,make_item=bmw,1,0.0801343552497234
+global,mileage_band=0-100,1,0.07677730379485878
+global,body_type_std=small_hatchback,1,0.07568004079207873
+global,seller_country=AT,1,0.07477124597599073
+global,make_item=ford,1,0.07323056429448856
+global,make_item=audi,1,0.060703834138236844
+global,make_item=opel,1,0.05475824228103839
+global,price_band=60k-100k,1,0.053332837257415826
+global,fuel_std=electric,1,0.0532755038931794
+global,body_type_std=van_minibus,1,0.05084066570135173
+global,seller_country=BE,1,0.047340890765302825
+global,make_item=peugeot,1,0.046822450769547934
+global,seller_country=CH,1,0.04423025079077347
+global,make_item=renault,1,0.04347576811459842
+global,seller_country=ES,1,0.04138493010818928
+global,make_item=skoda,1,0.04010346842456454
+global,seller_country=FR,1,0.03430974898965194
+global,make_item=fiat,1,0.033996855203978694
+global,make_item=hyundai,1,0.02720224161255576
+global,make_item=toyota,1,0.026317843972738595
+global,make_item=kia,1,0.026247092161553222
+global,body_type_std=other,1,0.024957091466233698
+global,make_item=citroen,1,0.024112949167263382
+global,make_item=seat,1,0.02384641001650469
+global,price_band=>=100k,1,0.023723814205743828
+global,fuel_std=plug_in_hybrid,1,0.021226763214425563
+global,body_type_std=coupe_sports,1,0.020088025011985113
+global,seller_country=DE & transmission_std=automatic,2,0.3409474887376535
+global,price_band=20k-35k & transmission_std=automatic,2,0.27421816198993126
+global,fuel_std=petrol & transmission_std=automatic,2,0.25357327142956476
+global,fuel_std=petrol & seller_country=DE,2,0.23839761785970892
+global,age_band=0-1 & transmission_std=automatic,2,0.21637184712241406
+global,body_type_std=suv_offroad & transmission_std=automatic,2,0.21161622753782477
+global,fuel_std=diesel & transmission_std=automatic,2,0.19562326856289652
+global,fuel_std=petrol & transmission_std=manual,2,0.18936661270824515
+global,price_band=10k-20k & transmission_std=manual,2,0.17356517156704282
+global,fuel_std=petrol & price_band=10k-20k,2,0.17100834749386107
+global,price_band=35k-60k & transmission_std=automatic,2,0.170142247736247
+global,price_band=20k-35k & seller_country=DE,2,0.1697335950337108
+global,power_band=126-150 & transmission_std=automatic,2,0.167734856367724
+global,age_band=2-3 & transmission_std=automatic,2,0.15887319201675598
+global,fuel_std=diesel & seller_country=DE,2,0.1526787489615952
+global,body_type_std=suv_offroad & seller_country=DE,2,0.14676609329236234
+global,power_band=151-200 & transmission_std=automatic,2,0.14593109993449357
+global,make_item=other_make & transmission_std=automatic,2,0.14329132546199103
+global,fuel_std=petrol & price_band=20k-35k,2,0.14313213388682394
+global,price_band=10k-20k & seller_country=DE,2,0.14074243047109727
+global,price_band=10k-20k & transmission_std=automatic,2,0.13907061396713943
+global,age_band=0-1 & seller_country=DE,2,0.13681692480912258
+global,seller_country=DE & transmission_std=manual,2,0.12892748793254669
+global,power_band=201-300 & transmission_std=automatic,2,0.1288012325453452
+global,age_band=4-5 & transmission_std=automatic,2,0.12842429617196105
+global,mileage_band=60k-100k & transmission_std=automatic,2,0.12774300502459845
+global,power_band=126-150 & seller_country=DE,2,0.1271678415940139
+global,mileage_band=10k-30k & transmission_std=automatic,2,0.12710501886511655
+global,fuel_std=hybrid & transmission_std=automatic,2,0.12561069181852894
+global,body_type_std=suv_offroad & fuel_std=petrol,2,0.12252749866730425
+global,mileage_band=30k-60k & transmission_std=automatic,2,0.11625376478926329
+global,power_band=101-125 & transmission_std=manual,2,0.11607627533189309
+global,age_band=2-3 & seller_country=DE,2,0.11241059959720262
+global,fuel_std=petrol & power_band=126-150,2,0.10786723544616945
+global,power_band=126-150 & price_band=20k-35k,2,0.10722741949846724
+global,age_band=0-1 & fuel_std=petrol,2,0.10690598670109921
+global,body_type_std=suv_offroad & price_band=20k-35k,2,0.10645951837534323
+global,seller_country=NL & transmission_std=automatic,2,0.10509083678655032
+global,fuel_std=diesel & price_band=10k-20k,2,0.10473036850714898
+global,power_band=101-125 & price_band=10k-20k,2,0.10335375783606805
+global,fuel_std=petrol & mileage_band=60k-100k,2,0.10198873582371576
+global,make_item=mercedes-benz & transmission_std=automatic,2,0.10192286344778455
+global,fuel_std=diesel & transmission_std=manual,2,0.10107018213711945
+global,fuel_std=petrol & power_band=101-125,2,0.10018578449730228
+global,age_band=0-1 & mileage_band=101-10k,2,0.09952401109095634
+global,age_band=0-1 & price_band=20k-35k,2,0.09841698921766795
+global,age_band=0-1 & price_band=35k-60k,2,0.09768934343539079
+global,mileage_band=101-10k & transmission_std=automatic,2,0.09741060569649669
+global,fuel_std=diesel & power_band=126-150,2,0.09620843483575212
+global,age_band=2-3 & fuel_std=petrol,2,0.09592481766160385
+global,age_band=2-3 & price_band=20k-35k,2,0.09536673225440888
+global,age_band=8+ & transmission_std=manual,2,0.09477449080043476
+global,age_band=8+ & fuel_std=petrol,2,0.09442988068560945
+global,power_band=151-200 & seller_country=DE,2,0.09435546929798345
+global,mileage_band=10k-30k & seller_country=DE,2,0.09387240520782125
+global,price_band=35k-60k & seller_country=DE,2,0.09316610695478106
+global,fuel_std=diesel & price_band=20k-35k,2,0.09284589401622656
+global,fuel_std=petrol & mileage_band=30k-60k,2,0.09270744004088967
+global,power_band=>300 & transmission_std=automatic,2,0.09266047547656835
+global,mileage_band=60k-100k & seller_country=DE,2,0.09163396428497365
+global,power_band=<=100 & transmission_std=manual,2,0.08921376439890848
+global,make_item=other_make & seller_country=DE,2,0.08791400483308062
+global,mileage_band=100k-150k & transmission_std=automatic,2,0.08737726695512261
+global,make_item=volkswagen & transmission_std=automatic,2,0.08735835914351273
+global,mileage_band=60k-100k & price_band=10k-20k,2,0.08726625980309038
+global,power_band=126-150 & price_band=10k-20k,2,0.08703753627555147
+global,fuel_std=petrol & make_item=other_make,2,0.08677648648945371
+global,mileage_band=30k-60k & seller_country=DE,2,0.0864690820684414
+global,age_band=8+ & transmission_std=automatic,2,0.0853809680067629
+global,fuel_std=petrol & mileage_band=10k-30k,2,0.08520652819642655
+global,age_band=8+ & price_band=10k-20k,2,0.08427760570991513
+global,age_band=0-1 & body_type_std=suv_offroad,2,0.08409401695847722
+global,age_band=4-5 & seller_country=DE,2,0.0833242860471329
+global,power_band=101-125 & seller_country=DE,2,0.0818872923647817
+global,age_band=6-7 & transmission_std=automatic,2,0.08177872493037656
+global,age_band=8+ & fuel_std=diesel,2,0.08177140577749531
+global,body_type_std=suv_offroad & price_band=10k-20k,2,0.08021669571963741
+global,age_band=4-5 & price_band=10k-20k,2,0.08002334809769117
+global,body_type_std=suv_offroad & make_item=other_make,2,0.0790505106938923
+global,body_type_std=suv_offroad & power_band=126-150,2,0.07886936166008146
+global,mileage_band=60k-100k & transmission_std=manual,2,0.0787467658493206
+global,age_band=8+ & seller_country=DE,2,0.07855036858034051
+global,body_type_std=estate & transmission_std=automatic,2,0.07792397107958725
+global,age_band=4-5 & fuel_std=petrol,2,0.07783675117441907
+global,age_band=0-1 & mileage_band=10k-30k,2,0.07733355941383345
+global,price_band=<10k & transmission_std=manual,2,0.07663762996070834
+global,age_band=4-5 & price_band=20k-35k,2,0.07637170073935642
+global,power_band=201-300 & seller_country=DE,2,0.07593011184885462
+global,age_band=2-3 & mileage_band=30k-60k,2,0.07588436714334683
+global,fuel_std=petrol & power_band=<=100,2,0.07430830955625196
+global,fuel_std=diesel & mileage_band=100k-150k,2,0.07373436598448095
+global,make_item=bmw & transmission_std=automatic,2,0.07371118866702368
+global,fuel_std=petrol & seller_country=NL,2,0.07329033737635206
+global,age_band=6-7 & price_band=10k-20k,2,0.07328850758813175
+global,power_band=151-200 & price_band=20k-35k,2,0.07312687629533758
+global,age_band=0-1 & mileage_band=0-100,2,0.07283898961534192
+global,make_item=volkswagen & seller_country=DE,2,0.07281337258025757
+global,fuel_std=diesel & power_band=151-200,2,0.07270846472229305
+global,age_band=6-7 & fuel_std=petrol,2,0.07186981178798366
+global,age_band=4-5 & mileage_band=60k-100k,2,0.07133490369824597
+global,mileage_band=100k-150k & price_band=10k-20k,2,0.07075730055003433
+global,mileage_band=60k-100k & price_band=20k-35k,2,0.07037975424724342
+global,body_type_std=sedan & transmission_std=automatic,2,0.06951670413666322
+global,mileage_band=101-10k & seller_country=DE,2,0.06886712931845268
+global,power_band=101-125 & transmission_std=automatic,2,0.06784854720914602
+global,mileage_band=30k-60k & price_band=20k-35k,2,0.06755212151745557
+global,fuel_std=diesel & mileage_band=>150k,2,0.06739780937754264
+global,body_type_std=sedan & fuel_std=petrol,2,0.06730327031949322
+global,body_type_std=suv_offroad & fuel_std=diesel,2,0.06636519889188025
+global,power_band=126-150 & transmission_std=manual,2,0.0663231137628131
+global,fuel_std=diesel & mileage_band=60k-100k,2,0.06623772364586522
+global,age_band=2-3 & body_type_std=suv_offroad,2,0.06603217743578359
+global,make_item=other_make & price_band=20k-35k,2,0.06580711348468528
+global,age_band=2-3 & mileage_band=10k-30k,2,0.06474705617571823
+global,body_type_std=estate & seller_country=DE,2,0.06457566601241573
+global,age_band=0-1 & power_band=126-150,2,0.06418836083911648
+global,body_type_std=sedan & seller_country=DE,2,0.06372298470175063
+global,fuel_std=petrol & make_item=volkswagen,2,0.06320393477658896
+global,mileage_band=10k-30k & price_band=20k-35k,2,0.06258485642871695
+global,fuel_std=hybrid & price_band=20k-35k,2,0.062461040759142536
+global,age_band=8+ & price_band=<10k,2,0.06244457266515974
+global,age_band=4-5 & transmission_std=manual,2,0.06239760810083841
+global,seller_country=IT & transmission_std=manual,2,0.06223780659626455
+global,body_type_std=suv_offroad & transmission_std=manual,2,0.06202738095092874
+global,mileage_band=100k-150k & transmission_std=manual,2,0.06202433130389489
+global,age_band=8+ & mileage_band=100k-150k,2,0.06195662913974337
+global,age_band=6-7 & seller_country=DE,2,0.06186087022288041
+global,mileage_band=30k-60k & price_band=10k-20k,2,0.061777919823559624
+global,fuel_std=diesel & power_band=101-125,2,0.06130522453331252
+global,age_band=2-3 & price_band=10k-20k,2,0.06000546496748466
+global,age_band=4-5 & fuel_std=diesel,2,0.059979847932400306
+global,mileage_band=100k-150k & seller_country=DE,2,0.059829195368928
+global,mileage_band=0-100 & transmission_std=automatic,2,0.059796259180962395
+global,age_band=6-7 & transmission_std=manual,2,0.0596413371116427
+global,body_type_std=suv_offroad & price_band=35k-60k,2,0.05948336539528915
+global,fuel_std=petrol & mileage_band=100k-150k,2,0.059424202242832416
+global,make_item=mercedes-benz & seller_country=DE,2,0.05882342177716351
+global,price_band=10k-20k & seller_country=IT,2,0.05861421599064124
+global,power_band=<=100 & price_band=10k-20k,2,0.058361095286831505
+global,age_band=8+ & mileage_band=>150k,2,0.058297052699120604
+global,age_band=2-3 & power_band=126-150,2,0.05769322258641785
+global,body_type_std=suv_offroad & mileage_band=60k-100k,2,0.05761271190472415
+global,body_type_std=small_hatchback & fuel_std=petrol,2,0.057436442306167484
+global,age_band=6-7 & fuel_std=diesel,2,0.057092442120748946
+global,mileage_band=30k-60k & transmission_std=manual,2,0.056994853415665674
+global,age_band=2-3 & fuel_std=diesel,2,0.05687835689897251
+global,fuel_std=diesel & price_band=35k-60k,2,0.05674356250007624
+global,power_band=201-300 & price_band=35k-60k,2,0.05643554814965716
+global,age_band=4-5 & body_type_std=suv_offroad,2,0.05591832801271581
+global,age_band=0-1 & fuel_std=hybrid,2,0.055898810271699156
+global,seller_country=IT & transmission_std=automatic,2,0.05580732086068359
+global,age_band=0-1 & make_item=other_make,2,0.055413306463909864
+global,fuel_std=diesel & seller_country=IT,2,0.055381590134757804
+global,age_band=4-5 & mileage_band=30k-60k,2,0.05487595865654509
+global,age_band=2-3 & transmission_std=manual,2,0.054624057811548894
+global,fuel_std=petrol & mileage_band=101-10k,2,0.05450451164782188
+global,mileage_band=>150k & transmission_std=automatic,2,0.05444473856595838
+global,fuel_std=diesel & make_item=mercedes-benz,2,0.05385554675901811
+global,body_type_std=suv_offroad & fuel_std=hybrid,2,0.05327123438733201
+global,make_item=volkswagen & price_band=20k-35k,2,0.05316327688233364
+global,power_band=101-125 & price_band=20k-35k,2,0.0529266242725067
+global,body_type_std=suv_offroad & mileage_band=30k-60k,2,0.05276255326208545
+global,price_band=20k-35k & transmission_std=manual,2,0.05275767382683128
+global,fuel_std=electric & transmission_std=automatic,2,0.052657035474714155
+global,make_item=audi & transmission_std=automatic,2,0.05252956022869913
+global,power_band=201-300 & price_band=20k-35k,2,0.052084311761756694
+global,age_band=6-7 & mileage_band=60k-100k,2,0.05195317693930104
+global,fuel_std=petrol & price_band=35k-60k,2,0.0517146945412538
+global,price_band=60k-100k & transmission_std=automatic,2,0.051449985178715414
+global,fuel_std=petrol & price_band=<10k,2,0.05144266602583417
+global,seller_country=AT & transmission_std=automatic,2,0.05138533266159775
+global,power_band=>300 & seller_country=DE,2,0.051122453087279675
+global,fuel_std=petrol & power_band=151-200,2,0.05102791402923026
+global,body_type_std=suv_offroad & mileage_band=10k-30k,2,0.05099131826482403
+global,price_band=20k-35k & seller_country=NL,2,0.05094252391228239
+global,body_type_std=estate & fuel_std=diesel,2,0.050669885467455995
+global,fuel_std=diesel & make_item=volkswagen,2,0.05013131780127768
+global,make_item=other_make & price_band=10k-20k,2,0.04994833897924654
+global,body_type_std=sedan & transmission_std=manual,2,0.049248140020274056
+global,age_band=0-1 & fuel_std=diesel,2,0.0490779697157851
+global,mileage_band=60k-100k & power_band=126-150,2,0.04861991273130048
+global,body_type_std=suv_offroad & power_band=151-200,2,0.04766720299792502
+global,age_band=0-1 & power_band=201-300,2,0.04688893307488591
+global,body_type_std=small_hatchback & transmission_std=manual,2,0.046760847899464116
+global,body_type_std=sedan & price_band=10k-20k,2,0.046611415194805356
+global,age_band=4-5 & power_band=126-150,2,0.046255826350658176
+global,fuel_std=petrol & power_band=>300,2,0.04600575529388229
+global,seller_country=NL & transmission_std=manual,2,0.045941102776764615
+global,age_band=0-1 & power_band=151-200,2,0.04581179774252928
+global,price_band=10k-20k & seller_country=NL,2,0.045686762214141335
+global,body_type_std=suv_offroad & power_band=101-125,2,0.04555501746227891
+global,make_item=other_make & transmission_std=manual,2,0.04494508805550845
+global,mileage_band=>150k & price_band=10k-20k,2,0.044798095068476776
+global,make_item=volkswagen & power_band=126-150,2,0.04450166937678633
+global,body_type_std=suv_offroad & seller_country=NL,2,0.04424732881416305
+global,age_band=8+ & mileage_band=60k-100k,2,0.044075328721453776
+global,age_band=0-1 & power_band=101-125,2,0.04402836415713245
+global,mileage_band=10k-30k & price_band=35k-60k,2,0.04370632143035765
+global,body_type_std=suv_offroad & power_band=201-300,2,0.04370388171273057
+global,power_band=151-200 & price_band=35k-60k,2,0.043166533905365796
+global,mileage_band=101-10k & price_band=20k-35k,2,0.04264321447435674
+global,age_band=2-3 & mileage_band=60k-100k,2,0.04258344139249323
+global,age_band=6-7 & mileage_band=100k-150k,2,0.0425511151339344
+global,age_band=2-3 & price_band=35k-60k,2,0.04207232054961959
+global,age_band=2-3 & make_item=other_make,2,0.04187165377479211
+global,mileage_band=101-10k & price_band=35k-60k,2,0.041697213964455755
+global,make_item=volkswagen & transmission_std=manual,2,0.041657568553015674
+global,mileage_band=30k-60k & power_band=126-150,2,0.04164536996488027
+global,make_item=volkswagen & price_band=10k-20k,2,0.041233057685903435
+global,age_band=0-1 & transmission_std=manual,2,0.04105434836971969
+global,mileage_band=100k-150k & price_band=20k-35k,2,0.040761582254469866
+global,power_band=<=100 & price_band=<10k,2,0.0406536247494715
+global,mileage_band=10k-30k & power_band=126-150,2,0.04055054667972729
+global,mileage_band=60k-100k & power_band=101-125,2,0.0404614969863388
+global,power_band=<=100 & seller_country=DE,2,0.04035353948134043
+global,make_item=mercedes-benz & price_band=20k-35k,2,0.03986620588533083
+global,age_band=8+ & power_band=101-125,2,0.03981253209753503
+global,fuel_std=hybrid & seller_country=NL,2,0.03949536880601439
+global,mileage_band=>150k & transmission_std=manual,2,0.039264205560848385
+global,make_item=ford & transmission_std=manual,2,0.03916234734991772
+global,make_item=mercedes-benz & power_band=151-200,2,0.03886836137585436
+global,mileage_band=>150k & seller_country=DE,2,0.03844690015577597
+global,seller_country=CH & transmission_std=automatic,2,0.03839139657975986
+global,body_type_std=small_hatchback & price_band=10k-20k,2,0.038368219262302584
+global,make_item=other_make & power_band=>300,2,0.03822366599289798
+global,fuel_std=hybrid & make_item=other_make,2,0.03814864467586521
+global,make_item=bmw & seller_country=DE,2,0.03814193545239074
+global,make_item=ford & seller_country=DE,2,0.03778390689061648
+global,body_type_std=suv_offroad & mileage_band=101-10k,2,0.03776438914959983
+global,mileage_band=10k-30k & transmission_std=manual,2,0.037675339456211335
+global,body_type_std=sedan & price_band=20k-35k,2,0.03764972242112698
+global,body_type_std=estate & fuel_std=petrol,2,0.03737281447045319
+global,mileage_band=10k-30k & price_band=10k-20k,2,0.03735512651765684
+global,make_item=other_make & price_band=35k-60k,2,0.03733438891782665
+global,age_band=2-3 & fuel_std=hybrid,2,0.037196544871896525
+global,power_band=151-200 & price_band=10k-20k,2,0.03719410515426944
+global,age_band=6-7 & price_band=20k-35k,2,0.03712152355486376
+global,age_band=2-3 & power_band=101-125,2,0.036996488026475816
+global,make_item=other_make & mileage_band=60k-100k,2,0.036956842615035734
+global,age_band=0-1 & make_item=volkswagen,2,0.0367903318869874
+global,mileage_band=100k-150k & power_band=126-150,2,0.036414005443010024
+global,body_type_std=estate & price_band=10k-20k,2,0.036227367044538265
+global,body_type_std=suv_offroad & mileage_band=100k-150k,2,0.036204799656487756
+global,age_band=4-5 & mileage_band=100k-150k,2,0.036104161304370636
+global,age_band=8+ & make_item=other_make,2,0.036094402433862305
+global,age_band=4-5 & power_band=101-125,2,0.03601328182276183
+global,fuel_std=petrol & seller_country=IT,2,0.03598156549360977
+global,price_band=<10k & seller_country=DE,2,0.03595899810555926
+global,age_band=8+ & power_band=126-150,2,0.035933990999881676
+global,fuel_std=diesel & power_band=201-300,2,0.035880927141492644
+global,make_item=mercedes-benz & price_band=35k-60k,2,0.035765040554206255
+global,fuel_std=petrol & make_item=mercedes-benz,2,0.03564793410810633
+global,fuel_std=petrol & power_band=201-300,2,0.035646714249292784
+global,power_band=101-125 & seller_country=IT,2,0.035615607849547495
+global,mileage_band=60k-100k & seller_country=NL,2,0.035442997827431454
+global,age_band=4-5 & fuel_std=hybrid,2,0.03542469994522834
+global,fuel_std=hybrid & price_band=35k-60k,2,0.03533808996946693
+global,fuel_std=diesel & mileage_band=30k-60k,2,0.03529478498158623
+global,age_band=8+ & body_type_std=suv_offroad,2,0.03526428851124771
+global,body_type_std=van_minibus & seller_country=DE,2,0.035250260134891985
+global,body_type_std=estate & price_band=20k-35k,2,0.03519902606472327
+global,body_type_std=van_minibus & fuel_std=diesel,2,0.034983111054726526
+global,make_item=other_make & mileage_band=30k-60k,2,0.034945295431506755
+global,power_band=>300 & price_band=35k-60k,2,0.034925167761083335
+global,make_item=other_make & power_band=151-200,2,0.03481294075023757
+global,age_band=6-7 & body_type_std=suv_offroad,2,0.03469156479829025
+global,age_band=4-5 & seller_country=NL,2,0.03468302578659546
+global,make_item=other_make & power_band=126-150,2,0.034501876752784634
+global,age_band=6-7 & power_band=126-150,2,0.03441465684761646
+global,fuel_std=diesel & make_item=other_make,2,0.03423106809617855
+global,fuel_std=diesel & price_band=<10k,2,0.0342072808493145
+global,age_band=2-3 & power_band=151-200,2,0.03414750776745099
+global,fuel_std=petrol & make_item=opel,2,0.03382180546423557
+global,mileage_band=0-100 & seller_country=DE,2,0.03381997567601526
+global,mileage_band=60k-100k & power_band=151-200,2,0.03381204659372724
+global,age_band=8+ & power_band=<=100,2,0.03343937972619049
+global,make_item=ford & transmission_std=automatic,2,0.03335520946805617
+global,make_item=other_make & mileage_band=10k-30k,2,0.03314722354034744
+global,mileage_band=60k-100k & seller_country=IT,2,0.032834329754674194
+global,power_band=<=100 & seller_country=IT,2,0.03271966302620135
+global,age_band=4-5 & make_item=other_make,2,0.032505577804424916
+global,make_item=opel & transmission_std=manual,2,0.03238969121713853
+global,age_band=8+ & seller_country=NL,2,0.03236224439383386
+global,mileage_band=>150k & price_band=<10k,2,0.03213535065451525
+global,mileage_band=0-100 & price_band=20k-35k,2,0.03208533644316007
+global,age_band=0-1 & price_band=60k-100k,2,0.032005435690873135
+global,mileage_band=30k-60k & power_band=101-125,2,0.03198469809104294
+global,make_item=opel & seller_country=DE,2,0.03187125122138364
+global,age_band=2-3 & power_band=201-300,2,0.03185844270384146
+global,body_type_std=small_hatchback & power_band=<=100,2,0.03184502425689251
+global,age_band=0-1 & seller_country=NL,2,0.03144003113079692
+global,mileage_band=100k-150k & power_band=101-125,2,0.03129730764961263
+global,body_type_std=small_hatchback & seller_country=DE,2,0.031245463650037143
+global,make_item=other_make & power_band=201-300,2,0.030890484735296736
+global,make_item=audi & seller_country=DE,2,0.030778867653857744
+global,age_band=8+ & seller_country=IT,2,0.030769718712756185
+global,age_band=0-1 & power_band=>300,2,0.030435477397845974
+global,age_band=0-1 & body_type_std=sedan,2,0.030423888739117333
+global,price_band=20k-35k & seller_country=IT,2,0.030411690150981927
+global,power_band=126-150 & price_band=35k-60k,2,0.030370214951321535
+global,age_band=4-5 & power_band=151-200,2,0.030331789398694995
+global,fuel_std=petrol & make_item=bmw,2,0.03031410144589865
+global,make_item=opel & price_band=10k-20k,2,0.03023176097598464
+global,mileage_band=100k-150k & seller_country=NL,2,0.03021773259962892
+global,fuel_std=diesel & seller_country=AT,2,0.0301561297295451
+global,age_band=0-1 & seller_country=AT,2,0.030117094247511793
+global,body_type_std=suv_offroad & make_item=volkswagen,2,0.030052441730394123
+global,fuel_std=hybrid & seller_country=IT,2,0.029833477073363528
+global,seller_country=BE & transmission_std=automatic,2,0.029829817496922907
+global,make_item=volkswagen & power_band=101-125,2,0.02972917914480578
+global,age_band=6-7 & power_band=101-125,2,0.02967489542760321
+global,make_item=ford & price_band=10k-20k,2,0.029596824463536592
+global,make_item=other_make & mileage_band=101-10k,2,0.02953095208760538
+global,fuel_std=petrol & mileage_band=0-100,2,0.02935773213608257
+global,power_band=126-150 & seller_country=IT,2,0.02929246968955813
+global,body_type_std=suv_offroad & seller_country=IT,2,0.029286980324897197
+global,fuel_std=diesel & mileage_band=10k-30k,2,0.029071675244307225
+global,age_band=2-3 & seller_country=IT,2,0.029021661032952045
+global,age_band=0-1 & make_item=mercedes-benz,2,0.028902724798631808
+global,age_band=4-5 & seller_country=IT,2,0.028833192846259972
+global,fuel_std=diesel & make_item=ford,2,0.028823433975751645
+global,body_type_std=estate & power_band=126-150,2,0.02877585948202355
+global,age_band=8+ & power_band=151-200,2,0.02876305096448137
+global,fuel_std=hybrid & seller_country=DE,2,0.028753292093973044
+global,mileage_band=100k-150k & price_band=<10k,2,0.02869656865914339
+global,fuel_std=petrol & make_item=ford,2,0.028685589929821523
+global,make_item=skoda & transmission_std=automatic,2,0.02860080974228043
+global,fuel_std=hybrid & mileage_band=30k-60k,2,0.028587391295331478
+global,body_type_std=small_hatchback & transmission_std=automatic,2,0.028573362918975758
+global,fuel_std=hybrid & power_band=201-300,2,0.028559944472026807
+global,fuel_std=hybrid & mileage_band=10k-30k,2,0.028542866448637235
+global,mileage_band=10k-30k & power_band=101-125,2,0.028517859342959646
+global,price_band=20k-35k & seller_country=AT,2,0.028226313086523364
+global,fuel_std=diesel & make_item=bmw,2,0.028078710170084915
+global,fuel_std=hybrid & mileage_band=60k-100k,2,0.02803174560576359
+global,body_type_std=small_hatchback & seller_country=NL,2,0.028009788147119852
+global,mileage_band=60k-100k & power_band=<=100,2,0.02795428457110374
+global,mileage_band=0-100 & price_band=35k-60k,2,0.027918298736104283
+global,mileage_band=30k-60k & price_band=35k-60k,2,0.027869504383562647
+global,make_item=bmw & price_band=35k-60k,2,0.027738369561106997
+global,body_type_std=sedan & power_band=<=100,2,0.027708483020175246
+global,body_type_std=suv_offroad & power_band=>300,2,0.02752855384517796
+global,body_type_std=sedan & power_band=101-125,2,0.02750354673950037
+global,age_band=2-3 & seller_country=NL,2,0.027473660198568617
+global,fuel_std=hybrid & power_band=151-200,2,0.027470610551534765
+global,age_band=2-3 & make_item=volkswagen,2,0.027336426082045263
+global,mileage_band=10k-30k & power_band=151-200,2,0.027297390600011955
+global,age_band=0-1 & fuel_std=electric,2,0.027201631683148993
+global,mileage_band=100k-150k & power_band=151-200,2,0.027071716719506884
+global,power_band=>300 & price_band=60k-100k,2,0.02688019888578096
+global,body_type_std=van_minibus & transmission_std=automatic,2,0.02682957474501901
+global,age_band=4-5 & power_band=201-300,2,0.02672222716942741
+global,price_band=35k-60k & seller_country=NL,2,0.02660146114688686
+global,make_item=ford & power_band=101-125,2,0.026572794464768647
+global,mileage_band=101-10k & power_band=126-150,2,0.026489844065447864
+global,body_type_std=estate & transmission_std=manual,2,0.0264684965362109
+global,make_item=fiat & transmission_std=manual,2,0.02645751780688903
+global,fuel_std=hybrid & price_band=10k-20k,2,0.026251361667400615
+global,make_item=other_make & seller_country=NL,2,0.026116567268504344
+global,age_band=4-5 & make_item=volkswagen,2,0.02600617004587889
+global,make_item=volkswagen & mileage_band=60k-100k,2,0.025978723222574218
+global,mileage_band=30k-60k & power_band=151-200,2,0.02592870901121904
+global,body_type_std=sedan & mileage_band=60k-100k,2,0.025911021058422697
+global,power_band=101-125 & price_band=<10k,2,0.025906751552575304
+global,age_band=6-7 & seller_country=NL,2,0.025894552964439897
+global,mileage_band=100k-150k & seller_country=IT,2,0.025868935929355536
+global,age_band=2-3 & body_type_std=sedan,2,0.025839659317830554
+global,mileage_band=60k-100k & power_band=201-300,2,0.025815262141559735
+global,mileage_band=10k-30k & power_band=201-300,2,0.02572621244817125
+global,body_type_std=sedan & fuel_std=diesel,2,0.02571523371884938
+global,age_band=8+ & price_band=20k-35k,2,0.025684127319104088
+global,age_band=6-7 & make_item=other_make,2,0.02563411310774891
+global,fuel_std=petrol & seller_country=AT,2,0.025522496026309915
+global,make_item=volkswagen & price_band=35k-60k,2,0.025479191038429213
+global,make_item=bmw & price_band=20k-35k,2,0.02534256685131263
+global,make_item=audi & price_band=20k-35k,2,0.025310240592753795
+global,fuel_std=petrol & make_item=audi,2,0.02522302068758562
+global,body_type_std=suv_offroad & seller_country=AT,2,0.02521021217004344
+global,make_item=peugeot & transmission_std=automatic,2,0.025140070288264836
+global,body_type_std=sedan & seller_country=IT,2,0.025137020641230984
+global,fuel_std=hybrid & power_band=126-150,2,0.025020524124537827
+global,make_item=other_make & seller_country=IT,2,0.024967460266148794
+global,age_band=6-7 & power_band=151-200,2,0.024936353866403502
+global,age_band=8+ & body_type_std=sedan,2,0.024936353866403502
+global,mileage_band=30k-60k & seller_country=IT,2,0.024852183608269178
+global,body_type_std=estate & power_band=151-200,2,0.02458808417513757
+global,mileage_band=60k-100k & price_band=35k-60k,2,0.02446792808200379
+global,make_item=mercedes-benz & mileage_band=60k-100k,2,0.02428494925997265
+global,mileage_band=30k-60k & power_band=<=100,2,0.02428433933056588
+global,age_band=0-1 & make_item=bmw,2,0.02423005561336331
+global,age_band=2-3 & power_band=>300,2,0.024116608743704002
+global,make_item=other_make & mileage_band=100k-150k,2,0.024090381779212872
+global,price_band=60k-100k & seller_country=DE,2,0.023987303709468666
+global,age_band=8+ & body_type_std=estate,2,0.0239019135925208
+global,mileage_band=30k-60k & seller_country=NL,2,0.023878126345656753
+global,mileage_band=30k-60k & power_band=201-300,2,0.0236707503473548
+global,body_type_std=van_minibus & transmission_std=manual,2,0.023511558772187708
+global,age_band=8+ & make_item=mercedes-benz,2,0.02348655166651012
+global,age_band=8+ & make_item=volkswagen,2,0.023348707620579993
+global,seller_country=FR & transmission_std=automatic,2,0.02334260832651229
+global,mileage_band=>150k & power_band=126-150,2,0.023315771432614388
+global,fuel_std=petrol & make_item=peugeot,2,0.023281005456428472
+global,seller_country=ES & transmission_std=automatic,2,0.023233430962700377
+global,body_type_std=estate & mileage_band=100k-150k,2,0.023213913221683723
+global,seller_country=AT & transmission_std=manual,2,0.02320049477473477
+global,body_type_std=suv_offroad & mileage_band=0-100,2,0.02313035289295617
+global,make_item=peugeot & power_band=126-150,2,0.022981530117704176
+global,make_item=skoda & seller_country=DE,2,0.022963232235501063
+global,body_type_std=sedan & power_band=126-150,2,0.02282660804838448
+global,fuel_std=petrol & make_item=skoda,2,0.022796721507452728
+global,make_item=peugeot & price_band=10k-20k,2,0.02275036687253817
+global,body_type_std=estate & mileage_band=60k-100k,2,0.02264179943813303
+global,make_item=other_make & power_band=101-125,2,0.022540551156609134
+global,fuel_std=petrol & seller_country=BE,2,0.022463090121949286
+global,make_item=bmw & power_band=151-200,2,0.02244235252211909
+global,price_band=>=100k & transmission_std=automatic,2,0.02243137379279722
+global,body_type_std=sedan & mileage_band=30k-60k,2,0.022380139722628502
+global,age_band=6-7 & seller_country=IT,2,0.022313657417290522
+global,make_item=opel & power_band=126-150,2,0.02231243755847698
+global,age_band=2-3 & body_type_std=estate,2,0.02231060777025667
+global,make_item=renault & transmission_std=manual,2,0.0222563240530541
+global,age_band=6-7 & mileage_band=>150k,2,0.022206309841698923
+global,make_item=opel & transmission_std=automatic,2,0.022108721136615647
+global,power_band=<=100 & transmission_std=automatic,2,0.02210018212492086
+global,age_band=4-5 & power_band=<=100,2,0.0220580969958537
+global,age_band=4-5 & price_band=35k-60k,2,0.02201662179619331
+global,age_band=6-7 & mileage_band=30k-60k,2,0.022011742360939144
+global,body_type_std=sedan & mileage_band=10k-30k,2,0.021929401891025133
+global,make_item=volkswagen & mileage_band=10k-30k,2,0.021919643020516806
+global,mileage_band=>150k & seller_country=NL,2,0.02191171393822879
+global,price_band=<10k & seller_country=IT,2,0.02180924579789135
+global,age_band=4-5 & make_item=mercedes-benz,2,0.021797657139162714
+global,age_band=0-1 & body_type_std=estate,2,0.02171409681043516
+global,fuel_std=petrol & mileage_band=>150k,2,0.021679330834249243
+global,power_band=126-150 & seller_country=AT,2,0.021605529376030018
+global,make_item=volkswagen & mileage_band=30k-60k,2,0.021441458365608766
+global,age_band=4-5 & body_type_std=sedan,2,0.02143291935391398
+global,mileage_band=0-100 & power_band=126-150,2,0.021412181754083784
+global,make_item=peugeot & transmission_std=manual,2,0.021268848343492724
+global,age_band=2-3 & make_item=mercedes-benz,2,0.021255429896543773
+global,age_band=2-3 & make_item=bmw,2,0.02112978443874906
+global,fuel_std=plug_in_hybrid & transmission_std=automatic,2,0.021121855356461043
+global,mileage_band=10k-30k & power_band=>300,2,0.021109656768325633
+global,mileage_band=60k-100k & price_band=<10k,2,0.02110538726247824
+global,make_item=mercedes-benz & power_band=201-300,2,0.020990720534005393
+global,make_item=renault & transmission_std=automatic,2,0.020829089241211223
+global,fuel_std=electric & price_band=35k-60k,2,0.02080103248849978
+global,make_item=mercedes-benz & power_band=>300,2,0.020765046653500326
+global,mileage_band=101-10k & power_band=201-300,2,0.020726621100873786
+global,power_band=>300 & price_band=>=100k,2,0.020538762843588482
+global,age_band=4-5 & body_type_std=estate,2,0.020535103267147862
+global,fuel_std=diesel & seller_country=NL,2,0.02044300392672552
+global,make_item=volkswagen & mileage_band=100k-150k,2,0.02043080533859011
+global,fuel_std=diesel & make_item=audi,2,0.020260025104694383
+global,make_item=mercedes-benz & mileage_band=100k-150k,2,0.020259415175287614
+global,make_item=renault & price_band=10k-20k,2,0.02024660665774543
+global,age_band=0-1 & price_band=10k-20k,2,0.02024233715189804
+global,fuel_std=hybrid & mileage_band=101-10k,2,0.020165486046644962
+global,mileage_band=101-10k & power_band=101-125,2,0.020131329999865815
+global,make_item=ford & price_band=20k-35k,2,0.020014833483172657
+global,fuel_std=petrol & seller_country=DE & transmission_std=automatic,3,0.14889230720436417
+global,price_band=20k-35k & seller_country=DE & transmission_std=automatic,3,0.14381098531655945
+global,body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,3,0.11879717041549612
+global,fuel_std=diesel & seller_country=DE & transmission_std=automatic,3,0.11538766503164924
+global,age_band=0-1 & seller_country=DE & transmission_std=automatic,3,0.1153492394790227
+global,fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,3,0.111952542612718
+global,fuel_std=petrol & price_band=10k-20k & transmission_std=manual,3,0.10985316559461408
+global,age_band=0-1 & price_band=35k-60k & transmission_std=automatic,3,0.09299898629732595
+global,body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,3,0.09166507068471895
+global,power_band=126-150 & seller_country=DE & transmission_std=automatic,3,0.09067820490456435
+global,price_band=35k-60k & seller_country=DE & transmission_std=automatic,3,0.08893746637764145
+global,fuel_std=petrol & seller_country=DE & transmission_std=manual,3,0.08870874285010252
+global,age_band=2-3 & seller_country=DE & transmission_std=automatic,3,0.08809698365511176
+global,power_band=126-150 & price_band=20k-35k & transmission_std=automatic,3,0.08705095472250042
+global,fuel_std=petrol & price_band=20k-35k & seller_country=DE,3,0.08690030215902811
+global,fuel_std=petrol & price_band=10k-20k & seller_country=DE,3,0.08526508141947652
+global,power_band=151-200 & seller_country=DE & transmission_std=automatic,3,0.0852095778434604
+global,age_band=0-1 & mileage_band=101-10k & transmission_std=automatic,3,0.08420136453406883
+global,age_band=2-3 & price_band=20k-35k & transmission_std=automatic,3,0.07993795798074331
+global,body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,3,0.07847900683974837
+global,age_band=0-1 & fuel_std=petrol & transmission_std=automatic,3,0.07774038232814934
+global,age_band=0-1 & price_band=20k-35k & transmission_std=automatic,3,0.07574103373275577
+global,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,3,0.07558306201640222
+global,fuel_std=petrol & power_band=126-150 & transmission_std=automatic,3,0.07437906136743733
+global,age_band=0-1 & body_type_std=suv_offroad & transmission_std=automatic,3,0.07415338748693226
+global,power_band=201-300 & seller_country=DE & transmission_std=automatic,3,0.07390636607719023
+global,mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,3,0.0735745644799071
+global,power_band=101-125 & price_band=10k-20k & transmission_std=manual,3,0.07269138669890347
+global,price_band=10k-20k & seller_country=DE & transmission_std=manual,3,0.07104945673587738
+global,fuel_std=diesel & price_band=20k-35k & transmission_std=automatic,3,0.07053467631656313
+global,price_band=10k-20k & seller_country=DE & transmission_std=automatic,3,0.06872989520192933
+global,age_band=0-1 & fuel_std=petrol & seller_country=DE,3,0.06864206536735439
+global,fuel_std=petrol & power_band=126-150 & seller_country=DE,3,0.06781927059762104
+global,make_item=other_make & seller_country=DE & transmission_std=automatic,3,0.06742586613025409
+global,power_band=151-200 & price_band=20k-35k & transmission_std=automatic,3,0.06721239083788443
+global,age_band=0-1 & mileage_band=10k-30k & transmission_std=automatic,3,0.0668391140409409
+global,fuel_std=petrol & power_band=101-125 & transmission_std=manual,3,0.0666097805839952
+global,age_band=4-5 & price_band=20k-35k & transmission_std=automatic,3,0.06570647513256815
+global,fuel_std=petrol & power_band=<=100 & transmission_std=manual,3,0.0645061340600439
+global,body_type_std=suv_offroad & make_item=other_make & transmission_std=automatic,3,0.06405295651081344
+global,fuel_std=diesel & power_band=151-200 & transmission_std=automatic,3,0.06384863015954534
+global,fuel_std=diesel & power_band=126-150 & transmission_std=automatic,3,0.06261840254608932
+global,mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,3,0.06090511084247109
+global,mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,3,0.0605251248220531
+global,mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,3,0.0603494651529032
+global,fuel_std=petrol & price_band=10k-20k & transmission_std=automatic,3,0.06005547917883984
+global,power_band=126-150 & price_band=20k-35k & seller_country=DE,3,0.05956204628876254
+global,age_band=2-3 & fuel_std=petrol & transmission_std=automatic,3,0.05937418803147724
+global,body_type_std=suv_offroad & price_band=20k-35k & seller_country=DE,3,0.05921499645631015
+global,age_band=4-5 & seller_country=DE & transmission_std=automatic,3,0.05916681203317528
+global,body_type_std=suv_offroad & power_band=126-150 & transmission_std=automatic,3,0.058888684223687954
+global,body_type_std=suv_offroad & price_band=35k-60k & transmission_std=automatic,3,0.058675208931318286
+global,age_band=0-1 & mileage_band=101-10k & seller_country=DE,3,0.05863739330809852
+global,fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,3,0.05847088258005018
+global,fuel_std=petrol & power_band=101-125 & price_band=10k-20k,3,0.05805430079522596
+global,age_band=2-3 & fuel_std=petrol & seller_country=DE,3,0.057915846819889066
+global,mileage_band=101-10k & seller_country=DE & transmission_std=automatic,3,0.05778776164446727
+global,age_band=0-1 & mileage_band=0-100 & transmission_std=automatic,3,0.05728213016625456
+global,fuel_std=petrol & make_item=other_make & transmission_std=automatic,3,0.0570107115802417
+global,mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,3,0.05674356250007624
+global,age_band=2-3 & mileage_band=30k-60k & transmission_std=automatic,3,0.05588844147178405
+global,make_item=other_make & price_band=20k-35k & transmission_std=automatic,3,0.055651178932550345
+global,age_band=0-1 & power_band=126-150 & transmission_std=automatic,3,0.055387079499418734
+global,fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,3,0.05510590204289755
+global,power_band=201-300 & price_band=35k-60k & transmission_std=automatic,3,0.05505161832569498
+global,age_band=0-1 & fuel_std=petrol & price_band=20k-35k,3,0.05480459691595295
+global,age_band=0-1 & price_band=20k-35k & seller_country=DE,3,0.054771660727987344
+global,fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,3,0.05472835574010664
+global,age_band=8+ & fuel_std=petrol & transmission_std=manual,3,0.05466126350536189
+global,make_item=mercedes-benz & seller_country=DE & transmission_std=automatic,3,0.054180639132826766
+global,fuel_std=petrol & power_band=101-125 & seller_country=DE,3,0.05338773090402517
+global,age_band=0-1 & price_band=35k-60k & seller_country=DE,3,0.05292967391954055
+global,age_band=2-3 & body_type_std=suv_offroad & transmission_std=automatic,3,0.05259116309878294
+global,age_band=0-1 & fuel_std=hybrid & transmission_std=automatic,3,0.05252773044047882
+global,age_band=2-3 & price_band=20k-35k & seller_country=DE,3,0.05230449627760083
+global,make_item=volkswagen & seller_country=DE & transmission_std=automatic,3,0.052295957265906044
+global,body_type_std=suv_offroad & fuel_std=diesel & transmission_std=automatic,3,0.052275219666075845
+global,age_band=8+ & price_band=<10k & transmission_std=manual,3,0.05189462371625108
+global,fuel_std=petrol & power_band=126-150 & price_band=20k-35k,3,0.05161710583617052
+global,body_type_std=estate & seller_country=DE & transmission_std=automatic,3,0.05155062353083254
+global,mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,3,0.05151707741346016
+global,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE,3,0.05148231143727425
+global,fuel_std=diesel & price_band=10k-20k & transmission_std=automatic,3,0.05139997096736024
+global,mileage_band=60k-100k & price_band=10k-20k & transmission_std=manual,3,0.050982779253129246
+global,fuel_std=petrol & mileage_band=60k-100k & transmission_std=manual,3,0.050849814642453285
+global,fuel_std=petrol & mileage_band=30k-60k & transmission_std=automatic,3,0.0507937011370304
+global,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k,3,0.05073880749042106
+global,fuel_std=diesel & price_band=35k-60k & transmission_std=automatic,3,0.0502795306471229
+global,power_band=>300 & seller_country=DE & transmission_std=automatic,3,0.05009777168390531
+global,fuel_std=diesel & price_band=10k-20k & transmission_std=manual,3,0.05000140283763557
+global,fuel_std=petrol & mileage_band=60k-100k & transmission_std=automatic,3,0.04997334608492413
+global,power_band=101-125 & seller_country=DE & transmission_std=manual,3,0.049732423969249796
+global,power_band=201-300 & price_band=20k-35k & transmission_std=automatic,3,0.04959884942916707
+global,fuel_std=diesel & price_band=20k-35k & seller_country=DE,3,0.049326210984340674
+global,fuel_std=petrol & price_band=35k-60k & transmission_std=automatic,3,0.04920239531476627
+global,age_band=0-1 & body_type_std=suv_offroad & seller_country=DE,3,0.049144452021123074
+global,body_type_std=suv_offroad & fuel_std=hybrid & transmission_std=automatic,3,0.04895232425799038
+global,power_band=126-150 & price_band=10k-20k & transmission_std=automatic,3,0.048916338422990924
+global,fuel_std=diesel & power_band=126-150 & seller_country=DE,3,0.04834239485121992
+global,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE,3,0.04798436628944566
+global,age_band=4-5 & mileage_band=60k-100k & transmission_std=automatic,3,0.04790751518419258
+global,age_band=0-1 & make_item=other_make & transmission_std=automatic,3,0.04764646539809483
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k,3,0.047598890904366725
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k,3,0.04658762794794131
+global,fuel_std=petrol & price_band=<10k & transmission_std=manual,3,0.046465642066587216
+global,age_band=0-1 & power_band=201-300 & transmission_std=automatic,3,0.04634060653819927
+global,fuel_std=petrol & make_item=other_make & seller_country=DE,3,0.046298521409132105
+global,age_band=2-3 & mileage_band=10k-30k & transmission_std=automatic,3,0.046000875858628124
+global,power_band=<=100 & price_band=10k-20k & transmission_std=manual,3,0.04595452122371357
+global,fuel_std=diesel & power_band=151-200 & seller_country=DE,3,0.045742875719564216
+global,age_band=4-5 & price_band=10k-20k & transmission_std=manual,3,0.04567456362600593
+global,body_type_std=suv_offroad & power_band=126-150 & seller_country=DE,3,0.045489755015754474
+global,age_band=2-3 & power_band=126-150 & transmission_std=automatic,3,0.04511098885415002
+global,fuel_std=diesel & make_item=mercedes-benz & transmission_std=automatic,3,0.04471270495152891
+global,power_band=126-150 & price_band=10k-20k & seller_country=DE,3,0.04466025102254665
+global,age_band=0-1 & power_band=151-200 & transmission_std=automatic,3,0.04431198133128072
+global,body_type_std=suv_offroad & power_band=151-200 & transmission_std=automatic,3,0.044154009614927166
+global,age_band=8+ & price_band=10k-20k & transmission_std=automatic,3,0.04409179681543658
+global,price_band=20k-35k & seller_country=NL & transmission_std=automatic,3,0.044002747122048096
+global,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k,3,0.04388198109950754
+global,fuel_std=diesel & price_band=10k-20k & seller_country=DE,3,0.04382952717052528
+global,fuel_std=petrol & power_band=151-200 & transmission_std=automatic,3,0.043637399407392585
+global,body_type_std=suv_offroad & fuel_std=petrol & transmission_std=manual,3,0.043553229149258264
+global,fuel_std=petrol & power_band=>300 & transmission_std=automatic,3,0.0435050447261234
+global,body_type_std=sedan & seller_country=DE & transmission_std=automatic,3,0.04346417945586978
+global,power_band=101-125 & price_band=10k-20k & seller_country=DE,3,0.043419044679768766
+global,age_band=2-3 & fuel_std=diesel & transmission_std=automatic,3,0.04338854820943024
+global,body_type_std=suv_offroad & power_band=201-300 & transmission_std=automatic,3,0.04315982468189132
+global,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k,3,0.04314457644672206
+global,fuel_std=diesel & mileage_band=100k-150k & transmission_std=automatic,3,0.04311042039994291
+global,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150,3,0.04280545569655768
+global,power_band=151-200 & price_band=20k-35k & seller_country=DE,3,0.04277190957918531
+global,age_band=8+ & fuel_std=petrol & seller_country=DE,3,0.04251573922834171
+global,age_band=0-1 & mileage_band=10k-30k & seller_country=DE,3,0.04244742713478342
+global,fuel_std=diesel & mileage_band=60k-100k & transmission_std=automatic,3,0.042161370243008076
+global,mileage_band=10k-30k & price_band=35k-60k & transmission_std=automatic,3,0.04204243400868783
+global,age_band=4-5 & fuel_std=petrol & transmission_std=automatic,3,0.04200095880902744
+global,fuel_std=petrol & power_band=126-150 & price_band=10k-20k,3,0.04169660403504898
+global,age_band=4-5 & body_type_std=suv_offroad & transmission_std=automatic,3,0.04166549763530369
+global,body_type_std=suv_offroad & mileage_band=10k-30k & transmission_std=automatic,3,0.041560589777339174
+global,fuel_std=diesel & power_band=101-125 & transmission_std=manual,3,0.04152399401293294
+global,body_type_std=small_hatchback & fuel_std=petrol & transmission_std=manual,3,0.041351383990816906
+global,age_band=8+ & fuel_std=diesel & price_band=10k-20k,3,0.041285511614885695
+global,power_band=151-200 & price_band=35k-60k & transmission_std=automatic,3,0.04121171015666647
+global,body_type_std=suv_offroad & price_band=10k-20k & transmission_std=manual,3,0.04103910013455043
+global,fuel_std=petrol & mileage_band=30k-60k & transmission_std=manual,3,0.04098115684090723
+global,age_band=8+ & fuel_std=diesel & transmission_std=automatic,3,0.040920163900230185
+global,age_band=8+ & fuel_std=diesel & mileage_band=>150k,3,0.04088234827701042
+global,fuel_std=petrol & power_band=<=100 & price_band=10k-20k,3,0.04061397933803142
+global,body_type_std=sedan & fuel_std=petrol & seller_country=DE,3,0.040576163714811646
+global,body_type_std=suv_offroad & mileage_band=60k-100k & transmission_std=automatic,3,0.04056945449133717
+global,make_item=volkswagen & price_band=20k-35k & transmission_std=automatic,3,0.04055359632676114
+global,age_band=8+ & seller_country=DE & transmission_std=automatic,3,0.04043892959828829
+global,age_band=0-1 & fuel_std=diesel & transmission_std=automatic,3,0.04017300037693637
+global,mileage_band=101-10k & price_band=35k-60k & transmission_std=automatic,3,0.03985461722660219
+global,mileage_band=30k-60k & price_band=10k-20k & transmission_std=manual,3,0.03975580866270538
+global,age_band=2-3 & price_band=35k-60k & transmission_std=automatic,3,0.03962833341669035
+global,age_band=4-5 & fuel_std=petrol & price_band=10k-20k,3,0.039588078075843504
+global,age_band=8+ & fuel_std=petrol & price_band=10k-20k,3,0.039300191395847846
+global,body_type_std=suv_offroad & mileage_band=30k-60k & transmission_std=automatic,3,0.039260545984407764
+global,fuel_std=petrol & mileage_band=101-10k & transmission_std=automatic,3,0.039226999867035386
+global,body_type_std=suv_offroad & make_item=other_make & seller_country=DE,3,0.03917576579686667
+global,body_type_std=suv_offroad & fuel_std=diesel & seller_country=DE,3,0.03913551045601982
+global,fuel_std=petrol & seller_country=NL & transmission_std=automatic,3,0.03892630466949755
+global,age_band=2-3 & fuel_std=petrol & price_band=20k-35k,3,0.038886659258057475
+global,age_band=2-3 & fuel_std=petrol & price_band=10k-20k,3,0.038743935776873184
+global,age_band=8+ & fuel_std=petrol & transmission_std=automatic,3,0.03866037544814563
+global,mileage_band=100k-150k & seller_country=DE & transmission_std=automatic,3,0.03852436119043582
+global,body_type_std=suv_offroad & price_band=10k-20k & transmission_std=automatic,3,0.03844812001458951
+global,power_band=<=100 & price_band=<10k & transmission_std=manual,3,0.03836699940348904
+global,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k,3,0.038257822039677127
+global,age_band=2-3 & mileage_band=10k-30k & seller_country=DE,3,0.03823952415747402
+global,age_band=6-7 & price_band=10k-20k & transmission_std=manual,3,0.03816328298162771
+global,age_band=2-3 & body_type_std=suv_offroad & seller_country=DE,3,0.038119977993747
+global,fuel_std=hybrid & seller_country=NL & transmission_std=automatic,3,0.03806996378239182
+global,age_band=6-7 & seller_country=DE & transmission_std=automatic,3,0.03789552397205547
+global,age_band=4-5 & fuel_std=diesel & transmission_std=automatic,3,0.03789064453680131
+global,age_band=8+ & price_band=10k-20k & seller_country=DE,3,0.037870516866377886
+global,age_band=8+ & price_band=10k-20k & transmission_std=manual,3,0.037866857289937265
+global,age_band=6-7 & fuel_std=petrol & price_band=10k-20k,3,0.03775585013790504
+global,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k,3,0.03768936783256706
+global,age_band=8+ & fuel_std=diesel & transmission_std=manual,3,0.03763020468011032
+global,fuel_std=diesel & mileage_band=>150k & transmission_std=automatic,3,0.037568601810026504
+global,fuel_std=diesel & power_band=126-150 & price_band=10k-20k,3,0.03755762308070464
+global,body_type_std=estate & fuel_std=diesel & transmission_std=automatic,3,0.037496020210620824
+global,age_band=8+ & seller_country=DE & transmission_std=manual,3,0.03745576486977397
+global,age_band=0-1 & power_band=126-150 & seller_country=DE,3,0.037439906705197944
+global,age_band=2-3 & power_band=126-150 & price_band=20k-35k,3,0.037439906705197944
+global,fuel_std=petrol & make_item=volkswagen & transmission_std=automatic,3,0.03741428967011358
+global,age_band=2-3 & price_band=10k-20k & transmission_std=manual,3,0.037368544964605795
+global,age_band=2-3 & mileage_band=30k-60k & seller_country=DE,3,0.037250828589099096
+global,age_band=0-1 & power_band=126-150 & price_band=20k-35k,3,0.03721972218935381
+global,price_band=10k-20k & seller_country=IT & transmission_std=manual,3,0.03709834623740648
+global,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k,3,0.037056261108339324
+global,fuel_std=diesel & mileage_band=100k-150k & price_band=10k-20k,3,0.03692390642707013
+global,body_type_std=suv_offroad & price_band=10k-20k & seller_country=DE,3,0.03691353762715503
+global,fuel_std=petrol & mileage_band=101-10k & seller_country=DE,3,0.03687267235690141
+global,make_item=other_make & power_band=>300 & transmission_std=automatic,3,0.03678972195758063
+global,age_band=4-5 & fuel_std=petrol & seller_country=DE,3,0.03672567936986973
+global,mileage_band=10k-30k & price_band=20k-35k & seller_country=DE,3,0.036667126146819766
+global,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k,3,0.03656282821826202
+global,fuel_std=diesel & price_band=35k-60k & seller_country=DE,3,0.03652562252444902
+global,mileage_band=100k-150k & price_band=10k-20k & transmission_std=automatic,3,0.036483537395381856
+global,power_band=126-150 & price_band=10k-20k & transmission_std=manual,3,0.03635911179640069
+global,fuel_std=diesel & seller_country=DE & transmission_std=manual,3,0.03619809043301328
+global,body_type_std=suv_offroad & seller_country=NL & transmission_std=automatic,3,0.035873607988611396
+global,make_item=other_make & price_band=35k-60k & transmission_std=automatic,3,0.035866288835730155
+global,mileage_band=100k-150k & price_band=20k-35k & transmission_std=automatic,3,0.0358260334948833
+global,mileage_band=60k-100k & price_band=10k-20k & seller_country=DE,3,0.03579980653039217
+global,age_band=6-7 & fuel_std=petrol & transmission_std=automatic,3,0.03579736681276509
+global,age_band=2-3 & fuel_std=petrol & transmission_std=manual,3,0.035766870342426565
+global,make_item=mercedes-benz & price_band=20k-35k & transmission_std=automatic,3,0.03574491288378283
+global,make_item=bmw & seller_country=DE & transmission_std=automatic,3,0.035679040507851624
+global,body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE,3,0.035654643331580804
+global,power_band=126-150 & seller_country=DE & transmission_std=manual,3,0.03562902629649645
+global,fuel_std=diesel & power_band=126-150 & price_band=20k-35k,3,0.03560706883785271
+global,make_item=mercedes-benz & power_band=151-200 & transmission_std=automatic,3,0.03549423189760017
+global,age_band=4-5 & price_band=20k-35k & seller_country=DE,3,0.03535577792226328
+global,age_band=4-5 & mileage_band=30k-60k & transmission_std=automatic,3,0.035327111240145065
+global,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol,3,0.035293565122772694
+global,age_band=8+ & fuel_std=petrol & price_band=<10k,3,0.03522586295862117
+global,mileage_band=60k-100k & price_band=10k-20k & transmission_std=automatic,3,0.03518438775896078
+global,age_band=6-7 & fuel_std=petrol & transmission_std=manual,3,0.03518011825311339
+global,age_band=4-5 & fuel_std=petrol & transmission_std=manual,3,0.03502641604260723
+global,make_item=volkswagen & power_band=126-150 & transmission_std=automatic,3,0.03498921034879423
+global,fuel_std=diesel & power_band=201-300 & transmission_std=automatic,3,0.034722671198035536
+global,mileage_band=30k-60k & price_band=20k-35k & seller_country=DE,3,0.034571408705156466
+global,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k,3,0.034384160377277935
+global,fuel_std=petrol & make_item=volkswagen & seller_country=DE,3,0.03436708235388836
+global,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k,3,0.03435305397753264
+global,body_type_std=sedan & fuel_std=petrol & transmission_std=manual,3,0.03427437308405925
+global,fuel_std=hybrid & price_band=35k-60k & transmission_std=automatic,3,0.03418654324948431
+global,fuel_std=hybrid & make_item=other_make & transmission_std=automatic,3,0.03415055741448485
+global,make_item=mercedes-benz & price_band=35k-60k & transmission_std=automatic,3,0.0340834651797401
+global,age_band=2-3 & fuel_std=petrol & mileage_band=30k-60k,3,0.03401271336855472
+global,fuel_std=petrol & seller_country=NL & transmission_std=manual,3,0.0340090537921141
+global,fuel_std=diesel & power_band=101-125 & price_band=10k-20k,3,0.03400783393330056
+global,age_band=8+ & fuel_std=diesel & seller_country=DE,3,0.033933422545674566
+global,age_band=2-3 & make_item=other_make & transmission_std=automatic,3,0.03393037289864071
+global,power_band=>300 & price_band=35k-60k & transmission_std=automatic,3,0.033893777134234485
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k,3,0.03383339412296421
+global,fuel_std=petrol & power_band=151-200 & seller_country=DE,3,0.03381265652313401
+global,age_band=2-3 & mileage_band=30k-60k & price_band=20k-35k,3,0.033753493370677276
+global,age_band=6-7 & price_band=10k-20k & transmission_std=automatic,3,0.03372787633559292
+global,mileage_band=10k-30k & power_band=126-150 & transmission_std=automatic,3,0.03347597549059672
+global,age_band=4-5 & price_band=10k-20k & transmission_std=automatic,3,0.033446698879071736
+global,age_band=0-1 & body_type_std=suv_offroad & price_band=20k-35k,3,0.03338021657373376
+global,make_item=other_make & price_band=20k-35k & seller_country=DE,3,0.033326542785937954
+global,body_type_std=suv_offroad & mileage_band=101-10k & transmission_std=automatic,3,0.033255790974752585
+global,age_band=6-7 & fuel_std=diesel & transmission_std=automatic,3,0.03325091153949842
+global,body_type_std=estate & fuel_std=diesel & seller_country=DE,3,0.033208826410431255
+global,fuel_std=diesel & make_item=volkswagen & transmission_std=automatic,3,0.03317406043424534
+global,age_band=2-3 & power_band=126-150 & seller_country=DE,3,0.033141734175686506
+global,fuel_std=diesel & mileage_band=>150k & price_band=10k-20k,3,0.033074032011534985
+global,fuel_std=petrol & power_band=101-125 & transmission_std=automatic,3,0.033074032011534985
+global,fuel_std=petrol & power_band=126-150 & transmission_std=manual,3,0.03290874114230019
+global,fuel_std=petrol & power_band=<=100 & seller_country=DE,3,0.03274771977891279
+global,mileage_band=100k-150k & price_band=10k-20k & transmission_std=manual,3,0.0327227126732352
+global,fuel_std=petrol & make_item=mercedes-benz & transmission_std=automatic,3,0.032683067261795117
+global,age_band=6-7 & fuel_std=petrol & seller_country=DE,3,0.03259828707425402
+global,age_band=0-1 & mileage_band=0-100 & seller_country=DE,3,0.03257023032154258
+global,fuel_std=diesel & mileage_band=60k-100k & seller_country=DE,3,0.03250008843976398
+global,age_band=2-3 & fuel_std=diesel & seller_country=DE,3,0.03249825865154367
+global,body_type_std=sedan & fuel_std=petrol & transmission_std=automatic,3,0.03247813098112025
+global,fuel_std=diesel & mileage_band=100k-150k & seller_country=DE,3,0.03245556359306974
+global,age_band=8+ & mileage_band=100k-150k & transmission_std=manual,3,0.032450684157815574
+global,fuel_std=petrol & power_band=201-300 & transmission_std=automatic,3,0.032433606134426
+global,body_type_std=suv_offroad & mileage_band=10k-30k & seller_country=DE,3,0.03241652811103643
+global,mileage_band=60k-100k & price_band=20k-35k & seller_country=DE,3,0.03237932241722343
+global,age_band=0-1 & fuel_std=diesel & seller_country=DE,3,0.03235065573510522
+global,age_band=4-5 & price_band=10k-20k & seller_country=DE,3,0.0322994216649365
+global,mileage_band=101-10k & price_band=20k-35k & transmission_std=automatic,3,0.032241478371293306
+global,power_band=201-300 & price_band=35k-60k & seller_country=DE,3,0.03204691089053353
+global,age_band=2-3 & mileage_band=60k-100k & transmission_std=automatic,3,0.03191699592689142
+global,body_type_std=sedan & price_band=20k-35k & transmission_std=automatic,3,0.03188162002129873
+global,age_band=2-3 & body_type_std=suv_offroad & price_band=20k-35k,3,0.031866981715536244
+global,power_band=101-125 & price_band=20k-35k & transmission_std=automatic,3,0.0318120880689269
+global,power_band=101-125 & seller_country=DE & transmission_std=automatic,3,0.03178220152799515
+global,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k,3,0.03174865541062277
+global,power_band=<=100 & seller_country=DE & transmission_std=manual,3,0.031735846893080594
+global,age_band=2-3 & power_band=151-200 & transmission_std=automatic,3,0.031706570281555616
+global,age_band=8+ & fuel_std=petrol & mileage_band=100k-150k,3,0.031618130517573895
+global,body_type_std=estate & price_band=20k-35k & transmission_std=automatic,3,0.03157787517672705
+global,body_type_std=suv_offroad & fuel_std=petrol & make_item=other_make,3,0.03151261273020261
+global,age_band=6-7 & price_band=10k-20k & seller_country=DE,3,0.031447960213084936
+global,age_band=6-7 & price_band=20k-35k & transmission_std=automatic,3,0.03144186091901723
+global,age_band=0-1 & price_band=60k-100k & transmission_std=automatic,3,0.03141746374274641
+global,age_band=2-3 & fuel_std=hybrid & transmission_std=automatic,3,0.03138391762537404
+global,age_band=4-5 & power_band=126-150 & transmission_std=automatic,3,0.03138330769596727
+global,age_band=0-1 & power_band=101-125 & price_band=20k-35k,3,0.031328414049357926
+global,age_band=0-1 & power_band=201-300 & price_band=35k-60k,3,0.03128266934385014
+global,fuel_std=petrol & price_band=10k-20k & seller_country=NL,3,0.03126986082630796
+global,age_band=8+ & fuel_std=petrol & mileage_band=60k-100k,3,0.031155194097835116
+global,fuel_std=petrol & mileage_band=100k-150k & transmission_std=manual,3,0.03104052736936227
+global,age_band=2-3 & power_band=201-300 & transmission_std=automatic,3,0.030903293252838915
+global,body_type_std=small_hatchback & fuel_std=petrol & price_band=10k-20k,3,0.030767278995129103
+global,body_type_std=suv_offroad & make_item=other_make & price_band=20k-35k,3,0.03066969029004583
+global,mileage_band=60k-100k & seller_country=DE & transmission_std=manual,3,0.030623945584538046
+global,fuel_std=diesel & power_band=126-150 & transmission_std=manual,3,0.03053977532640372
+global,mileage_band=60k-100k & power_band=101-125 & price_band=10k-20k,3,0.03051171857369228
+global,mileage_band=60k-100k & power_band=126-150 & transmission_std=automatic,3,0.03050744906784489
+global,body_type_std=suv_offroad & power_band=151-200 & seller_country=DE,3,0.030500739844370413
+global,age_band=0-1 & mileage_band=0-100 & price_band=20k-35k,3,0.030492200832675627
+global,make_item=volkswagen & price_band=20k-35k & seller_country=DE,3,0.03047085330343866
+global,fuel_std=diesel & mileage_band=>150k & seller_country=DE,3,0.030282385116746587
+global,make_item=other_make & power_band=151-200 & transmission_std=automatic,3,0.030237250340645574
+global,age_band=0-1 & fuel_std=petrol & power_band=126-150,3,0.030083548130139418
+global,fuel_std=petrol & price_band=35k-60k & seller_country=DE,3,0.03003719349522486
+global,power_band=201-300 & price_band=20k-35k & seller_country=DE,3,0.0300323140599707
+global,age_band=6-7 & fuel_std=petrol & mileage_band=60k-100k,3,0.030010356601326962
+global,age_band=0-1 & make_item=volkswagen & transmission_std=automatic,3,0.029974370766327505
+global,mileage_band=30k-60k & power_band=126-150 & transmission_std=automatic,3,0.029968271472259802
+global,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol,3,0.029957902672344702
+global,age_band=0-1 & power_band=>300 & transmission_std=automatic,3,0.02991520761387077
+global,make_item=other_make & power_band=201-300 & transmission_std=automatic,3,0.02988532107293902
+global,fuel_std=petrol & price_band=20k-35k & transmission_std=manual,3,0.029865803331922364
+global,fuel_std=petrol & mileage_band=10k-30k & transmission_std=manual,3,0.02986153382607497
+global,fuel_std=petrol & mileage_band=30k-60k & price_band=20k-35k,3,0.029813349402940104
+global,age_band=4-5 & mileage_band=60k-100k & price_band=20k-35k,3,0.029748086956415665
+global,age_band=0-1 & mileage_band=10k-30k & price_band=35k-60k,3,0.029641959239637604
+global,age_band=8+ & mileage_band=100k-150k & price_band=10k-20k,3,0.029604143616417836
+global,age_band=8+ & mileage_band=>150k & transmission_std=automatic,3,0.029602313828197526
+global,fuel_std=diesel & make_item=volkswagen & seller_country=DE,3,0.029533391805232463
+global,age_band=8+ & power_band=101-125 & transmission_std=manual,3,0.029512654205402267
+global,age_band=8+ & power_band=<=100 & transmission_std=manual,3,0.02950350526430071
+global,age_band=4-5 & fuel_std=hybrid & transmission_std=automatic,3,0.02949191660557207
+global,mileage_band=30k-60k & price_band=10k-20k & seller_country=DE,3,0.029458980417606466
+global,body_type_std=suv_offroad & fuel_std=petrol & power_band=101-125,3,0.02943946267658981
+global,body_type_std=sedan & fuel_std=petrol & price_band=10k-20k,3,0.029365661218370587
+global,mileage_band=60k-100k & power_band=151-200 & transmission_std=automatic,3,0.02934492361854039
+global,age_band=2-3 & price_band=10k-20k & seller_country=DE,3,0.029280881030829493
+global,power_band=101-125 & price_band=10k-20k & transmission_std=automatic,3,0.029239405831169102
+global,fuel_std=petrol & make_item=volkswagen & price_band=20k-35k,3,0.029205859713796724
+global,fuel_std=petrol & mileage_band=10k-30k & price_band=10k-20k,3,0.02902837025642652
+global,mileage_band=>150k & price_band=10k-20k & transmission_std=automatic,3,0.029016781597697883
+global,age_band=6-7 & fuel_std=diesel & price_band=10k-20k,3,0.028956398586427606
+global,body_type_std=suv_offroad & mileage_band=30k-60k & seller_country=DE,3,0.028923462398462003
+global,age_band=4-5 & fuel_std=diesel & seller_country=DE,3,0.028890526210496398
+global,age_band=0-1 & seller_country=NL & transmission_std=automatic,3,0.02886551910481881
+global,age_band=6-7 & mileage_band=60k-100k & transmission_std=automatic,3,0.028822824046344876
+global,body_type_std=suv_offroad & power_band=126-150 & price_band=10k-20k,3,0.028806965881768846
+global,price_band=<10k & seller_country=DE & transmission_std=manual,3,0.028765490682108454
+global,age_band=0-1 & fuel_std=petrol & transmission_std=manual,3,0.028731944564736076
+global,fuel_std=petrol & make_item=other_make & transmission_std=manual,3,0.028638015436093428
+global,power_band=151-200 & price_band=10k-20k & transmission_std=automatic,3,0.028623987059737704
+global,body_type_std=suv_offroad & power_band=201-300 & seller_country=DE,3,0.02858678136592471
+global,age_band=2-3 & mileage_band=10k-30k & price_band=20k-35k,3,0.028528228142874743
+global,fuel_std=diesel & make_item=mercedes-benz & seller_country=DE,3,0.028524568566434122
+global,age_band=4-5 & fuel_std=petrol & mileage_band=30k-60k,3,0.028479433790333106
+global,age_band=2-3 & fuel_std=petrol & power_band=126-150,3,0.028393433743978472
+global,fuel_std=petrol & power_band=101-125 & price_band=20k-35k,3,0.028374525932368586
+global,body_type_std=suv_offroad & power_band=101-125 & transmission_std=manual,3,0.02831292306228477
+global,body_type_std=sedan & price_band=10k-20k & transmission_std=manual,3,0.028301334403556134
+global,fuel_std=diesel & mileage_band=100k-150k & transmission_std=manual,3,0.028214114498387958
+global,age_band=0-1 & make_item=mercedes-benz & transmission_std=automatic,3,0.02814031304016873
+global,make_item=volkswagen & power_band=126-150 & seller_country=DE,3,0.028136043534321337
+global,age_band=8+ & mileage_band=100k-150k & transmission_std=automatic,3,0.02808541939355939
+global,age_band=0-1 & fuel_std=petrol & mileage_band=0-100,3,0.028041504476271916
+global,mileage_band=60k-100k & power_band=101-125 & transmission_std=manual,3,0.027992100194323508
+global,age_band=4-5 & mileage_band=60k-100k & seller_country=DE,3,0.02788719233635899
+global,age_band=0-1 & fuel_std=petrol & power_band=101-125,3,0.027882922830511598
+global,make_item=audi & seller_country=DE & transmission_std=automatic,3,0.02781034123110591
+global,fuel_std=hybrid & power_band=201-300 & transmission_std=automatic,3,0.027796922784156963
+global,fuel_std=petrol & make_item=other_make & price_band=20k-35k,3,0.027792043348902798
+global,fuel_std=petrol & mileage_band=100k-150k & transmission_std=automatic,3,0.027734100055259604
+global,age_band=4-5 & mileage_band=60k-100k & price_band=10k-20k,3,0.027645050361871117
+global,age_band=0-1 & make_item=other_make & seller_country=DE,3,0.02751513539822901
+global,age_band=4-5 & mileage_band=30k-60k & seller_country=DE,3,0.027482199210263403
+global,age_band=4-5 & power_band=101-125 & price_band=10k-20k,3,0.027482199210263403
+global,age_band=8+ & fuel_std=diesel & mileage_band=100k-150k,3,0.027472440339755076
+global,age_band=0-1 & power_band=151-200 & seller_country=DE,3,0.027417546693145736
+global,fuel_std=diesel & mileage_band=60k-100k & price_band=20k-35k,3,0.02737241191704472
+global,fuel_std=petrol & mileage_band=100k-150k & price_band=10k-20k,3,0.027340695587892656
+global,age_band=4-5 & fuel_std=petrol & mileage_band=60k-100k,3,0.027327887070350478
+global,age_band=2-3 & fuel_std=diesel & price_band=20k-35k,3,0.0273150785528083
+global,age_band=0-1 & mileage_band=10k-30k & price_band=20k-35k,3,0.02729312109416456
+global,body_type_std=suv_offroad & seller_country=DE & transmission_std=manual,3,0.027284582082469776
+global,body_type_std=suv_offroad & power_band=>300 & transmission_std=automatic,3,0.02726506434145312
+global,fuel_std=petrol & make_item=bmw & transmission_std=automatic,3,0.027255915400351563
+global,fuel_std=diesel & mileage_band=>150k & transmission_std=manual,3,0.027226028859419812
+global,make_item=other_make & mileage_band=10k-30k & transmission_std=automatic,3,0.02719858203611514
+global,power_band=<=100 & seller_country=IT & transmission_std=manual,3,0.02716991535399693
+global,fuel_std=diesel & seller_country=IT & transmission_std=manual,3,0.027141858601285488
+global,body_type_std=suv_offroad & power_band=101-125 & price_band=10k-20k,3,0.027083305378235525
+global,fuel_std=diesel & power_band=151-200 & price_band=20k-35k,3,0.027035120955100658
+global,make_item=bmw & price_band=35k-60k & transmission_std=automatic,3,0.026991815967219952
+global,fuel_std=petrol & power_band=<=100 & price_band=<10k,3,0.026978397520271005
+global,age_band=4-5 & body_type_std=suv_offroad & seller_country=DE,3,0.026977787590864232
+global,age_band=0-1 & fuel_std=electric & transmission_std=automatic,3,0.026944241473491858
+global,mileage_band=100k-150k & price_band=10k-20k & seller_country=DE,3,0.026885688250441894
+global,body_type_std=suv_offroad & mileage_band=60k-100k & seller_country=DE,3,0.026872879732899715
+global,age_band=4-5 & power_band=151-200 & transmission_std=automatic,3,0.026782000251290915
+global,age_band=0-1 & mileage_band=0-100 & price_band=35k-60k,3,0.026755163357393016
+global,age_band=0-1 & fuel_std=petrol & price_band=35k-60k,3,0.026713688157732625
+global,fuel_std=petrol & power_band=>300 & seller_country=DE,3,0.02671185836951231
+global,age_band=8+ & mileage_band=>150k & transmission_std=manual,3,0.026678312252139937
+global,body_type_std=small_hatchback & fuel_std=petrol & seller_country=DE,3,0.026583773194090516
+global,body_type_std=suv_offroad & fuel_std=hybrid & price_band=20k-35k,3,0.026543517853243666
+global,fuel_std=diesel & price_band=10k-20k & seller_country=IT,3,0.026513631312311912
+global,fuel_std=hybrid & seller_country=DE & transmission_std=automatic,3,0.026435560348245294
+global,body_type_std=small_hatchback & fuel_std=petrol & power_band=<=100,3,0.02640689366612708
+global,body_type_std=small_hatchback & power_band=<=100 & transmission_std=manual,3,0.026331262419687546
+global,power_band=126-150 & price_band=35k-60k & transmission_std=automatic,3,0.026330652490280774
+global,age_band=0-1 & power_band=151-200 & price_band=35k-60k,3,0.02627392905545112
+global,age_band=0-1 & fuel_std=diesel & price_band=35k-60k,3,0.0262599006790954
+global,mileage_band=30k-60k & price_band=35k-60k & transmission_std=automatic,3,0.02625502124384124
+global,age_band=6-7 & mileage_band=60k-100k & price_band=10k-20k,3,0.02619341837375742
+global,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=30k-60k,3,0.026135475080114226
+global,power_band=>300 & price_band=60k-100k & transmission_std=automatic,3,0.026134865150707457
+global,age_band=8+ & power_band=<=100 & price_band=<10k,3,0.02609765945689446
+global,fuel_std=petrol & power_band=151-200 & price_band=20k-35k,3,0.026047035316132512
+global,mileage_band=10k-30k & power_band=126-150 & price_band=20k-35k,3,0.026026907645709085
+global,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=60k-100k,3,0.026011049481133055
+global,fuel_std=hybrid & power_band=151-200 & transmission_std=automatic,3,0.025966524634438812
+global,fuel_std=petrol & make_item=other_make & price_band=10k-20k,3,0.025910411129015928
+global,fuel_std=diesel & price_band=<10k & transmission_std=manual,3,0.025907971411388845
+global,mileage_band=60k-100k & power_band=126-150 & price_band=10k-20k,3,0.025868935929355536
+global,age_band=0-1 & power_band=201-300 & seller_country=DE,3,0.025864666423508143
+global,mileage_band=10k-30k & power_band=151-200 & transmission_std=automatic,3,0.0258573472706269
+global,make_item=other_make & mileage_band=30k-60k & transmission_std=automatic,3,0.02584636854130503
+global,mileage_band=101-10k & price_band=20k-35k & seller_country=DE,3,0.025798794047576932
+global,price_band=35k-60k & seller_country=NL & transmission_std=automatic,3,0.02578354581240767
+global,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=10k-30k,3,0.02575853870673008
+global,age_band=4-5 & power_band=201-300 & transmission_std=automatic,3,0.025695106048425956
+global,fuel_std=hybrid & mileage_band=10k-30k & transmission_std=automatic,3,0.02564692162529109
+global,body_type_std=small_hatchback & price_band=10k-20k & transmission_std=manual,3,0.025588368402241126
+global,make_item=other_make & mileage_band=101-10k & transmission_std=automatic,3,0.025526765532157308
+global,mileage_band=100k-150k & price_band=<10k & transmission_std=manual,3,0.025446864779870376
+global,mileage_band=30k-60k & seller_country=DE & transmission_std=manual,3,0.02539441085088812
+global,fuel_std=diesel & make_item=bmw & transmission_std=automatic,3,0.02534561649834648
+global,mileage_band=10k-30k & power_band=126-150 & seller_country=DE,3,0.025309020733940254
+global,age_band=0-1 & body_type_std=suv_offroad & make_item=other_make,3,0.02526388595783924
+global,power_band=101-125 & price_band=20k-35k & seller_country=DE,3,0.02521143202885698
+global,age_band=8+ & mileage_band=100k-150k & seller_country=DE,3,0.02521021217004344
+global,age_band=8+ & price_band=<10k & seller_country=DE,3,0.02518520506436585
+global,fuel_std=diesel & power_band=201-300 & seller_country=DE,3,0.02514433979411223
+global,mileage_band=0-100 & price_band=35k-60k & transmission_std=automatic,3,0.025138850429451295
+global,mileage_band=>150k & seller_country=DE & transmission_std=automatic,3,0.025135190853010674
+global,age_band=4-5 & body_type_std=suv_offroad & price_band=20k-35k,3,0.02513275113538359
+global,age_band=8+ & mileage_band=>150k & price_band=10k-20k,3,0.02510652417089246
+global,age_band=6-7 & mileage_band=100k-150k & transmission_std=automatic,3,0.02506504897123207
+global,body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE,3,0.025062609253604987
+global,mileage_band=10k-30k & power_band=201-300 & transmission_std=automatic,3,0.025060169535977905
+global,fuel_std=petrol & make_item=volkswagen & transmission_std=manual,3,0.02505224045368989
+global,mileage_band=0-100 & seller_country=DE & transmission_std=automatic,3,0.02503577235970709
+global,fuel_std=petrol & mileage_band=101-10k & price_band=20k-35k,3,0.025027233348012302
+global,body_type_std=van_minibus & fuel_std=diesel & seller_country=DE,3,0.025015034759876893
+global,age_band=6-7 & fuel_std=diesel & seller_country=DE,3,0.025005885818775334
+global,make_item=other_make & mileage_band=60k-100k & transmission_std=automatic,3,0.024962580830894632
+global,age_band=8+ & mileage_band=>150k & price_band=<10k,3,0.024960751042674322
+global,fuel_std=diesel & mileage_band=60k-100k & price_band=10k-20k,3,0.024953431889793074
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=10k-30k,3,0.024887559513861866
+global,make_item=other_make & price_band=10k-20k & transmission_std=manual,3,0.024822906996744196
+global,price_band=20k-35k & seller_country=DE & transmission_std=manual,3,0.024822906996744196
+global,age_band=8+ & fuel_std=diesel & price_band=<10k,3,0.024808268690981707
+global,age_band=0-1 & power_band=101-125 & transmission_std=automatic,3,0.02480155946750723
+global,mileage_band=10k-30k & price_band=35k-60k & seller_country=DE,3,0.02476313391488069
+global,age_band=4-5 & fuel_std=diesel & price_band=20k-35k,3,0.02475703462081299
+global,body_type_std=suv_offroad & mileage_band=100k-150k & transmission_std=automatic,3,0.024750935326745282
+global,mileage_band=101-10k & price_band=35k-60k & seller_country=DE,3,0.024728977868101545
+global,age_band=2-3 & body_type_std=suv_offroad & mileage_band=30k-60k,3,0.02463992817471306
+global,body_type_std=suv_offroad & mileage_band=60k-100k & price_band=10k-20k,3,0.024580155092849554
+global,age_band=8+ & mileage_band=60k-100k & transmission_std=manual,3,0.02453563024615531
+global,age_band=4-5 & make_item=other_make & transmission_std=automatic,3,0.02445633942327515
+global,mileage_band=60k-100k & power_band=201-300 & transmission_std=automatic,3,0.02444353090573297
+global,age_band=4-5 & mileage_band=100k-150k & transmission_std=automatic,3,0.024425233023529856
+global,power_band=101-125 & seller_country=IT & transmission_std=manual,3,0.024395346482598106
+global,fuel_std=diesel & mileage_band=30k-60k & transmission_std=automatic,3,0.024340452835988763
+global,mileage_band=10k-30k & price_band=10k-20k & transmission_std=manual,3,0.02433801311836168
+global,make_item=other_make & price_band=10k-20k & transmission_std=automatic,3,0.024234935048617474
+global,mileage_band=30k-60k & power_band=126-150 & price_band=20k-35k,3,0.02420809815471957
+global,age_band=4-5 & seller_country=NL & transmission_std=automatic,3,0.024205658437092492
+global,age_band=8+ & fuel_std=petrol & seller_country=NL,3,0.024131247049466495
+global,fuel_std=diesel & mileage_band=10k-30k & transmission_std=automatic,3,0.024119048461331085
+global,age_band=8+ & power_band=126-150 & price_band=10k-20k,3,0.024115998814297233
+global,body_type_std=sedan & price_band=20k-35k & seller_country=DE,3,0.024063544885314973
+global,body_type_std=estate & fuel_std=petrol & transmission_std=automatic,3,0.024036707991417074
+global,make_item=bmw & price_band=20k-35k & transmission_std=automatic,3,0.02398974342709575
+global,age_band=0-1 & power_band=126-150 & price_band=35k-60k,3,0.0239122823924359
+global,mileage_band=60k-100k & power_band=<=100 & transmission_std=manual,3,0.02391045260421559
+global,price_band=10k-20k & seller_country=NL & transmission_std=manual,3,0.023908012886588507
+global,fuel_std=petrol & mileage_band=60k-100k & price_band=20k-35k,3,0.0239019135925208
+global,fuel_std=hybrid & mileage_band=60k-100k & transmission_std=automatic,3,0.023897034157266638
+global,age_band=0-1 & make_item=bmw & transmission_std=automatic,3,0.023895814298453097
+global,mileage_band=100k-150k & power_band=126-150 & price_band=10k-20k,3,0.023865317828114574
+global,power_band=151-200 & price_band=35k-60k & seller_country=DE,3,0.023816523475572938
+global,mileage_band=>150k & price_band=<10k & transmission_std=manual,3,0.023800055381590135
+global,fuel_std=hybrid & mileage_band=30k-60k & transmission_std=automatic,3,0.023756750393709433
+global,age_band=4-5 & fuel_std=diesel & price_band=10k-20k,3,0.023731133358625072
+global,age_band=4-5 & fuel_std=petrol & price_band=20k-35k,3,0.02369697731184593
+global,body_type_std=estate & price_band=20k-35k & seller_country=DE,3,0.023676239712015733
+global,age_band=2-3 & seller_country=DE & transmission_std=manual,3,0.023642693594643355
+global,age_band=4-5 & power_band=101-125 & transmission_std=manual,3,0.023609757406677753
+global,make_item=mercedes-benz & power_band=151-200 & seller_country=DE,3,0.023545104889560083
+global,price_band=60k-100k & seller_country=DE & transmission_std=automatic,3,0.023543275101339772
+global,age_band=6-7 & power_band=126-150 & price_band=10k-20k,3,0.02353168644261113
+global,mileage_band=60k-100k & power_band=126-150 & seller_country=DE,3,0.02349021124295074
+global,body_type_std=estate & fuel_std=petrol & seller_country=DE,3,0.02347496300778148
+global,age_band=4-5 & seller_country=DE & transmission_std=manual,3,0.0234725232901544
+global,age_band=2-3 & power_band=>300 & transmission_std=automatic,3,0.02346154456083253
+global,age_band=2-3 & power_band=101-125 & price_band=10k-20k,3,0.023456055196171596
+global,body_type_std=suv_offroad & mileage_band=30k-60k & price_band=20k-35k,3,0.023451785690324203
+global,age_band=6-7 & seller_country=DE & transmission_std=manual,3,0.02343409773752786
+global,make_item=volkswagen & price_band=35k-60k & transmission_std=automatic,3,0.023392622537867468
+global,power_band=101-125 & price_band=10k-20k & seller_country=IT,3,0.023389572890833616
+global,age_band=0-1 & body_type_std=suv_offroad & power_band=126-150,3,0.023379204090918516
+global,age_band=0-1 & make_item=other_make & mileage_band=101-10k,3,0.02336944522041019
+global,fuel_std=petrol & mileage_band=30k-60k & power_band=126-150,3,0.0232907643269368
+global,body_type_std=sedan & power_band=<=100 & transmission_std=manual,3,0.023289544468123258
+global,fuel_std=petrol & power_band=201-300 & seller_country=DE,3,0.023268196938886293
+global,fuel_std=diesel & make_item=other_make & transmission_std=automatic,3,0.023174877739650414
+global,mileage_band=60k-100k & price_band=35k-60k & transmission_std=automatic,3,0.023162679151515004
+global,age_band=0-1 & make_item=volkswagen & seller_country=DE,3,0.02316206922210823
+global,fuel_std=petrol & make_item=volkswagen & price_band=10k-20k,3,0.0230925372697364
+global,age_band=0-1 & body_type_std=sedan & transmission_std=automatic,3,0.02308155854041453
+global,age_band=6-7 & mileage_band=60k-100k & seller_country=DE,3,0.023071189740499435
+global,fuel_std=petrol & seller_country=IT & transmission_std=manual,3,0.023057161364143715
+global,fuel_std=petrol & mileage_band=100k-150k & seller_country=DE,3,0.023056551434736942
+global,mileage_band=30k-60k & power_band=151-200 & transmission_std=automatic,3,0.023024835105584878
+global,mileage_band=30k-60k & power_band=101-125 & price_band=10k-20k,3,0.02298884927058542
+global,mileage_band=100k-150k & power_band=151-200 & transmission_std=automatic,3,0.022970551388382308
+global,mileage_band=60k-100k & seller_country=NL & transmission_std=automatic,3,0.022966281882534915
+global,age_band=0-1 & mileage_band=101-10k & power_band=126-150,3,0.022928466259315147
+global,mileage_band=101-10k & power_band=126-150 & transmission_std=automatic,3,0.02289370028312923
+global,age_band=2-3 & power_band=101-125 & transmission_std=manual,3,0.022873572612705804
+global,fuel_std=petrol & mileage_band=10k-30k & power_band=126-150,3,0.02283880663651989
+global,fuel_std=petrol & mileage_band=60k-100k & power_band=126-150,3,0.022835147060079268
+global,mileage_band=30k-60k & power_band=126-150 & seller_country=DE,3,0.022779643484063153
+global,body_type_std=estate & power_band=151-200 & transmission_std=automatic,3,0.022765615107707433
+global,body_type_std=suv_offroad & make_item=volkswagen & transmission_std=automatic,3,0.022757076096012647
+global,age_band=6-7 & body_type_std=suv_offroad & transmission_std=automatic,3,0.02274609736669078
+global,mileage_band=30k-60k & power_band=201-300 & transmission_std=automatic,3,0.022691813649488208
+global,age_band=8+ & mileage_band=>150k & seller_country=DE,3,0.022677785273132488
+global,fuel_std=diesel & make_item=volkswagen & power_band=126-150,3,0.02265521788508198
+global,power_band=151-200 & price_band=10k-20k & seller_country=DE,3,0.022610083108980966
+global,make_item=volkswagen & price_band=10k-20k & transmission_std=manual,3,0.02260276395609972
+global,age_band=4-5 & fuel_std=diesel & mileage_band=60k-100k,3,0.02256311854465964
+global,age_band=4-5 & mileage_band=30k-60k & price_band=20k-35k,3,0.02256250861525287
+global,age_band=4-5 & body_type_std=suv_offroad & fuel_std=petrol,3,0.02255031002711746
+global,mileage_band=0-100 & price_band=20k-35k & transmission_std=automatic,3,0.022499075956948743
+global,age_band=0-1 & seller_country=AT & transmission_std=automatic,3,0.022489317086440416
+global,body_type_std=suv_offroad & power_band=151-200 & price_band=20k-35k,3,0.02248443765118625
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=0-100,3,0.022393558169577454
+global,age_band=4-5 & mileage_band=30k-60k & price_band=10k-20k,3,0.022370990781526948
+global,fuel_std=diesel & mileage_band=60k-100k & transmission_std=manual,3,0.022369160993306634
+global,age_band=2-3 & price_band=35k-60k & seller_country=DE,3,0.022367941134493093
+global,age_band=4-5 & power_band=126-150 & price_band=10k-20k,3,0.022365501416866013
+global,make_item=other_make & power_band=126-150 & transmission_std=automatic,3,0.02236489148745924
+global,age_band=0-1 & fuel_std=hybrid & price_band=20k-35k,3,0.0223636716286457
+global,fuel_std=petrol & price_band=<10k & seller_country=DE,3,0.02235147304051029
+global,fuel_std=hybrid & power_band=126-150 & transmission_std=automatic,3,0.022343543958222276
+global,body_type_std=sedan & price_band=10k-20k & seller_country=DE,3,0.022313047487883753
+global,age_band=6-7 & power_band=101-125 & price_band=10k-20k,3,0.022234366594410363
+global,fuel_std=diesel & mileage_band=100k-150k & power_band=126-150,3,0.0222026502652583
+global,mileage_band=100k-150k & power_band=101-125 & transmission_std=manual,3,0.022188011959495806
+global,age_band=2-3 & price_band=10k-20k & transmission_std=automatic,3,0.02216666443025884
+global,fuel_std=petrol & make_item=opel & transmission_std=manual,3,0.022147756618648956
+global,body_type_std=suv_offroad & fuel_std=diesel & price_band=10k-20k,3,0.02213616795992032
+global,age_band=4-5 & mileage_band=60k-100k & transmission_std=manual,3,0.022134948101106777
+global,body_type_std=suv_offroad & fuel_std=diesel & power_band=126-150,3,0.022119699865937516
+global,age_band=6-7 & mileage_band=60k-100k & transmission_std=manual,3,0.022119089936530747
+global,age_band=0-1 & price_band=20k-35k & transmission_std=manual,3,0.022115430360090123
+global,age_band=8+ & power_band=151-200 & transmission_std=automatic,3,0.02211421050127658
+global,make_item=audi & price_band=20k-35k & transmission_std=automatic,3,0.02210201191314117
+global,power_band=<=100 & price_band=10k-20k & seller_country=DE,3,0.022051387772379225
+global,fuel_std=diesel & mileage_band=100k-150k & price_band=20k-35k,3,0.02202028137263393
+global,age_band=4-5 & power_band=126-150 & price_band=20k-35k,3,0.021989784902295407
+global,power_band=101-125 & price_band=<10k & transmission_std=manual,3,0.021961728149583967
+global,body_type_std=estate & price_band=10k-20k & transmission_std=automatic,3,0.021944040196787622
+global,age_band=2-3 & fuel_std=petrol & power_band=101-125,3,0.0219135437264491
+global,age_band=0-1 & power_band=101-125 & seller_country=DE,3,0.0218867068325512
+global,body_type_std=suv_offroad & mileage_band=10k-30k & price_band=20k-35k,3,0.021866579162127777
+global,fuel_std=petrol & make_item=opel & seller_country=DE,3,0.02182083445661999
+global,age_band=6-7 & fuel_std=diesel & transmission_std=manual,3,0.02181961459780645
+global,fuel_std=diesel & power_band=101-125 & seller_country=DE,3,0.02180314650382365
+global,fuel_std=petrol & mileage_band=60k-100k & power_band=101-125,3,0.021747642927807537
+global,age_band=8+ & fuel_std=petrol & power_band=<=100,3,0.021725075539757027
+global,fuel_std=diesel & seller_country=IT & transmission_std=automatic,3,0.021717146457469014
+global,age_band=4-5 & power_band=126-150 & seller_country=DE,3,0.021652493940351344
+global,make_item=other_make & price_band=10k-20k & seller_country=DE,3,0.021613458458318035
+global,age_band=4-5 & body_type_std=suv_offroad & mileage_band=60k-100k,3,0.021612238599504494
+global,age_band=0-1 & body_type_std=suv_offroad & fuel_std=hybrid,3,0.02158052227035243
+global,age_band=4-5 & body_type_std=suv_offroad & price_band=10k-20k,3,0.021559174741115465
+global,make_item=other_make & seller_country=NL & transmission_std=automatic,3,0.021559174741115465
+global,price_band=10k-20k & seller_country=NL & transmission_std=automatic,3,0.02155490523526807
+global,mileage_band=30k-60k & price_band=10k-20k & transmission_std=automatic,3,0.02153111798840402
+global,fuel_std=petrol & make_item=opel & price_band=10k-20k,3,0.02150184137687904
+global,age_band=6-7 & mileage_band=100k-150k & price_band=10k-20k,3,0.02148903285933686
+global,make_item=bmw & power_band=151-200 & transmission_std=automatic,3,0.021459146318405106
+global,age_band=8+ & price_band=20k-35k & transmission_std=automatic,3,0.021390834224846816
+global,age_band=8+ & mileage_band=60k-100k & price_band=10k-20k,3,0.021389614366033274
+global,fuel_std=diesel & mileage_band=>150k & price_band=<10k,3,0.02136704697798277
+global,fuel_std=petrol & make_item=mercedes-benz & seller_country=DE,3,0.021321302272474984
+global,body_type_std=estate & power_band=126-150 & transmission_std=automatic,3,0.021319472484254674
+global,make_item=mercedes-benz & mileage_band=60k-100k & transmission_std=automatic,3,0.021256649755357314
+global,age_band=6-7 & fuel_std=diesel & mileage_band=100k-150k,3,0.02125238024950992
+global,mileage_band=10k-30k & price_band=10k-20k & seller_country=DE,3,0.021227983073239105
+global,age_band=8+ & mileage_band=60k-100k & seller_country=DE,3,0.02122432349679848
+global,fuel_std=diesel & power_band=151-200 & price_band=35k-60k,3,0.021176139073663613
+global,mileage_band=100k-150k & power_band=126-150 & transmission_std=automatic,3,0.021174919214850072
+global,body_type_std=suv_offroad & mileage_band=60k-100k & price_band=20k-35k,3,0.021152961756206335
+global,age_band=8+ & power_band=101-125 & price_band=10k-20k,3,0.021123685144681353
+global,body_type_std=suv_offroad & make_item=volkswagen & seller_country=DE,3,0.021121245427054274
+global,fuel_std=diesel & mileage_band=60k-100k & power_band=126-150,3,0.021108436909512092
+global,fuel_std=diesel & make_item=mercedes-benz & power_band=151-200,3,0.0210669617098517
+global,make_item=volkswagen & price_band=10k-20k & seller_country=DE,3,0.02106635178044493
+global,age_band=6-7 & power_band=101-125 & transmission_std=manual,3,0.021046834039428277
+global,age_band=0-1 & fuel_std=petrol & make_item=other_make,3,0.021027316298411623
+global,age_band=6-7 & power_band=151-200 & transmission_std=automatic,3,0.021016337569089754
+global,make_item=volkswagen & power_band=126-150 & price_band=20k-35k,3,0.02100169926332726
+global,age_band=2-3 & make_item=other_make & seller_country=DE,3,0.020977912016463214
+global,age_band=0-1 & make_item=other_make & price_band=20k-35k,3,0.02097120279298874
+global,age_band=2-3 & fuel_std=diesel & power_band=126-150,3,0.020962053851887184
+global,fuel_std=diesel & seller_country=AT & transmission_std=automatic,3,0.020936436816802823
+global,body_type_std=small_hatchback & seller_country=DE & transmission_std=manual,3,0.020929727593328347
+global,age_band=0-1 & seller_country=DE & transmission_std=manual,3,0.020922408440447102
+global,body_type_std=sedan & fuel_std=petrol & price_band=20k-35k,3,0.02084250768816017
+global,body_type_std=van_minibus & seller_country=DE & transmission_std=automatic,3,0.0208254296647706
+global,mileage_band=100k-150k & seller_country=DE & transmission_std=manual,3,0.020797982841465928
+global,price_band=20k-35k & seller_country=IT & transmission_std=automatic,3,0.020793713335618535
+global,mileage_band=30k-60k & power_band=101-125 & transmission_std=manual,3,0.02078334453570344
+global,mileage_band=100k-150k & power_band=101-125 & price_band=10k-20k,3,0.020750408347737833
+global,age_band=4-5 & price_band=35k-60k & transmission_std=automatic,3,0.020702223924602966
+global,age_band=8+ & fuel_std=diesel & seller_country=IT,3,0.02068270618358631
+global,body_type_std=small_hatchback & fuel_std=petrol & seller_country=NL,3,0.02067965653655246
+global,body_type_std=suv_offroad & power_band=101-125 & seller_country=DE,3,0.020645500489773313
+global,age_band=4-5 & fuel_std=diesel & transmission_std=manual,3,0.02063818133689207
+global,age_band=8+ & body_type_std=suv_offroad & price_band=10k-20k,3,0.020619883454688955
+global,fuel_std=petrol & mileage_band=60k-100k & seller_country=NL,3,0.02060219550189261
+global,age_band=2-3 & seller_country=NL & transmission_std=automatic,3,0.020593656490197825
+global,fuel_std=electric & price_band=35k-60k & transmission_std=automatic,3,0.02059182670197751
+global,age_band=4-5 & fuel_std=diesel & power_band=126-150,3,0.020555230937571285
+global,age_band=8+ & fuel_std=diesel & power_band=126-150,3,0.020505216726216108
+global,age_band=8+ & mileage_band=100k-150k & price_band=<10k,3,0.020488138702826536
+global,age_band=2-3 & body_type_std=suv_offroad & mileage_band=10k-30k,3,0.020476550044097895
+global,age_band=8+ & body_type_std=suv_offroad & transmission_std=automatic,3,0.020460081950115092
+global,body_type_std=estate & price_band=10k-20k & seller_country=DE,3,0.02045642237367447
+global,age_band=0-1 & mileage_band=0-100 & power_band=126-150,3,0.020444223785539062
+global,age_band=2-3 & body_type_std=suv_offroad & power_band=126-150,3,0.02044117413850521
+global,price_band=20k-35k & seller_country=AT & transmission_std=automatic,3,0.02037469183316723
+global,body_type_std=suv_offroad & fuel_std=diesel & price_band=20k-35k,3,0.020368592539099523
+global,mileage_band=10k-30k & power_band=>300 & transmission_std=automatic,3,0.02036188331562505
+global,fuel_std=hybrid & seller_country=IT & transmission_std=automatic,3,0.020357613809777655
+global,make_item=mercedes-benz & power_band=201-300 & transmission_std=automatic,3,0.02034968472748964
+global,power_band=>300 & price_band=35k-60k & seller_country=DE,3,0.020328947127659446
+global,fuel_std=petrol & mileage_band=30k-60k & power_band=101-125,3,0.02032040811596466
+global,fuel_std=petrol & make_item=audi & transmission_std=automatic,3,0.02031308896308341
+global,mileage_band=101-10k & power_band=201-300 & transmission_std=automatic,3,0.020306379739608936
+global,power_band=101-125 & price_band=20k-35k & transmission_std=manual,3,0.02028198256333812
+global,age_band=8+ & make_item=other_make & transmission_std=automatic,3,0.02028076270452458
+global,make_item=mercedes-benz & power_band=>300 & transmission_std=automatic,3,0.020217939975627222
+global,body_type_std=estate & fuel_std=diesel & price_band=10k-20k,3,0.02021611018740691
+global,age_band=2-3 & power_band=151-200 & price_band=20k-35k,3,0.020213060540373057
+global,make_item=volkswagen & seller_country=DE & transmission_std=manual,3,0.020154507317323093
+global,age_band=2-3 & mileage_band=30k-60k & price_band=10k-20k,3,0.020141698799780915
+global,age_band=2-3 & make_item=bmw & transmission_std=automatic,3,0.020094124306052816
+global,fuel_std=petrol & mileage_band=10k-30k & power_band=101-125,3,0.02008070585910387
+global,body_type_std=suv_offroad & power_band=201-300 & price_band=35k-60k,3,0.020036181012409622
+global,fuel_std=petrol & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.07126049231061997
+global,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.05332368831631427
+global,age_band=0-1 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.05326635495207785
+global,fuel_std=petrol & price_band=10k-20k & seller_country=DE & transmission_std=manual,4,0.05242465237073461
+global,body_type_std=suv_offroad & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.05172323355294858
+global,age_band=0-1 & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.05052716198627171
+global,age_band=0-1 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.05029172923525831
+global,power_band=126-150 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04910602646849654
+global,fuel_std=petrol & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.04759767104555319
+global,age_band=2-3 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04572823741380173
+global,age_band=0-1 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.04409911596831783
+global,age_band=0-1 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04333670420985475
+global,fuel_std=petrol & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.04313664736443404
+global,fuel_std=petrol & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.0427121364973218
+global,fuel_std=diesel & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.041489228036747025
+global,fuel_std=diesel & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04063227722023453
+global,power_band=151-200 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.040252291199816534
+global,age_band=2-3 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.03942217727720194
+global,age_band=0-1 & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.03910257426805422
+global,age_band=0-1 & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.03784489983129353
+global,age_band=0-1 & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.03783026152553103
+global,fuel_std=petrol & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.03778207710239617
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.03696538162673052
+global,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k & transmission_std=automatic,4,0.03688243122740974
+global,body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03533504032243308
+global,fuel_std=petrol & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.03485868545574535
+global,body_type_std=suv_offroad & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.0347482882331199
+global,body_type_std=suv_offroad & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.034729990350916784
+global,fuel_std=petrol & power_band=<=100 & price_band=10k-20k & transmission_std=manual,4,0.03454457181125856
+global,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k & transmission_std=automatic,4,0.03401454315677503
+global,fuel_std=petrol & power_band=101-125 & seller_country=DE & transmission_std=manual,4,0.033873039534404285
+global,fuel_std=diesel & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03324542217483748
+global,fuel_std=diesel & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.03319845761051616
+global,fuel_std=petrol & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.03255681187459363
+global,body_type_std=suv_offroad & make_item=other_make & seller_country=DE & transmission_std=automatic,4,0.03254766293349208
+global,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & transmission_std=automatic,4,0.032488499781035345
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.03248545013400149
+global,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k & transmission_std=manual,4,0.03236163446442709
+global,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.0318864994565529
+global,age_band=0-1 & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.03182916609231647
+global,age_band=2-3 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.03173706675189414
+global,power_band=201-300 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03170596035214884
+global,age_band=0-1 & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.03162727945867545
+global,age_band=8+ & fuel_std=petrol & price_band=<10k & transmission_std=manual,4,0.03150590350672813
+global,fuel_std=petrol & make_item=other_make & seller_country=DE & transmission_std=automatic,4,0.03149553470681303
+global,age_band=2-3 & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.031268640967494425
+global,mileage_band=10k-30k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.03118630049758041
+global,age_band=2-3 & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.031007591181396666
+global,age_band=0-1 & power_band=201-300 & price_band=35k-60k & transmission_std=automatic,4,0.030956967040634716
+global,age_band=4-5 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.030791676171399922
+global,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.030647732831402093
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k & transmission_std=automatic,4,0.030255548222848688
+global,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & seller_country=DE,4,0.030201874435052886
+global,age_band=2-3 & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.029996328224971242
+global,fuel_std=petrol & power_band=101-125 & price_band=10k-20k & seller_country=DE,4,0.029973760836920736
+global,mileage_band=30k-60k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.0299414345783619
+global,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k & transmission_std=manual,4,0.02987312248480361
+global,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.029700512462687567
+global,power_band=101-125 & price_band=10k-20k & seller_country=DE & transmission_std=manual,4,0.02967977486285737
+global,fuel_std=petrol & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.02945959034701324
+global,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & seller_country=DE,4,0.029383349171166927
+global,fuel_std=petrol & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.029321746301083113
+global,power_band=201-300 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.029111930585154076
+global,age_band=0-1 & mileage_band=10k-30k & price_band=35k-60k & transmission_std=automatic,4,0.028938100704224493
+global,mileage_band=60k-100k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.028850880799056317
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.0286014196716872
+global,age_band=2-3 & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.028530667860501825
+global,body_type_std=suv_offroad & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.0284464976023675
+global,body_type_std=suv_offroad & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.028348298967877456
+global,make_item=other_make & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.028210454921947334
+global,age_band=2-3 & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.027999419347204756
+global,age_band=2-3 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.02799149026491674
+global,fuel_std=petrol & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.02798234132381518
+global,fuel_std=petrol & power_band=<=100 & seller_country=DE & transmission_std=manual,4,0.027907320006782414
+global,age_band=2-3 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.027804851866444977
+global,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k & transmission_std=automatic,4,0.02769994400848046
+global,age_band=0-1 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.02763407163254925
+global,body_type_std=estate & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.027366922552383786
+global,age_band=4-5 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.027283972153063003
+global,age_band=2-3 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.027141858601285488
+global,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,4,0.027121121001455292
+global,fuel_std=diesel & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.026994255684847035
+global,body_type_std=suv_offroad & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.026991206037813183
+global,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.02692228401484812
+global,age_band=2-3 & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.026713078228325852
+global,age_band=0-1 & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.026646595922987872
+global,body_type_std=suv_offroad & make_item=other_make & price_band=20k-35k & transmission_std=automatic,4,0.026375177336975017
+global,age_band=0-1 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.026276368773078203
+global,age_band=0-1 & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.026253191455620925
+global,age_band=0-1 & fuel_std=petrol & price_band=35k-60k & transmission_std=automatic,4,0.026170241056300145
+global,fuel_std=diesel & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.02616414176223244
+global,age_band=4-5 & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.025984822516641925
+global,fuel_std=petrol & power_band=>300 & seller_country=DE & transmission_std=automatic,4,0.025876865011643553
+global,fuel_std=petrol & power_band=<=100 & price_band=<10k & transmission_std=manual,4,0.02582075150622067
+global,age_band=0-1 & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.025684737248510857
+global,age_band=2-3 & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.02564692162529109
+global,power_band=126-150 & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.025613375507918715
+global,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.025588368402241126
+global,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,4,0.025523105955716684
+global,age_band=0-1 & power_band=151-200 & price_band=35k-60k & transmission_std=automatic,4,0.025520666238089604
+global,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,4,0.02531938953385535
+global,fuel_std=diesel & make_item=mercedes-benz & seller_country=DE & transmission_std=automatic,4,0.025260836310805387
+global,body_type_std=suv_offroad & fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,4,0.024900977960810814
+global,fuel_std=diesel & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.024895488596149883
+global,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k & seller_country=DE,4,0.024741786385643727
+global,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & seller_country=DE,4,0.02465822605691617
+global,fuel_std=diesel & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.02463199909242504
+global,age_band=8+ & power_band=<=100 & price_band=<10k & transmission_std=manual,4,0.024544169257850097
+global,age_band=8+ & fuel_std=petrol & seller_country=DE & transmission_std=manual,4,0.024447800411580362
+global,make_item=volkswagen & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.024405715282513202
+global,age_band=0-1 & mileage_band=0-100 & seller_country=DE & transmission_std=automatic,4,0.024266651377769538
+global,age_band=0-1 & mileage_band=0-100 & price_band=35k-60k & transmission_std=automatic,4,0.024262991801328914
+global,fuel_std=petrol & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.02420809815471957
+global,fuel_std=diesel & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.024092211567433186
+global,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k & seller_country=DE,4,0.024064154814721746
+global,mileage_band=10k-30k & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.024054395944213415
+global,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,4,0.023947048368621816
+global,mileage_band=101-10k & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.02384884973413177
+global,fuel_std=petrol & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.0237945660169292
+global,fuel_std=diesel & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.023616466630152225
+global,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k & seller_country=DE,4,0.02346337434905284
+global,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.023456665125578365
+global,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k & seller_country=DE,4,0.02342311900820599
+global,age_band=0-1 & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.023400551620155485
+global,age_band=2-3 & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.02333101966778365
+global,fuel_std=diesel & mileage_band=100k-150k & seller_country=DE & transmission_std=automatic,4,0.023323700514902405
+global,body_type_std=sedan & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.023307232420919602
+global,age_band=0-1 & make_item=other_make & seller_country=DE & transmission_std=automatic,4,0.02321269336287018
+global,power_band=151-200 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.02311693444600722
+global,body_type_std=small_hatchback & fuel_std=petrol & power_band=<=100 & transmission_std=manual,4,0.023010806729229158
+global,age_band=0-1 & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.022966281882534915
+global,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k & seller_country=DE,4,0.022941274776857326
+global,age_band=0-1 & fuel_std=diesel & price_band=35k-60k & transmission_std=automatic,4,0.022718040613979338
+global,age_band=4-5 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.022711941319911635
+global,age_band=6-7 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.022711331390504862
+global,body_type_std=suv_offroad & fuel_std=petrol & make_item=other_make & transmission_std=automatic,4,0.02258629586211692
+global,body_type_std=small_hatchback & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.022488707157033647
+global,body_type_std=suv_offroad & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.022486267439406564
+global,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,4,0.022478948286525316
+global,age_band=0-1 & body_type_std=suv_offroad & make_item=other_make & transmission_std=automatic,4,0.02245638089847481
+global,make_item=volkswagen & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.022411856051780567
+global,body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.022381359581442044
+global,age_band=8+ & fuel_std=diesel & price_band=10k-20k & transmission_std=automatic,4,0.02233866452296811
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE,4,0.02233866452296811
+global,age_band=0-1 & body_type_std=suv_offroad & mileage_band=10k-30k & transmission_std=automatic,4,0.022264253135342117
+global,mileage_band=10k-30k & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.022215458782800478
+global,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE & transmission_std=manual,4,0.02220508998288538
+global,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE & transmission_std=manual,4,0.022077614736870355
+global,fuel_std=petrol & make_item=volkswagen & seller_country=DE & transmission_std=automatic,4,0.02207029558398911
+global,age_band=2-3 & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.022067855866362028
+global,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k & seller_country=DE,4,0.022036139537209964
+global,make_item=mercedes-benz & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.02201845158441362
+global,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & price_band=20k-35k,4,0.021978806172973542
+global,fuel_std=petrol & make_item=volkswagen & price_band=20k-35k & transmission_std=automatic,4,0.021930011820431902
+global,age_band=0-1 & fuel_std=petrol & power_band=126-150 & seller_country=DE,4,0.02186169972687361
+global,fuel_std=diesel & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.02180924579789135
+global,body_type_std=estate & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.021800096856789797
+global,fuel_std=petrol & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.021790337986281466
+global,mileage_band=60k-100k & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.021784238692213763
+global,fuel_std=petrol & make_item=other_make & price_band=20k-35k & transmission_std=automatic,4,0.021728125186790882
+global,age_band=2-3 & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.021695188998825277
+global,fuel_std=diesel & make_item=volkswagen & seller_country=DE & transmission_std=automatic,4,0.021691529422384653
+global,age_band=2-3 & fuel_std=petrol & price_band=10k-20k & seller_country=DE,4,0.021681770551876325
+global,age_band=2-3 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.021668352104927374
+global,age_band=0-1 & mileage_band=0-100 & price_band=20k-35k & transmission_std=automatic,4,0.021628706693487296
+global,age_band=8+ & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.021625657046453445
+global,age_band=2-3 & fuel_std=petrol & mileage_band=30k-60k & transmission_std=automatic,4,0.021520749188488925
+global,age_band=4-5 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.02143352928332075
+global,age_band=4-5 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.021359727825101524
+global,age_band=0-1 & power_band=126-150 & price_band=35k-60k & transmission_std=automatic,4,0.02134082001349164
+global,fuel_std=diesel & power_band=126-150 & price_band=10k-20k & transmission_std=automatic,4,0.02133289093120362
+global,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & transmission_std=automatic,4,0.02129995474323802
+global,body_type_std=suv_offroad & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.021190167450019334
+global,age_band=4-5 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.02115845112086727
+global,age_band=8+ & fuel_std=diesel & mileage_band=>150k & transmission_std=automatic,4,0.02113344401518968
+global,age_band=0-1 & body_type_std=suv_offroad & power_band=126-150 & transmission_std=automatic,4,0.021093798603749603
+global,age_band=8+ & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.021043174462987653
+global,age_band=2-3 & fuel_std=diesel & price_band=20k-35k & transmission_std=automatic,4,0.020940706322650215
+global,mileage_band=10k-30k & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.02089496161714243
+global,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE,4,0.020875443876125777
+global,body_type_std=sedan & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.020866294935024222
+global,fuel_std=petrol & mileage_band=10k-30k & price_band=10k-20k & transmission_std=manual,4,0.020808961570787796
+global,body_type_std=suv_offroad & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.020726011171467013
+global,fuel_std=petrol & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.02069551470112849
+global,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE & transmission_std=manual,4,0.020657699077908723
+global,age_band=0-1 & fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,4,0.02061805366646864
+global,age_band=0-1 & make_item=other_make & mileage_band=101-10k & transmission_std=automatic,4,0.020598535925451987
+global,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,4,0.020579628113842105
+global,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & price_band=20k-35k,4,0.020522904679012452
+global,fuel_std=diesel & mileage_band=>150k & price_band=10k-20k & transmission_std=automatic,4,0.020519245102571828
+global,age_band=4-5 & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.02050460679680934
+global,age_band=0-1 & body_type_std=suv_offroad & fuel_std=hybrid & transmission_std=automatic,4,0.020500337290961942
+global,body_type_std=sedan & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.020489358561640077
+global,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,4,0.02041372731520054
+global,age_band=0-1 & fuel_std=petrol & power_band=126-150 & price_band=20k-35k,4,0.020408847879946374
+global,mileage_band=101-10k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.020327727268845904
+global,age_band=0-1 & mileage_band=101-10k & power_band=126-150 & transmission_std=automatic,4,0.02029906058672769
+global,fuel_std=diesel & mileage_band=>150k & seller_country=DE & transmission_std=automatic,4,0.0202679541869824
+global,age_band=8+ & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.020235017999016794
+global,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & transmission_std=manual,4,0.020167315834865272
+global,body_type_std=suv_offroad & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.020132549858679356
+global,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,4,0.020127060494018422
+global,body_type_std=suv_offroad & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.02008375550613772
+global,fuel_std=petrol & power_band=126-150 & seller_country=DE & transmission_std=manual,4,0.020081925717917407
+global,age_band=8+ & price_band=<10k & seller_country=DE & transmission_std=manual,4,0.02008070585910387
+global,fuel_std=petrol & make_item=mercedes-benz & seller_country=DE & transmission_std=automatic,4,0.02004228030647733
+global,power_band=>300 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.020014833483172657
