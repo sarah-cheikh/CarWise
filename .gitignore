@@ -27,14 +27,26 @@ data/processed/*
 # Trained models
 models/*
 !models/.gitkeep
+!models/hgbr_primary.joblib
 
 # Generated results
 results/figures/*
 results/metrics/*
 results/tables/*
+
+# Keep directory placeholders
 !results/figures/.gitkeep
 !results/metrics/.gitkeep
 !results/tables/.gitkeep
+
+# Keep final experimental results
+!results/figures/module1_conformal_and_models.png
+!results/figures/module1/
+!results/figures/module1/**
+!results/figures/module2/
+!results/figures/module2/**
+!results/metrics/module1_summary.json
+!results/tables/module1_*.csv
 
 # IDE files
 .vscode/
