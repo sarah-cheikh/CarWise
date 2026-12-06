@@ -16,6 +16,7 @@ from src.similarity.finder import (
     SimilarListingFinder,
 )
 from src.services.market_patterns_service import MarketPatternsService
+from src.services.deal_intelligence_service import DealIntelligenceService
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +37,7 @@ class CarWiseService:
     ) -> None:
         self.model_path = Path(model_path)
         self.pool_path = Path(pool_path)
+        self.deal_intelligence_service = DealIntelligenceService()
         self.bundle = joblib.load(self.model_path)
         required_keys = {"feature_builder", "model", "conformal", "smearing_factor"}
         missing = required_keys - set(self.bundle)
@@ -155,9 +157,30 @@ class CarWiseService:
                 "error": str(exc),
             }
 
+        try:
+            deal_intelligence_result = self.deal_intelligence_service.evaluate_deal(
+                seller_asking_price_eur=seller_asking_price_eur,
+                regression_result=regression_result,
+                comparative_result=comparative_result,
+                market_patterns_result=market_patterns_result,
+            )
+        except Exception as exc:
+            LOGGER.exception("Module 4 deal evaluation failed")
+            deal_intelligence_result = {
+                "status": "insufficient_evidence",
+                "seller_asking_price_eur": None,
+                "model_comparison": None,
+                "comparable_comparison": None,
+                "market_patterns_context": None,
+                "decision_basis": [],
+                "reasons": ["module4_evaluation_error"],
+                "error": str(exc),
+            }
+
         return {
             "regression_result": regression_result,
             "comparative_result": comparative_result,
             "market_patterns_result": market_patterns_result,
+            "deal_intelligence_result": deal_intelligence_result,
             "seller_asking_price_eur": seller_asking_price_eur,
         }

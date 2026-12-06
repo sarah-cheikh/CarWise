@@ -233,3 +233,29 @@ def test_market_patterns_error_does_not_change_module1_or_module3_results(servic
     assert result["comparative_result"]["similarity_result"] is state["finder"].result
     assert result["market_patterns_result"]["status"] == "error"
     assert "saved rule read failed" in result["market_patterns_result"]["error"]
+
+
+def test_deal_intelligence_is_added_after_existing_module_results(service_factory):
+    create, state = service_factory
+    service = create()
+
+    result = service.evaluate_vehicle(_vehicle(), seller_asking_price_eur=17_000.0)
+
+    assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
+    assert result["comparative_result"]["similarity_result"] is state["finder"].result
+    assert result["seller_asking_price_eur"] == 17_000.0
+    assert result["deal_intelligence_result"]["status"] == "underpriced"
+    assert result["deal_intelligence_result"]["decision_basis"] == ["module1_prediction_interval"]
+
+
+def test_deal_intelligence_exception_does_not_crash_carwise_evaluation(service_factory):
+    create, state = service_factory
+    service = create()
+    service.deal_intelligence_service.evaluate_deal = lambda **kwargs: (_ for _ in ()).throw(RuntimeError("synthetic Module 4 failure"))
+
+    result = service.evaluate_vehicle(_vehicle(), seller_asking_price_eur=25_000.0)
+
+    assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
+    assert result["comparative_result"]["similarity_result"] is state["finder"].result
+    assert result["deal_intelligence_result"]["status"] == "insufficient_evidence"
+    assert "synthetic Module 4 failure" in result["deal_intelligence_result"]["error"]
