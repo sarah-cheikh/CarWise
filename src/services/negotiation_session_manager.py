@@ -76,7 +76,7 @@ def _positive_finite(value: Any, label: str) -> float:
 
 
 class NegotiationSessionManager:
-    """Coordinate Stage 1 calculations and explanations without rerunning Modules 1–4."""
+    """Coordinate negotiation without rerunning the Modules 1–5 analysis snapshot."""
 
     def __init__(
         self,

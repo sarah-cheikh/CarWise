@@ -37,12 +37,13 @@ def _comparative(*, eligible=True, status="moderate", stats=_DEFAULT_STATS):
 _DEFAULT = object()
 
 
-def _evaluate(service, ask, *, regression=_DEFAULT, comparative=_DEFAULT, patterns=None):
+def _evaluate(service, ask, *, regression=_DEFAULT, comparative=_DEFAULT, patterns=None, depreciation=None):
     return service.evaluate_deal(
         seller_asking_price_eur=ask,
         regression_result=_regression() if regression is _DEFAULT else regression,
         comparative_result=_comparative() if comparative is _DEFAULT else comparative,
         market_patterns_result=patterns,
+        depreciation_result=depreciation,
     )
 
 
@@ -233,3 +234,20 @@ def test_module1_point_deviation_is_ask_minus_prediction(service):
     result = _evaluate(service, 27_500.0)
     assert result["model_comparison"]["point_prediction_eur"] == 25_000.0
     assert result["model_comparison"]["deviation_from_point_eur"] == 2_500.0
+
+
+def test_future_projection_is_separate_and_cannot_change_current_deal_verdict(service):
+    base = _evaluate(service, 25_000.0)
+    outlook = {
+        "status": "available",
+        "methodology": "cross_sectional_conditional_projection",
+        "forecasts": [{"forecast_horizon_years": 3, "estimated_future_advertised_price_eur": 17_000.0}],
+        "assumptions": {"annual_mileage_km": 15_000},
+        "uncertainty": None,
+        "limitations": ["Not guaranteed resale value."],
+    }
+    integrated = _evaluate(service, 25_000.0, depreciation=outlook)
+    assert integrated["status"] == base["status"] == "within_expected_range"
+    assert integrated["current_deal_assessment"] == base["current_deal_assessment"]
+    assert integrated["future_ownership_outlook"]["forecasts"] == outlook["forecasts"]
+    assert "immediate discount" in integrated["future_ownership_outlook"]["interpretation"]

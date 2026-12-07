@@ -2,7 +2,7 @@
 
 This service does not predict transaction prices, seller behavior, or offer
 acceptance. It consumes a result from ``CarWiseService.evaluate_vehicle`` and
-never invokes Modules 1–4 itself.
+never invokes Modules 1–5 itself.
 """
 
 from __future__ import annotations
@@ -185,6 +185,9 @@ class NegotiationIntelligenceService:
         comparative = _mapping(analysis.get("comparative_result"))
         deal = _mapping(analysis.get("deal_intelligence_result"))
         patterns = _mapping(analysis.get("market_patterns_result"))
+        depreciation = _mapping(analysis.get("depreciation_result"))
+        if not depreciation:
+            depreciation = _mapping(deal.get("future_ownership_outlook"))
 
         raw_top_level_ask = analysis.get("seller_asking_price_eur")
         raw_deal_ask = deal.get("seller_asking_price_eur")
@@ -250,11 +253,11 @@ class NegotiationIntelligenceService:
         ranges_disjoint = bool(
             model_valid and comparable_eligible and (upper < p25 or p75 < lower)
         )
-        module4_reasons = deal.get("reasons", ())
-        if not isinstance(module4_reasons, (list, tuple, set)):
-            module4_reasons = ()
-        module4_conflict = "module1_module3_conflicting_signals" in module4_reasons
-        disagreement = ranges_disjoint or module4_conflict
+        module5_reasons = deal.get("reasons", ())
+        if not isinstance(module5_reasons, (list, tuple, set)):
+            module5_reasons = ()
+        module5_conflict = "module1_module3_conflicting_signals" in module5_reasons
+        disagreement = ranges_disjoint or module5_conflict
 
         evidence_reasons: list[str] = []
         if not asking:
@@ -265,7 +268,7 @@ class NegotiationIntelligenceService:
             evidence_reasons.append("module3_comparable_price_evidence_ineligible")
         if ranges_disjoint:
             evidence_reasons.append("module1_interval_and_module3_iqr_do_not_overlap")
-        if module4_conflict:
+        if module5_conflict:
             evidence_reasons.append("module4_reports_conflicting_price_signals")
         if ask_conflict:
             evidence_reasons.append("seller_asking_price_mismatch_between_service_and_module4")
@@ -306,6 +309,18 @@ class NegotiationIntelligenceService:
             ),
             patterns=patterns,
         )
+        forecast_rows = depreciation.get("forecasts", ())
+        if isinstance(forecast_rows, (list, tuple)) and any(
+            isinstance(row, Mapping) and row.get("status") == "estimated" for row in forecast_rows
+        ):
+            arguments.append({
+                "type": "future_ownership_outlook",
+                "statement": (
+                    "A conditional future advertised-price projection is available under the stated mileage assumptions. "
+                    "It describes a separate ownership-planning scenario and does not establish an immediate discount or resale value."
+                ),
+                "evidence_source": "Module 4 conditional projection",
+            })
         exploratory_count = len(_frame_records(comparative.get("exploratory_neighbors")))
         if vehicle_features is None:
             evidence_reasons.append("vehicle_features_not_supplied_for_argument_comparison")
@@ -358,15 +373,23 @@ class NegotiationIntelligenceService:
                     "strategy_eligible": strategy_eligible,
                     "seller_asking_price_consistent_across_service_outputs": not ask_conflict,
                 },
+                "module5": {
+                    "verdict": _clean_json(deal.get("status", "unavailable")),
+                    "decision_basis": _clean_json(deal.get("decision_basis", [])),
+                    "reasons": _clean_json(module5_reasons),
+                },
+                # Retained for callers created before the six-module renumbering.
                 "module4": {
                     "verdict": _clean_json(deal.get("status", "unavailable")),
                     "decision_basis": _clean_json(deal.get("decision_basis", [])),
-                    "reasons": _clean_json(module4_reasons),
+                    "reasons": _clean_json(module5_reasons),
                 },
+                "future_ownership_outlook": _clean_json(deal.get("future_ownership_outlook", depreciation)),
                 "references_disagree": disagreement,
                 "disagreement_details": {
                     "model_interval_and_comparable_iqr_disjoint": ranges_disjoint,
-                    "module4_conflict_reason": module4_conflict,
+                    "module5_conflict_reason": module5_conflict,
+                    "module4_conflict_reason": module5_conflict,
                     "interpretation": "Disjoint ranges are a descriptive warning only; Module 1 intervals and Module 3 listing quartiles have different statistical meanings.",
                 },
             },
@@ -400,6 +423,7 @@ class NegotiationIntelligenceService:
                 "CarWise does not estimate seller acceptance probability or reservation price.",
                 "Retrieved listings may differ on unmodeled version, equipment, condition, age, or current availability.",
                 "Association rules are descriptive population patterns, not causal or individual-vehicle evidence.",
+                "Conditional future advertised-price projections are not guaranteed resale values and do not determine an immediate discount.",
             ])),
             "counteroffer_evaluation": None,
         }

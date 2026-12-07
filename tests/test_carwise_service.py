@@ -15,7 +15,10 @@ class _FeatureBuilder:
 
     def transform_user_input(self, vehicle):
         self.inputs.append(dict(vehicle))
-        return pd.DataFrame([vehicle])
+        row = dict(vehicle)
+        if "vehicle_age" not in row and "reg_year" in row:
+            row["vehicle_age"] = 2026 - float(row["reg_year"])
+        return pd.DataFrame([row])
 
 
 class _Model:
@@ -93,7 +96,9 @@ def service_factory(monkeypatch):
     created.update(bundle=bundle, builder=builder, model=model, conformal=conformal)
     created["market_patterns"] = _MarketPatterns()
     monkeypatch.setattr(carwise_service.joblib, "load", lambda path: created.setdefault("loaded", []).append(path) or bundle)
-    monkeypatch.setattr(carwise_service.pd, "read_parquet", lambda path: created.setdefault("read", []).append(path) or pd.DataFrame({"make_clean": ["x"]}))
+    monkeypatch.setattr(carwise_service.pd, "read_parquet", lambda path: created.setdefault("read", []).append(path) or pd.DataFrame({
+        "make_clean": ["x", "x"], "vehicle_age": [0.0, 10.0], "mileage_km": [0.0, 200_000.0],
+    }))
     monkeypatch.setattr(carwise_service, "SimilarListingFinder", _Finder)
 
     def create():
@@ -127,6 +132,9 @@ def test_normal_vehicle_returns_median_prediction_interval_and_comparables(servi
     assert result["comparative_result"]["similarity_result"] is state["finder"].result
     assert result["comparative_result"]["price_stats"]["median"] == 22_500.0
     assert result["market_patterns_result"] == {"status": "matched", "test_marker": True}
+    assert result["depreciation_result"]["methodology"] == "cross_sectional_conditional_projection"
+    assert result["deal_intelligence_result"]["current_deal_assessment"]["status"] == result["deal_intelligence_result"]["status"]
+    assert result["deal_intelligence_result"]["future_ownership_outlook"]["status"] == "available"
     service.evaluate_vehicle(_vehicle())
     assert len(state["loaded"]) == len(state["read"]) == 1
 

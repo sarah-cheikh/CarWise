@@ -17,6 +17,7 @@ class Explanation(TypedDict):
     suggested_message: str
     evidence_limitations: list[str]
     technical_explanation: str
+    future_ownership_outlook: dict[str, Any]
 
 
 def _map(value: Any) -> Mapping[str, Any]:
@@ -49,7 +50,8 @@ class NegotiationExplanationService:
         pos = _map(report.get("negotiation_position"))
         model = _map(pos.get("module1"))
         comp = _map(pos.get("module3"))
-        verdict = _map(pos.get("module4"))
+        verdict = _map(pos.get("module5", pos.get("module4")))
+        future = _map(pos.get("future_ownership_outlook"))
         constraints = _map(buyer_constraints) if buyer_constraints is not None else _map(report.get("buyer_constraints"))
         evaluation = _map(offer_evaluation)
         decision = verdict.get("verdict", "unavailable")
@@ -149,6 +151,32 @@ class NegotiationExplanationService:
             evidence.append({"source": "Module 3 verified comparable listings", "available": False,
                              "statement": f"Reliable comparable-price statistics are unavailable ({count} verified priced listings were eligible).", "values": None})
 
+        forecasts = future.get("forecasts", ())
+        supported_forecasts = [
+            row for row in forecasts
+            if isinstance(row, Mapping)
+            and row.get("status") == "estimated"
+            and _money(row.get("estimated_future_advertised_price_eur"))
+        ] if isinstance(forecasts, (list, tuple)) else []
+        if supported_forecasts:
+            first, last = supported_forecasts[0], supported_forecasts[-1]
+            future_statement = (
+                f"The conditional projection estimates { _money(first.get('estimated_future_advertised_price_eur')) } "
+                f"after {first.get('forecast_horizon_years')} year(s) and "
+                f"{ _money(last.get('estimated_future_advertised_price_eur')) } after "
+                f"{last.get('forecast_horizon_years')} year(s) under the stated mileage assumption. "
+                "This is a cross-sectional advertised-price projection, not a guaranteed resale value."
+            )
+            future_available = True
+        else:
+            future_statement = "A supported future advertised-price projection is unavailable for the supplied inputs."
+            future_available = False
+        evidence.append({
+            "source": "Module 4 conditional future ownership projection",
+            "available": future_available,
+            "statement": future_statement,
+            "values": {"methodology": future.get("methodology"), "forecasts": supported_forecasts} if future_available else None,
+        })
         if disagreement:
             evidence.append({"source": "Evidence comparison", "available": True,
                              "statement": "The available price references conflict; they should be considered separately rather than averaged.",
@@ -243,14 +271,15 @@ class NegotiationExplanationService:
         limitations = list(report.get("evidence_limitations", ())) if isinstance(report.get("evidence_limitations"), (list, tuple)) else []
         if disagreement and "The model estimate and comparable listing statistics do not fully agree." not in limitations:
             limitations.append("The model estimate and comparable listing statistics do not fully agree.")
-        position_summary = f"The Module 4 verdict is {decision}."
+        position_summary = f"The Module 5 current-deal verdict is {decision}."
         basis = verdict.get("decision_basis", [])
         technical = (f"{position_summary} Decision basis: {', '.join(map(str, basis)) or 'none recorded'}. "
                      f"Module 1 estimate: {model.get('point_prediction_eur') if model.get('available') else 'unavailable'} EUR; "
                      f"90% interval: {model.get('prediction_interval_90_eur') if model.get('available') else 'unavailable'}. "
                      f"Module 3 verified priced count: {comp.get('verified_priced_neighbor_count', 0)}; median/P25/P75: "
                      f"{comp.get('median_eur')}/{comp.get('p25_eur')}/{comp.get('p75_eur')} EUR when eligible. "
-                     "Association patterns, when present, are descriptive and not causal. Advertised prices are not transaction prices.")
+                     "Association patterns, when present, are descriptive and not causal. Advertised prices are not transaction prices. "
+                     "Module 4 future projections are separate ownership-planning evidence and do not determine an immediate discount.")
         if evaluation:
             technical += f" Offer evaluation: {evaluation.get('status')}; comparable status {evaluation.get('comparable_status')}; Module 1 interval status {evaluation.get('module1_interval_status')}."
 
@@ -262,4 +291,13 @@ class NegotiationExplanationService:
             "suggested_message": message,
             "evidence_limitations": limitations,
             "technical_explanation": technical,
+            "future_ownership_outlook": {
+                "available": future_available,
+                "methodology": future.get("methodology"),
+                "assumptions": future.get("assumptions", {}),
+                "forecasts": supported_forecasts,
+                "uncertainty": future.get("uncertainty"),
+                "limitations": future.get("limitations", []),
+                "interpretation": future.get("interpretation", "Future projections do not alter the current deal verdict."),
+            },
         }

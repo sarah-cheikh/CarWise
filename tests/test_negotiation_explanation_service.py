@@ -135,6 +135,30 @@ def test_technical_explanation_mentions_decision_basis_and_data_limits():
     assert "not transaction prices" in result["technical_explanation"]
 
 
+def test_future_projection_is_explained_separately_from_current_verdict():
+    report = _report(verdict="within_expected_range")
+    report["negotiation_position"]["module5"] = report["negotiation_position"].pop("module4")
+    report["negotiation_position"]["future_ownership_outlook"] = {
+        "status": "available",
+        "methodology": "cross_sectional_conditional_projection",
+        "assumptions": {"annual_mileage_km": 12_000},
+        "forecasts": [
+            {"forecast_horizon_years": 1, "status": "estimated", "estimated_future_advertised_price_eur": 23_000},
+            {"forecast_horizon_years": 3, "status": "estimated", "estimated_future_advertised_price_eur": 19_000},
+        ],
+        "limitations": ["Not guaranteed resale value."],
+        "uncertainty": None,
+        "interpretation": "Separate ownership view.",
+    }
+    result = NegotiationExplanationService().explain(report)
+    assert result["overall_assessment"]["verdict"] == "within_expected_range"
+    assert result["future_ownership_outlook"]["available"] is True
+    assert result["future_ownership_outlook"]["assumptions"]["annual_mileage_km"] == 12_000
+    future_evidence = result["price_evidence"][-1]
+    assert future_evidence["available"] is True
+    assert "not a guaranteed resale value" in future_evidence["statement"]
+
+
 def test_explanations_are_deterministic_and_do_not_mutate_input():
     report = _report()
     before = deepcopy(report)

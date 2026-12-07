@@ -131,3 +131,7 @@ Golf queries (`k=20`) had 157.93 ms median, 232.36 ms p95, and 367.72 ms maximum
 latency. A 10 ms polling sample measured process peak RSS at 1,170.2 MiB; short
 transient peaks between polls may be missed. These are single-environment
 measurements, not production service guarantees.
+
+## Similarity validation clarifications
+
+The development validation artifact's 100% strict-tier compatibility is a recorded-attribute compatibility check, not price accuracy and not proof of engine/trim identity. Query duplicate groups are excluded from the retrieval pool in that protocol; the group key is only a near-duplicate proxy, and unseen reposts/physical-car identity are not guaranteed. The `feature_coverage` diagnostic is reported, but the current finder has no default 6/7 coverage cutoff (`min_feature_coverage=None`); such a cutoff is not an active policy. Comparable price aggregation still requires at least five eligible positive-price recorded-attribute matches with acceptable relative IQR. The saved seed-4217 development result is distinct from the current seed-20261206 validation script protocol.

@@ -290,7 +290,10 @@ def test_end_to_end_sequence_does_not_repeat_upstream_analysis(manager, monkeypa
 
     bundle = {"feature_builder": FeatureBuilder(), "model": Model(), "conformal": Conformal(), "smearing_factor": 1.0}
     monkeypatch.setattr(carwise_service.joblib, "load", lambda _path: bundle)
-    monkeypatch.setattr(carwise_service.pd, "read_parquet", lambda _path: pd.DataFrame({"make_clean": ["vw"]}))
+    monkeypatch.setattr(carwise_service.pd, "read_parquet", lambda _path: pd.DataFrame({
+        "make_clean": ["vw", "vw"], "vehicle_age": [0.0, 10.0],
+        "mileage_km": [0.0, 200_000.0],
+    }))
     monkeypatch.setattr(carwise_service, "SimilarListingFinder", Finder)
     upstream = carwise_service.CarWiseService("test-model", "test-pool", MarketPatterns())
     analysis_calls = 0

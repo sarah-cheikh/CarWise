@@ -1,0 +1,72 @@
+{
+  "evaluation_type": "post-selection fixed-configuration grouped resplit sensitivity; not a pristine independent test",
+  "selection_status": "HistGBR configuration frozen before this resplit; no candidate selection or tuning on this test partition",
+  "dataset_path": "data\\processed\\d2_cleaned.parquet",
+  "dataset_rows": 2003635,
+  "verified_feed_error_rows": 83,
+  "seed": 20261207,
+  "group_split": {
+    "train_rows": 1401845,
+    "calibration_rows": 300989,
+    "test_rows": 300718,
+    "group_overlap": 0
+  },
+  "model": {
+    "name": "HistGBR_Primary",
+    "random_state": 42,
+    "max_iter": 300,
+    "max_leaf_nodes": 127,
+    "min_samples_leaf": 30,
+    "learning_rate": 0.08,
+    "smearing_factor": 1.0,
+    "fit_seconds": 64.98
+  },
+  "overall": {
+    "MAE_eur": 3750.41256876571,
+    "RMSE_eur": 19837.811488725227,
+    "R2_log": 0.9391854387356753,
+    "R2_eur": 0.7693520082545509,
+    "median_absolute_error_eur": 1828.6773164913939,
+    "target_coverage": 0.9,
+    "empirical_coverage": 0.8992112211440619,
+    "median_interval_width_eur": 10944.320159477722,
+    "mean_interval_width_eur": 14297.21246076264
+  },
+  "segments_path": "reports\\results\\tables\\module1_resplit_sensitivity_segments_seed_20261207.csv",
+  "segments": [
+    {
+      "segment": "all_test",
+      "n": 300718,
+      "MAE_eur": 3750.41256876571,
+      "RMSE_eur": 19837.811488725227,
+      "R2_eur": 0.7693520082545509,
+      "coverage_90": 0.8992112211440619,
+      "median_interval_width_eur": 10944.320159477722
+    },
+    {
+      "segment": "mileage_gt_300k",
+      "n": 1125,
+      "MAE_eur": 6144.126960047885,
+      "RMSE_eur": 40658.48304608295,
+      "R2_eur": 0.17520035028710534,
+      "coverage_90": 0.5662222222222222,
+      "median_interval_width_eur": 4705.913449415644
+    },
+    {
+      "segment": "advertised_price_ge_100k",
+      "n": 6841,
+      "MAE_eur": 40535.03416556473,
+      "RMSE_eur": 127629.45060494707,
+      "R2_eur": 0.5175517633180488,
+      "coverage_90": 0.7541295132290601,
+      "median_interval_width_eur": 66157.68832733843
+    }
+  ],
+  "limitations": [
+    "The historical test split was used for candidate and ablation comparisons and is not an independent final test.",
+    "This resplit is group-isolated for this run, but the dataset has been used previously during project development; it is not an external or pristine holdout.",
+    "Marginal conformal coverage does not guarantee subgroup coverage.",
+    "All targets are advertised listing prices, not completed transactions."
+  ],
+  "elapsed_seconds": 202.61
+}

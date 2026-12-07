@@ -43,11 +43,13 @@ class DealIntelligenceService:
         regression_result: Mapping[str, Any] | None,
         comparative_result: Mapping[str, Any] | None,
         market_patterns_result: Mapping[str, Any] | None,
+        depreciation_result: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         ask = _positive_finite(seller_asking_price_eur)
         regression = _mapping(regression_result)
         comparative = _mapping(comparative_result)
         patterns = _mapping(market_patterns_result)
+        depreciation = _mapping(depreciation_result)
         reasons: list[str] = []
 
         if ask is None:
@@ -149,8 +151,38 @@ class DealIntelligenceService:
             "interpretation": "Descriptive associations; confidence and lift are not individual-vehicle probabilities and do not determine the verdict.",
         }
 
+        current_assessment = {
+            "status": decision,
+            "seller_asking_price_eur": ask,
+            "model_comparison": model_comparison,
+            "comparable_comparison": comparable_comparison,
+            "market_patterns_context": market_pattern_context,
+            "decision_basis": [
+                name for name, signal in (("module1_prediction_interval", model_signal), ("module3_verified_comparables", comp_signal))
+                if signal != "unavailable"
+            ],
+            "reasons": list(dict.fromkeys(reasons)),
+        }
+        future_outlook = {
+            "status": depreciation.get("status", "unavailable"),
+            "methodology": depreciation.get("methodology"),
+            "current_estimated_advertised_price_eur": depreciation.get("current_estimated_advertised_price_eur"),
+            "assumptions": depreciation.get("assumptions", {}),
+            "forecasts": depreciation.get("forecasts", []),
+            "uncertainty": depreciation.get("uncertainty"),
+            "limitations": depreciation.get("limitations", [
+                "Future ownership outlook is unavailable; no depreciation evidence was supplied."
+            ]),
+            "interpretation": (
+                "Future value projections are a separate ownership-planning perspective. "
+                "They do not alter the current asking-price verdict or determine an immediate discount."
+            ),
+        }
+
         return {
             "status": decision,
+            "current_deal_assessment": current_assessment,
+            "future_ownership_outlook": future_outlook,
             "seller_asking_price_eur": ask,
             "model_comparison": model_comparison,
             "comparable_comparison": comparable_comparison,

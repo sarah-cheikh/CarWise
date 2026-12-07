@@ -17,6 +17,7 @@ from src.similarity.finder import (
 )
 from src.services.market_patterns_service import MarketPatternsService
 from src.services.deal_intelligence_service import DealIntelligenceService
+from src.services.depreciation_forecasting_service import DepreciationForecastingService
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +47,10 @@ class CarWiseService:
 
         pool = pd.read_parquet(self.pool_path)
         self.finder = SimilarListingFinder(pool)
+        self.depreciation_forecasting_service = DepreciationForecastingService(
+            model_bundle=self.bundle,
+            reference_frame=pool,
+        )
         self._market_patterns_error: Exception | None = None
         if market_patterns_service is not None:
             self.market_patterns_service = market_patterns_service
@@ -78,6 +83,7 @@ class CarWiseService:
         seller_asking_price_eur: float | None = None,
         exclude_group_id: Any = None,
         k: int = 20,
+        depreciation_assumptions: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Return independent Module 1 and Module 3 results for one vehicle.
 
@@ -140,6 +146,26 @@ class CarWiseService:
             }
 
         try:
+            assumptions = dict(depreciation_assumptions or {})
+            depreciation_result = self.depreciation_forecasting_service.forecast(
+                feature_vehicle,
+                current_estimated_price_eur=regression_result["point_prediction_eur"],
+                **assumptions,
+            )
+        except Exception as exc:
+            LOGGER.exception("Module 4 depreciation projection failed")
+            depreciation_result = {
+                "status": "unavailable",
+                "methodology": "cross_sectional_conditional_projection",
+                "current_estimated_advertised_price_eur": regression_result["point_prediction_eur"],
+                "assumptions": dict(depreciation_assumptions or {}) if isinstance(depreciation_assumptions, Mapping) else {},
+                "forecasts": [],
+                "uncertainty": None,
+                "limitations": ["Depreciation projection was unavailable for this input."],
+                "error": str(exc),
+            }
+
+        try:
             if self.market_patterns_service is None:
                 raise RuntimeError(f"MarketPatternsService initialization failed: {self._market_patterns_error}")
             market_patterns_result = self.market_patterns_service.retrieve_patterns(vehicle)
@@ -163,17 +189,20 @@ class CarWiseService:
                 regression_result=regression_result,
                 comparative_result=comparative_result,
                 market_patterns_result=market_patterns_result,
+                depreciation_result=depreciation_result,
             )
         except Exception as exc:
-            LOGGER.exception("Module 4 deal evaluation failed")
+            LOGGER.exception("Module 5 deal evaluation failed")
             deal_intelligence_result = {
                 "status": "insufficient_evidence",
+                "current_deal_assessment": {"status": "insufficient_evidence"},
+                "future_ownership_outlook": depreciation_result,
                 "seller_asking_price_eur": None,
                 "model_comparison": None,
                 "comparable_comparison": None,
                 "market_patterns_context": None,
                 "decision_basis": [],
-                "reasons": ["module4_evaluation_error"],
+                "reasons": ["module5_evaluation_error"],
                 "error": str(exc),
             }
 
@@ -181,6 +210,7 @@ class CarWiseService:
             "regression_result": regression_result,
             "comparative_result": comparative_result,
             "market_patterns_result": market_patterns_result,
+            "depreciation_result": depreciation_result,
             "deal_intelligence_result": deal_intelligence_result,
             "seller_asking_price_eur": seller_asking_price_eur,
         }

@@ -491,3 +491,22 @@ def test_explicit_offer_kind_with_missing_amount_returns_invalid_offer(service):
     )
     assert report["counteroffer_evaluation"]["status"] == "invalid_offer"
     assert report["counteroffer_evaluation"]["offer_kind"] == "buyer_initial_offer"
+
+
+def test_future_outlook_is_carried_as_separate_evidence_without_changing_verdict(service):
+    analysis = _analysis()
+    analysis["depreciation_result"] = {
+        "status": "available",
+        "methodology": "cross_sectional_conditional_projection",
+        "assumptions": {"annual_mileage_km": 15_000},
+        "forecasts": [{"forecast_horizon_years": 3, "status": "estimated",
+                       "estimated_future_advertised_price_eur": 18_000}],
+        "uncertainty": None,
+        "limitations": ["No guaranteed resale value."],
+    }
+    report = service.build_report(analysis, vehicle_features=_vehicle())
+    assert report["negotiation_position"]["module5"]["verdict"] == "overpriced"
+    assert report["negotiation_position"]["future_ownership_outlook"]["status"] == "available"
+    future_argument = [a for a in report["negotiation_arguments"] if a["type"] == "future_ownership_outlook"]
+    assert len(future_argument) == 1
+    assert "does not establish an immediate discount" in future_argument[0]["statement"]
