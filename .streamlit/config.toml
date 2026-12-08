@@ -1,0 +1,17 @@
+[client]
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#14B8A6"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#172B4D"
+font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#14B8A6"
+backgroundColor = "#14263D"
+secondaryBackgroundColor = "#203A56"
+textColor = "#F8FAFC"
+borderColor = "#2C4A6B"

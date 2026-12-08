@@ -13,7 +13,7 @@ CarWise is a used-car **advertised-price** decision-support project. It combines
 5. **Deal intelligence** — current deal verdict from current-price evidence plus a separate future ownership outlook.
 6. **Negotiation intelligence** — buyer constraints, offer history, explanations, and reusable sessions over the existing analysis snapshot.
 
-Shared data audit and preprocessing are in `notebooks/data_preparation/`. Academic module notebooks are `notebooks/01_...` through `notebooks/06_...`. See [architecture](docs/architecture.md) and [implementation notes](docs/IMPLEMENTATION_NOTES.md).
+Shared data audit and preprocessing are in `notebooks/data_preparation/`. Academic module notebooks are in `notebooks/modules/` (01–06). See [architecture](docs/architecture.md) and [implementation notes](docs/IMPLEMENTATION_NOTES.md).
 
 ## Current data and evaluation boundaries
 

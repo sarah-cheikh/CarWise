@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#203A56" stroke="#14B8A6" stroke-width="2"/>
+  <path d="M11 27.5L14.8 18.8C15.4 17.4 16.8 16.5 18.3 16.5H25.7C27.2 16.5 28.6 17.4 29.2 18.8L33 27.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 27.5H34C35.1 27.5 36 28.4 36 29.5V31.5C36 32.1 35.5 32.5 35 32.5H9C8.5 32.5 8 32.1 8 31.5V29.5C8 28.4 8.9 27.5 10 27.5Z" fill="#14B8A6"/>
+  <circle cx="14.5" cy="33" r="3.2" fill="#14263D" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="29.5" cy="33" r="3.2" fill="#14263D" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M29 12L31 14L35 10" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="25" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3">Car<tspan fill="#14B8A6">Wise</tspan></text>
+  <text x="53" y="39" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#CBD5E1">Market &amp; Deal Intelligence</text>
+</svg>
