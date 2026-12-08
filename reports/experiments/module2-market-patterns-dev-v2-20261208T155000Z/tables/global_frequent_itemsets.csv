@@ -1,0 +1,1166 @@
+scope,itemset,length,support
+global_brand_excluded,transmission_std=automatic,1,0.6708404111688501
+global_brand_excluded,seller_country=DE,1,0.47257148656586667
+global_brand_excluded,fuel_std=petrol,1,0.44736602003356357
+global_brand_excluded,price_band=20k-35k,1,0.33334734377418723
+global_brand_excluded,price_band=10k-20k,1,0.3170719955549314
+global_brand_excluded,transmission_std=manual,1,0.31251005932567405
+global_brand_excluded,fuel_std=diesel,1,0.30400845547191435
+global_brand_excluded,body_type_std=suv_offroad,1,0.27586182151450134
+global_brand_excluded,age_band=0-1,1,0.25941014677132807
+global_brand_excluded,power_band=126-150,1,0.23850417699082385
+global_brand_excluded,age_band=2-3,1,0.21648386458533025
+global_brand_excluded,mileage_band=60k-100k,1,0.21033293933239908
+global_brand_excluded,age_band=4-5,1,0.19423186732864292
+global_brand_excluded,power_band=101-125,1,0.18590761515300938
+global_brand_excluded,age_band=8+,1,0.18503828438392844
+global_brand_excluded,price_band=35k-60k,1,0.18072956124425016
+global_brand_excluded,mileage_band=30k-60k,1,0.17572065777994655
+global_brand_excluded,mileage_band=10k-30k,1,0.16679156462110814
+global_brand_excluded,power_band=151-200,1,0.16415691830443593
+global_brand_excluded,mileage_band=100k-150k,1,0.1530596239939393
+global_brand_excluded,seller_country=NL,1,0.15229485895415817
+global_brand_excluded,age_band=6-7,1,0.14483583693077032
+global_brand_excluded,fuel_std=hybrid,1,0.14251386264778879
+global_brand_excluded,power_band=201-300,1,0.13431570443984037
+global_brand_excluded,seller_country=IT,1,0.1294216182469248
+global_brand_excluded,body_type_std=sedan,1,0.12044434284027175
+global_brand_excluded,mileage_band=101-10k,1,0.11799217397276986
+global_brand_excluded,power_band=<=100,1,0.11241636023098775
+global_brand_excluded,body_type_std=estate,1,0.10567494615377518
+global_brand_excluded,mileage_band=>150k,1,0.09709748088856267
+global_brand_excluded,power_band=>300,1,0.09614921324540245
+global_brand_excluded,price_band=<10k,1,0.09166211327338915
+global_brand_excluded,mileage_band=0-100,1,0.07660157279158718
+global_brand_excluded,body_type_std=small_hatchback,1,0.07571583955516509
+global_brand_excluded,seller_country=AT,1,0.07481677931402832
+global_brand_excluded,price_band=60k-100k,1,0.05342078582170723
+global_brand_excluded,fuel_std=electric,1,0.05326291207354866
+global_brand_excluded,body_type_std=van_minibus,1,0.05085584999123493
+global_brand_excluded,seller_country=BE,1,0.047220653166752606
+global_brand_excluded,seller_country=CH,1,0.044448636186098296
+global_brand_excluded,seller_country=ES,1,0.04160690871924409
+global_brand_excluded,seller_country=FR,1,0.03414071061639447
+global_brand_excluded,body_type_std=other,1,0.02507219648515628
+global_brand_excluded,price_band=>=100k,1,0.023768200331534872
+global_brand_excluded,fuel_std=plug_in_hybrid,1,0.021403169571782836
+global_brand_excluded,body_type_std=coupe_sports,1,0.02004996601613798
+global_brand_excluded,seller_country=DE & transmission_std=automatic,2,0.3407479320076722
+global_brand_excluded,price_band=20k-35k & transmission_std=automatic,2,0.27453117135145055
+global_brand_excluded,fuel_std=petrol & transmission_std=automatic,2,0.2538128047911607
+global_brand_excluded,fuel_std=petrol & seller_country=DE,2,0.23840781249519458
+global_brand_excluded,age_band=0-1 & transmission_std=automatic,2,0.21638134916444807
+global_brand_excluded,body_type_std=suv_offroad & transmission_std=automatic,2,0.21165026249073518
+global_brand_excluded,fuel_std=diesel & transmission_std=automatic,2,0.19492692188222413
+global_brand_excluded,fuel_std=petrol & transmission_std=manual,2,0.1895130825054359
+global_brand_excluded,price_band=10k-20k & transmission_std=manual,2,0.173369979179118
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k,2,0.17115872155068926
+global_brand_excluded,price_band=35k-60k & transmission_std=automatic,2,0.17004540407990873
+global_brand_excluded,price_band=20k-35k & seller_country=DE,2,0.16979321614453854
+global_brand_excluded,power_band=126-150 & transmission_std=automatic,2,0.16767832301173904
+global_brand_excluded,age_band=2-3 & transmission_std=automatic,2,0.15862826165625965
+global_brand_excluded,fuel_std=diesel & seller_country=DE,2,0.15203959555616153
+global_brand_excluded,body_type_std=suv_offroad & seller_country=DE,2,0.1466411334925056
+global_brand_excluded,power_band=151-200 & transmission_std=automatic,2,0.14601271396249782
+global_brand_excluded,fuel_std=petrol & price_band=20k-35k,2,0.14318841411719357
+global_brand_excluded,price_band=10k-20k & seller_country=DE,2,0.1403056804819865
+global_brand_excluded,price_band=10k-20k & transmission_std=automatic,2,0.1385608680185717
+global_brand_excluded,age_band=0-1 & seller_country=DE,2,0.13666843334908654
+global_brand_excluded,power_band=201-300 & transmission_std=automatic,2,0.1288639343573257
+global_brand_excluded,seller_country=DE & transmission_std=manual,2,0.12870195999233186
+global_brand_excluded,age_band=4-5 & transmission_std=automatic,2,0.12833597993978244
+global_brand_excluded,mileage_band=60k-100k & transmission_std=automatic,2,0.12783980530271266
+global_brand_excluded,power_band=126-150 & seller_country=DE,2,0.12712014704811972
+global_brand_excluded,mileage_band=10k-30k & transmission_std=automatic,2,0.12708016603397565
+global_brand_excluded,fuel_std=hybrid & transmission_std=automatic,2,0.12583255336183946
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol,2,0.12243109169696852
+global_brand_excluded,mileage_band=30k-60k & transmission_std=automatic,2,0.11628529221508145
+global_brand_excluded,power_band=101-125 & transmission_std=manual,2,0.11569787885342653
+global_brand_excluded,age_band=2-3 & seller_country=DE,2,0.11225131040336743
+global_brand_excluded,fuel_std=petrol & power_band=126-150,2,0.10810251132026535
+global_brand_excluded,power_band=126-150 & price_band=20k-35k,2,0.10729058918687844
+global_brand_excluded,age_band=0-1 & fuel_std=petrol,2,0.10683644587237034
+global_brand_excluded,body_type_std=suv_offroad & price_band=20k-35k,2,0.10646021427773272
+global_brand_excluded,seller_country=NL & transmission_std=automatic,2,0.10539507905476682
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k,2,0.10414849153683943
+global_brand_excluded,power_band=101-125 & price_band=10k-20k,2,0.10285372177109742
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k,2,0.10215456660068091
+global_brand_excluded,fuel_std=diesel & transmission_std=manual,2,0.10096231225582109
+global_brand_excluded,fuel_std=petrol & power_band=101-125,2,0.09979773707459945
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k,2,0.09948916565774407
+global_brand_excluded,age_band=0-1 & price_band=20k-35k,2,0.09843940774791048
+global_brand_excluded,age_band=0-1 & price_band=35k-60k,2,0.09753727204414724
+global_brand_excluded,mileage_band=101-10k & transmission_std=automatic,2,0.09732301481450348
+global_brand_excluded,age_band=2-3 & fuel_std=petrol,2,0.09592367931946164
+global_brand_excluded,fuel_std=diesel & power_band=126-150,2,0.09587344676322936
+global_brand_excluded,age_band=2-3 & price_band=20k-35k,2,0.09536702058407136
+global_brand_excluded,age_band=8+ & transmission_std=manual,2,0.09485751894228689
+global_brand_excluded,age_band=8+ & fuel_std=petrol,2,0.09464326171264312
+global_brand_excluded,power_band=151-200 & seller_country=DE,2,0.09416553985133214
+global_brand_excluded,mileage_band=10k-30k & seller_country=DE,2,0.09411120667826457
+global_brand_excluded,price_band=35k-60k & seller_country=DE,2,0.09307375061893686
+global_brand_excluded,fuel_std=diesel & price_band=20k-35k,2,0.09278875774888437
+global_brand_excluded,power_band=>300 & transmission_std=automatic,2,0.09277030497312558
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k,2,0.09263190915493463
+global_brand_excluded,mileage_band=60k-100k & seller_country=DE,2,0.09141710141748073
+global_brand_excluded,power_band=<=100 & transmission_std=manual,2,0.08928990643417536
+global_brand_excluded,mileage_band=60k-100k & price_band=10k-20k,2,0.08731956004481974
+global_brand_excluded,mileage_band=100k-150k & transmission_std=automatic,2,0.08716168629666117
+global_brand_excluded,power_band=126-150 & price_band=10k-20k,2,0.08699766162324968
+global_brand_excluded,mileage_band=30k-60k & seller_country=DE,2,0.08665218465487672
+global_brand_excluded,age_band=8+ & transmission_std=automatic,2,0.08553066595042559
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k,2,0.08544557815109338
+global_brand_excluded,age_band=8+ & price_band=10k-20k,2,0.08418463847424248
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad,2,0.0840021610250722
+global_brand_excluded,age_band=4-5 & seller_country=DE,2,0.08333273532671152
+global_brand_excluded,age_band=6-7 & transmission_std=automatic,2,0.08196415445793434
+global_brand_excluded,age_band=8+ & fuel_std=diesel,2,0.08179705432189636
+global_brand_excluded,power_band=101-125 & seller_country=DE,2,0.08148643259662335
+global_brand_excluded,body_type_std=suv_offroad & price_band=10k-20k,2,0.08009529833525209
+global_brand_excluded,age_band=4-5 & price_band=10k-20k,2,0.07969548819381156
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150,2,0.07930080382341513
+global_brand_excluded,mileage_band=60k-100k & transmission_std=manual,2,0.07867238429340734
+global_brand_excluded,age_band=8+ & seller_country=DE,2,0.07852783754996345
+global_brand_excluded,age_band=4-5 & fuel_std=petrol,2,0.07800295859504666
+global_brand_excluded,body_type_std=estate & transmission_std=automatic,2,0.07792402172096738
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k,2,0.07762570184620021
+global_brand_excluded,price_band=<10k & transmission_std=manual,2,0.0766825599740841
+global_brand_excluded,age_band=4-5 & price_band=20k-35k,2,0.07660669856263129
+global_brand_excluded,power_band=201-300 & seller_country=DE,2,0.0760162097383499
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k,2,0.07577734880769439
+global_brand_excluded,fuel_std=petrol & power_band=<=100,2,0.07445592503252302
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k,2,0.0736204243523332
+global_brand_excluded,fuel_std=petrol & seller_country=NL,2,0.07350458192673633
+global_brand_excluded,power_band=151-200 & price_band=20k-35k,2,0.07332415478598368
+global_brand_excluded,age_band=6-7 & price_band=10k-20k,2,0.07313245094893399
+global_brand_excluded,age_band=0-1 & mileage_band=0-100,2,0.07264652785395243
+global_brand_excluded,fuel_std=diesel & power_band=151-200,2,0.07260859714822603
+global_brand_excluded,age_band=6-7 & fuel_std=petrol,2,0.07195967453404178
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k,2,0.07143377042491617
+global_brand_excluded,mileage_band=100k-150k & price_band=10k-20k,2,0.07063209983361747
+global_brand_excluded,mileage_band=60k-100k & price_band=20k-35k,2,0.07051933287064707
+global_brand_excluded,body_type_std=sedan & transmission_std=automatic,2,0.06948392711973699
+global_brand_excluded,mileage_band=101-10k & seller_country=DE,2,0.06851925700923561
+global_brand_excluded,mileage_band=30k-60k & price_band=20k-35k,2,0.06769195756271637
+global_brand_excluded,power_band=101-125 & transmission_std=automatic,2,0.0675761151371195
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k,2,0.06738646160848746
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol,2,0.06716912891621722
+global_brand_excluded,power_band=126-150 & transmission_std=manual,2,0.06645972220371249
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad,2,0.06611527038954834
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel,2,0.06597584941714857
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k,2,0.06588153522993696
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k,2,0.06474053859551823
+global_brand_excluded,body_type_std=estate & seller_country=DE,2,0.06452730652008329
+global_brand_excluded,age_band=0-1 & power_band=126-150,2,0.06426794250525135
+global_brand_excluded,body_type_std=sedan & seller_country=DE,2,0.06363644751261709
+global_brand_excluded,age_band=8+ & price_band=<10k,2,0.06267485286474218
+global_brand_excluded,fuel_std=hybrid & price_band=20k-35k,2,0.06263077123376284
+global_brand_excluded,mileage_band=10k-30k & price_band=20k-35k,2,0.06256516136439824
+global_brand_excluded,age_band=4-5 & transmission_std=manual,2,0.062422664929372
+global_brand_excluded,mileage_band=100k-150k & transmission_std=manual,2,0.06219610584922237
+global_brand_excluded,seller_country=IT & transmission_std=manual,2,0.06215407452666067
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k,2,0.06199210016166682
+global_brand_excluded,body_type_std=suv_offroad & transmission_std=manual,2,0.06182192456300239
+global_brand_excluded,age_band=6-7 & seller_country=DE,2,0.061791169936737736
+global_brand_excluded,mileage_band=30k-60k & price_band=10k-20k,2,0.06129909591650324
+global_brand_excluded,fuel_std=diesel & power_band=101-125,2,0.06108073807002418
+global_brand_excluded,mileage_band=100k-150k & seller_country=DE,2,0.05977571676219395
+global_brand_excluded,mileage_band=0-100 & transmission_std=automatic,2,0.05977161614535866
+global_brand_excluded,age_band=2-3 & price_band=10k-20k,2,0.05969472957969703
+global_brand_excluded,age_band=4-5 & fuel_std=diesel,2,0.05963527063558536
+global_brand_excluded,fuel_std=petrol & mileage_band=100k-150k,2,0.059555308607297255
+global_brand_excluded,age_band=6-7 & transmission_std=manual,2,0.05952147851840613
+global_brand_excluded,body_type_std=suv_offroad & price_band=35k-60k,2,0.059493799354767944
+global_brand_excluded,age_band=8+ & mileage_band=>150k,2,0.0585680851042018
+global_brand_excluded,power_band=<=100 & price_band=10k-20k,2,0.05834870210351392
+global_brand_excluded,price_band=10k-20k & seller_country=IT,2,0.05834665179509628
+global_brand_excluded,age_band=2-3 & power_band=126-150,2,0.057755137816606066
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol,2,0.05759828922265632
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k,2,0.05752037750278586
+global_brand_excluded,age_band=6-7 & fuel_std=diesel,2,0.057002674627330815
+global_brand_excluded,mileage_band=30k-60k & transmission_std=manual,2,0.05684582603338107
+global_brand_excluded,age_band=2-3 & fuel_std=diesel,2,0.05661824179902262
+global_brand_excluded,fuel_std=diesel & price_band=35k-60k,2,0.05656493378016388
+global_brand_excluded,power_band=201-300 & price_band=35k-60k,2,0.0563311986205525
+global_brand_excluded,age_band=0-1 & fuel_std=hybrid,2,0.056088237073061716
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad,2,0.05577761534778869
+global_brand_excluded,seller_country=IT & transmission_std=automatic,2,0.05570585455317116
+global_brand_excluded,fuel_std=diesel & seller_country=IT,2,0.05517995044404555
+global_brand_excluded,age_band=4-5 & mileage_band=30k-60k,2,0.05498927176120468
+global_brand_excluded,mileage_band=>150k & transmission_std=automatic,2,0.05467249911067872
+global_brand_excluded,age_band=2-3 & transmission_std=manual,2,0.05459356223659944
+global_brand_excluded,fuel_std=petrol & mileage_band=101-10k,2,0.054214255179335355
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=hybrid,2,0.05351202454629238
+global_brand_excluded,price_band=20k-35k & transmission_std=manual,2,0.052831322151634656
+global_brand_excluded,power_band=101-125 & price_band=20k-35k,2,0.05279851721695236
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k,2,0.05265909624455259
+global_brand_excluded,fuel_std=electric & transmission_std=automatic,2,0.052620140384617355
+global_brand_excluded,power_band=201-300 & price_band=20k-35k,2,0.05226851249099146
+global_brand_excluded,age_band=6-7 & mileage_band=60k-100k,2,0.051826671026989235
+global_brand_excluded,fuel_std=petrol & price_band=35k-60k,2,0.05172620591452469
+global_brand_excluded,fuel_std=petrol & price_band=<10k,2,0.051569357320574945
+global_brand_excluded,price_band=60k-100k & transmission_std=automatic,2,0.051528351152222075
+global_brand_excluded,seller_country=AT & transmission_std=automatic,2,0.05133357185254592
+global_brand_excluded,power_band=>300 & seller_country=DE,2,0.051196201188563786
+global_brand_excluded,price_band=20k-35k & seller_country=NL,2,0.05110086184714336
+global_brand_excluded,fuel_std=petrol & power_band=151-200,2,0.05108240907138456
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=10k-30k,2,0.05102089981885525
+global_brand_excluded,body_type_std=estate & fuel_std=diesel,2,0.05030944279793288
+global_brand_excluded,body_type_std=sedan & transmission_std=manual,2,0.049249433346011076
+global_brand_excluded,age_band=0-1 & fuel_std=diesel,2,0.0489552140880792
+global_brand_excluded,mileage_band=60k-100k & power_band=126-150,2,0.04867022121802672
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200,2,0.047592784144554943
+global_brand_excluded,age_band=0-1 & power_band=201-300,2,0.04689977989939136
+global_brand_excluded,body_type_std=small_hatchback & transmission_std=manual,2,0.04687927681521493
+global_brand_excluded,body_type_std=sedan & price_band=10k-20k,2,0.04676343438961806
+global_brand_excluded,fuel_std=petrol & power_band=>300,2,0.04618217195321606
+global_brand_excluded,age_band=4-5 & power_band=126-150,2,0.04618012164479842
+global_brand_excluded,seller_country=NL & transmission_std=manual,2,0.04608990807442209
+global_brand_excluded,age_band=0-1 & power_band=151-200,2,0.04578646242861082
+global_brand_excluded,price_band=10k-20k & seller_country=NL,2,0.04566651938617867
+global_brand_excluded,body_type_std=suv_offroad & power_band=101-125,2,0.04521750184271469
+global_brand_excluded,mileage_band=>150k & price_band=10k-20k,2,0.044580881079036315
+global_brand_excluded,body_type_std=suv_offroad & seller_country=NL,2,0.04448349142919824
+global_brand_excluded,age_band=8+ & mileage_band=60k-100k,2,0.04409393282984593
+global_brand_excluded,age_band=0-1 & power_band=101-125,2,0.043982191021084346
+global_brand_excluded,mileage_band=10k-30k & price_band=35k-60k,2,0.04377305956248469
+global_brand_excluded,body_type_std=suv_offroad & power_band=201-300,2,0.04354342501970859
+global_brand_excluded,power_band=151-200 & price_band=35k-60k,2,0.04307082892944171
+global_brand_excluded,age_band=6-7 & mileage_band=100k-150k,2,0.04276020720416869
+global_brand_excluded,mileage_band=101-10k & price_band=20k-35k,2,0.04255312605398667
+global_brand_excluded,age_band=2-3 & mileage_band=60k-100k,2,0.04255210089977785
+global_brand_excluded,age_band=2-3 & price_band=35k-60k,2,0.04206720295900511
+global_brand_excluded,mileage_band=101-10k & price_band=35k-60k,2,0.041701222906455705
+global_brand_excluded,mileage_band=30k-60k & power_band=126-150,2,0.04148491536839429
+global_brand_excluded,age_band=0-1 & transmission_std=manual,2,0.041114834699009596
+global_brand_excluded,mileage_band=100k-150k & price_band=20k-35k,2,0.04084931975892474
+global_brand_excluded,power_band=<=100 & price_band=<10k,2,0.04074885464646019
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150,2,0.04069042085655735
+global_brand_excluded,power_band=<=100 & seller_country=DE,2,0.040468987547451825
+global_brand_excluded,mileage_band=60k-100k & power_band=101-125,2,0.04029983710299622
+global_brand_excluded,fuel_std=hybrid & seller_country=NL,2,0.039764706605991205
+global_brand_excluded,age_band=8+ & power_band=101-125,2,0.03975753052652945
+global_brand_excluded,mileage_band=>150k & transmission_std=manual,2,0.03929108536151551
+global_brand_excluded,seller_country=CH & transmission_std=automatic,2,0.03860115657897839
+global_brand_excluded,mileage_band=>150k & seller_country=DE,2,0.03846686137762273
+global_brand_excluded,body_type_std=small_hatchback & price_band=10k-20k,2,0.03825978022744071
+global_brand_excluded,mileage_band=10k-30k & transmission_std=manual,2,0.03788047317017662
+global_brand_excluded,body_type_std=estate & fuel_std=petrol,2,0.03776053012774447
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=101-10k,2,0.03771849880518277
+global_brand_excluded,body_type_std=sedan & price_band=20k-35k,2,0.03755447413177127
+global_brand_excluded,mileage_band=10k-30k & price_band=10k-20k,2,0.037455034173515554
+global_brand_excluded,age_band=6-7 & price_band=20k-35k,2,0.03721617324286006
+global_brand_excluded,age_band=2-3 & fuel_std=hybrid,2,0.03718131799976011
+global_brand_excluded,power_band=151-200 & price_band=10k-20k,2,0.03702651971422801
+global_brand_excluded,age_band=2-3 & power_band=101-125,2,0.03681841340983717
+global_brand_excluded,mileage_band=100k-150k & power_band=126-150,2,0.036384773179505524
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=100k-150k,2,0.036175641720905864
+global_brand_excluded,body_type_std=estate & price_band=10k-20k,2,0.036058774141100175
+global_brand_excluded,price_band=<10k & seller_country=DE,2,0.03604852259901196
+global_brand_excluded,fuel_std=petrol & seller_country=IT,2,0.035953183257591524
+global_brand_excluded,age_band=4-5 & mileage_band=100k-150k,2,0.03594600717812977
+global_brand_excluded,age_band=8+ & power_band=126-150,2,0.035921403477118044
+global_brand_excluded,fuel_std=petrol & power_band=201-300,2,0.035790183738388846
+global_brand_excluded,fuel_std=diesel & power_band=201-300,2,0.03577788188788299
+global_brand_excluded,age_band=4-5 & power_band=101-125,2,0.03572457386902425
+global_brand_excluded,mileage_band=60k-100k & seller_country=NL,2,0.03560360567238327
+global_brand_excluded,power_band=101-125 & seller_country=IT,2,0.0354221533774218
+global_brand_excluded,age_band=4-5 & fuel_std=hybrid,2,0.035402675447454186
+global_brand_excluded,body_type_std=estate & price_band=20k-35k,2,0.035369870512771885
+global_brand_excluded,fuel_std=hybrid & price_band=35k-60k,2,0.0353565435080572
+global_brand_excluded,body_type_std=van_minibus & seller_country=DE,2,0.035281707250813206
+global_brand_excluded,age_band=8+ & body_type_std=suv_offroad,2,0.03520789614777803
+global_brand_excluded,fuel_std=diesel & mileage_band=30k-60k,2,0.035115632268984065
+global_brand_excluded,power_band=>300 & price_band=35k-60k,2,0.03507872671746647
+global_brand_excluded,body_type_std=van_minibus & fuel_std=diesel,2,0.03492187812351673
+global_brand_excluded,age_band=4-5 & seller_country=NL,2,0.03479475900162282
+global_brand_excluded,age_band=6-7 & body_type_std=suv_offroad,2,0.03475887860431406
+global_brand_excluded,age_band=6-7 & power_band=126-150,2,0.034379571547049965
+global_brand_excluded,fuel_std=diesel & price_band=<10k,2,0.03426270396724427
+global_brand_excluded,age_band=2-3 & power_band=151-200,2,0.03407202528440341
+global_brand_excluded,mileage_band=60k-100k & power_band=151-200,2,0.033958233167224176
+global_brand_excluded,mileage_band=0-100 & seller_country=DE,2,0.03360455496518064
+global_brand_excluded,age_band=8+ & power_band=<=100,2,0.033415926590757414
+global_brand_excluded,mileage_band=60k-100k & seller_country=IT,2,0.03286951939745536
+global_brand_excluded,power_band=<=100 & seller_country=IT,2,0.032715746266132086
+global_brand_excluded,mileage_band=>150k & price_band=<10k,2,0.03241537608294728
+global_brand_excluded,age_band=8+ & seller_country=NL,2,0.03235796744725325
+global_brand_excluded,mileage_band=0-100 & price_band=20k-35k,2,0.03210577951188307
+global_brand_excluded,age_band=0-1 & price_band=60k-100k,2,0.0320739997314096
+global_brand_excluded,body_type_std=small_hatchback & power_band=<=100,2,0.03194072968426276
+global_brand_excluded,age_band=2-3 & power_band=201-300,2,0.03167418958996907
+global_brand_excluded,mileage_band=30k-60k & power_band=101-125,2,0.031664963202089676
+global_brand_excluded,age_band=0-1 & seller_country=NL,2,0.03161268033743976
+global_brand_excluded,body_type_std=small_hatchback & seller_country=DE,2,0.03127745491115501
+global_brand_excluded,mileage_band=100k-150k & power_band=101-125,2,0.03120466896232866
+global_brand_excluded,age_band=8+ & seller_country=IT,2,0.030989386578476066
+global_brand_excluded,price_band=20k-35k & seller_country=IT,2,0.03044605484780048
+global_brand_excluded,age_band=4-5 & power_band=151-200,2,0.030383520441062347
+global_brand_excluded,age_band=0-1 & power_band=>300,2,0.030360967048468267
+global_brand_excluded,age_band=0-1 & body_type_std=sedan,2,0.03035276581479769
+global_brand_excluded,power_band=126-150 & price_band=35k-60k,2,0.030320986034324215
+global_brand_excluded,mileage_band=100k-150k & seller_country=NL,2,0.030264602552839012
+global_brand_excluded,fuel_std=diesel & seller_country=AT,2,0.0301938669124303
+global_brand_excluded,age_band=0-1 & seller_country=AT,2,0.03008315025787754
+global_brand_excluded,fuel_std=hybrid & seller_country=IT,2,0.029827886859880897
+global_brand_excluded,seller_country=BE & transmission_std=automatic,2,0.029739723597922218
+global_brand_excluded,age_band=6-7 & power_band=101-125,2,0.029624906326534167
+global_brand_excluded,fuel_std=petrol & mileage_band=0-100,2,0.029287630591831777
+global_brand_excluded,power_band=126-150 & seller_country=IT,2,0.029257901119775942
+global_brand_excluded,body_type_std=suv_offroad & seller_country=IT,2,0.029184090016740768
+global_brand_excluded,fuel_std=diesel & mileage_band=10k-30k,2,0.029062096665890966
+global_brand_excluded,age_band=2-3 & seller_country=IT,2,0.02896880763288818
+global_brand_excluded,body_type_std=estate & power_band=126-150,2,0.02894317877766763
+global_brand_excluded,age_band=8+ & power_band=151-200,2,0.028940103315041165
+global_brand_excluded,age_band=4-5 & seller_country=IT,2,0.02869509145913274
+global_brand_excluded,fuel_std=hybrid & seller_country=DE,2,0.028687915379670987
+global_brand_excluded,mileage_band=100k-150k & price_band=<10k,2,0.028686890225462166
+global_brand_excluded,mileage_band=10k-30k & power_band=101-125,2,0.02857309810828294
+global_brand_excluded,fuel_std=hybrid & mileage_band=30k-60k,2,0.028570022645656473
+global_brand_excluded,fuel_std=hybrid & power_band=201-300,2,0.0285197900894242
+global_brand_excluded,body_type_std=small_hatchback & transmission_std=automatic,2,0.02848596000053308
+global_brand_excluded,fuel_std=hybrid & mileage_band=10k-30k,2,0.028440853215344918
+global_brand_excluded,price_band=20k-35k & seller_country=AT,2,0.028241973298833475
+global_brand_excluded,fuel_std=hybrid & mileage_band=60k-100k,2,0.028185589817348276
+global_brand_excluded,body_type_std=small_hatchback & seller_country=NL,2,0.028036942457069104
+global_brand_excluded,mileage_band=60k-100k & power_band=<=100,2,0.027976458358748613
+global_brand_excluded,mileage_band=30k-60k & price_band=35k-60k,2,0.027893420867834043
+global_brand_excluded,body_type_std=sedan & power_band=<=100,2,0.027763226283313666
+global_brand_excluded,mileage_band=0-100 & price_band=35k-60k,2,0.02773759742809312
+global_brand_excluded,fuel_std=hybrid & power_band=151-200,2,0.027548969053669898
+global_brand_excluded,age_band=2-3 & seller_country=NL,2,0.027542818128416968
+global_brand_excluded,body_type_std=suv_offroad & power_band=>300,2,0.02748438433851412
+global_brand_excluded,body_type_std=sedan & power_band=101-125,2,0.02747823341326119
+global_brand_excluded,mileage_band=10k-30k & power_band=151-200,2,0.027298831426717365
+global_brand_excluded,age_band=0-1 & fuel_std=electric,2,0.027139932524349975
+global_brand_excluded,mileage_band=100k-150k & power_band=151-200,2,0.02712660551963529
+global_brand_excluded,age_band=4-5 & power_band=201-300,2,0.02691747406103563
+global_brand_excluded,power_band=>300 & price_band=60k-100k,2,0.026869291813221004
+global_brand_excluded,body_type_std=van_minibus & transmission_std=automatic,2,0.02686211573375925
+global_brand_excluded,price_band=35k-60k & seller_country=NL,2,0.02673397145765652
+global_brand_excluded,mileage_band=101-10k & power_band=126-150,2,0.026583273788959704
+global_brand_excluded,body_type_std=estate & transmission_std=manual,2,0.02652586515326568
+global_brand_excluded,fuel_std=hybrid & price_band=10k-20k,2,0.02603071567040472
+global_brand_excluded,mileage_band=30k-60k & power_band=151-200,2,0.026016363511481216
+global_brand_excluded,age_band=6-7 & seller_country=NL,2,0.02598663403942538
+global_brand_excluded,power_band=101-125 & price_band=<10k,2,0.0259076971653461
+global_brand_excluded,mileage_band=100k-150k & seller_country=IT,2,0.025878992847499085
+global_brand_excluded,body_type_std=sedan & mileage_band=60k-100k,2,0.025875917384872618
+global_brand_excluded,mileage_band=60k-100k & power_band=201-300,2,0.025807232052881556
+global_brand_excluded,body_type_std=sedan & fuel_std=diesel,2,0.02572727002459345
+global_brand_excluded,age_band=8+ & price_band=20k-35k,2,0.025718043636714052
+global_brand_excluded,age_band=2-3 & body_type_std=sedan,2,0.02568318839361411
+global_brand_excluded,mileage_band=10k-30k & power_band=201-300,2,0.02564423253367888
+global_brand_excluded,fuel_std=petrol & seller_country=AT,2,0.025439201691914506
+global_brand_excluded,body_type_std=suv_offroad & seller_country=AT,2,0.02526595063062361
+global_brand_excluded,body_type_std=sedan & seller_country=IT,2,0.025174711906038465
+global_brand_excluded,fuel_std=hybrid & power_band=126-150,2,0.025118328424553263
+global_brand_excluded,age_band=6-7 & power_band=151-200,2,0.024974806835318202
+global_brand_excluded,age_band=8+ & body_type_std=sedan,2,0.024930725204338863
+global_brand_excluded,mileage_band=30k-60k & seller_country=IT,2,0.02462625440431877
+global_brand_excluded,body_type_std=estate & power_band=151-200,2,0.024453003343027874
+global_brand_excluded,mileage_band=60k-100k & price_band=35k-60k,2,0.02443352541306026
+global_brand_excluded,mileage_band=30k-60k & power_band=<=100,2,0.02429102897803402
+global_brand_excluded,age_band=2-3 & power_band=>300,2,0.024181337477690083
+global_brand_excluded,age_band=8+ & body_type_std=estate,2,0.024058318972631457
+global_brand_excluded,price_band=60k-100k & seller_country=DE,2,0.023977331790134532
+global_brand_excluded,mileage_band=30k-60k & seller_country=NL,2,0.023875841523461165
+global_brand_excluded,mileage_band=30k-60k & power_band=201-300,2,0.023709766541632024
+global_brand_excluded,body_type_std=van_minibus & transmission_std=manual,2,0.023511911779329406
+global_brand_excluded,seller_country=ES & transmission_std=automatic,2,0.023292528778641526
+global_brand_excluded,mileage_band=>150k & power_band=126-150,2,0.023290478470223884
+global_brand_excluded,seller_country=AT & transmission_std=manual,2,0.02328227723655331
+global_brand_excluded,seller_country=FR & transmission_std=automatic,2,0.023199239745638738
+global_brand_excluded,body_type_std=estate & mileage_band=100k-150k,2,0.023144906572571178
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=0-100,2,0.0231131267920977
+global_brand_excluded,body_type_std=sedan & power_band=126-150,2,0.022839410618342264
+global_brand_excluded,body_type_std=estate & mileage_band=60k-100k,2,0.022702039954360136
+global_brand_excluded,price_band=>=100k & transmission_std=automatic,2,0.022441650785319383
+global_brand_excluded,fuel_std=petrol & seller_country=BE,2,0.0224190973927253
+global_brand_excluded,body_type_std=sedan & mileage_band=30k-60k,2,0.022409871004845903
+global_brand_excluded,age_band=2-3 & body_type_std=estate,2,0.022262248798775554
+global_brand_excluded,age_band=6-7 & mileage_band=>150k,2,0.022233544480928544
+global_brand_excluded,age_band=6-7 & seller_country=IT,2,0.02215870822368455
+global_brand_excluded,power_band=<=100 & transmission_std=automatic,2,0.022156657915266904
+global_brand_excluded,age_band=4-5 & power_band=<=100,2,0.022085922274858196
+global_brand_excluded,age_band=4-5 & price_band=35k-60k,2,0.021969054695052503
+global_brand_excluded,fuel_std=petrol & mileage_band=>150k,2,0.021945476148249602
+global_brand_excluded,mileage_band=>150k & seller_country=NL,2,0.021943425839831956
+global_brand_excluded,age_band=6-7 & mileage_band=30k-60k,2,0.02191677183040259
+global_brand_excluded,body_type_std=sedan & mileage_band=10k-30k,2,0.02189524359201733
+global_brand_excluded,price_band=<10k & seller_country=IT,2,0.021894218437808508
+global_brand_excluded,age_band=0-1 & body_type_std=estate,2,0.021749671694364626
+global_brand_excluded,age_band=4-5 & body_type_std=sedan,2,0.02158667217516195
+global_brand_excluded,power_band=126-150 & seller_country=AT,2,0.02150055922162091
+global_brand_excluded,mileage_band=0-100 & power_band=126-150,2,0.021360113095012317
+global_brand_excluded,fuel_std=plug_in_hybrid & transmission_std=automatic,2,0.021282201375141856
+global_brand_excluded,mileage_band=10k-30k & power_band=>300,2,0.02116943441217145
+global_brand_excluded,mileage_band=60k-100k & price_band=<10k,2,0.021027963131354035
+global_brand_excluded,fuel_std=electric & price_band=35k-60k,2,0.020812680747501443
+global_brand_excluded,mileage_band=101-10k & power_band=201-300,2,0.02068453647139871
+global_brand_excluded,power_band=>300 & price_band=>=100k,2,0.020542040036372472
+global_brand_excluded,age_band=4-5 & body_type_std=estate,2,0.020511285410107816
+global_brand_excluded,fuel_std=diesel & seller_country=NL,2,0.020384166288213906
+global_brand_excluded,age_band=0-1 & price_band=10k-20k,2,0.02036468835824629
+global_brand_excluded,fuel_std=hybrid & mileage_band=101-10k,2,0.020272424479452322
+global_brand_excluded,mileage_band=101-10k & power_band=101-125,2,0.020058167249808554
+global_brand_excluded,fuel_std=petrol & seller_country=DE & transmission_std=automatic,3,0.14897951024282827
+global_brand_excluded,price_band=20k-35k & seller_country=DE & transmission_std=automatic,3,0.14394805338593059
+global_brand_excluded,body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,3,0.11875078808729803
+global_brand_excluded,age_band=0-1 & seller_country=DE & transmission_std=automatic,3,0.11516377351063034
+global_brand_excluded,fuel_std=diesel & seller_country=DE & transmission_std=automatic,3,0.11485315178535731
+global_brand_excluded,fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,3,0.11207293357103243
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & transmission_std=manual,3,0.10992216004092416
+global_brand_excluded,age_band=0-1 & price_band=35k-60k & transmission_std=automatic,3,0.0927990092909726
+global_brand_excluded,body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,3,0.09167133966126854
+global_brand_excluded,power_band=126-150 & seller_country=DE & transmission_std=automatic,3,0.09070461924234953
+global_brand_excluded,price_band=35k-60k & seller_country=DE & transmission_std=automatic,3,0.08881936065232612
+global_brand_excluded,fuel_std=petrol & seller_country=DE & transmission_std=manual,3,0.08862868196948526
+global_brand_excluded,age_band=2-3 & seller_country=DE & transmission_std=automatic,3,0.08795413050008047
+global_brand_excluded,power_band=126-150 & price_band=20k-35k & transmission_std=automatic,3,0.0870458438710643
+global_brand_excluded,fuel_std=petrol & price_band=20k-35k & seller_country=DE,3,0.08702944140372315
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & seller_country=DE,3,0.0852077423746467
+global_brand_excluded,power_band=151-200 & seller_country=DE & transmission_std=automatic,3,0.08501603853759702
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & transmission_std=automatic,3,0.08416003477323077
+global_brand_excluded,age_band=2-3 & price_band=20k-35k & transmission_std=automatic,3,0.07988821718507007
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,3,0.07854321486309578
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & transmission_std=automatic,3,0.07769028656135599
+global_brand_excluded,age_band=0-1 & price_band=20k-35k & transmission_std=automatic,3,0.07580195250870612
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,3,0.0754964565544772
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & transmission_std=automatic,3,0.07448052873353474
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & transmission_std=automatic,3,0.07411147321835887
+global_brand_excluded,power_band=201-300 & seller_country=DE & transmission_std=automatic,3,0.07398230378804732
+global_brand_excluded,mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,3,0.07363990228230081
+global_brand_excluded,power_band=101-125 & price_band=10k-20k & transmission_std=manual,3,0.07233898159130588
+global_brand_excluded,price_band=10k-20k & seller_country=DE & transmission_std=manual,3,0.0708678853016465
+global_brand_excluded,fuel_std=diesel & price_band=20k-35k & transmission_std=automatic,3,0.07034505665514736
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & seller_country=DE,3,0.06853053370553265
+global_brand_excluded,price_band=10k-20k & seller_country=DE & transmission_std=automatic,3,0.06847312506983863
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & seller_country=DE,3,0.0678621331613808
+global_brand_excluded,power_band=151-200 & price_band=20k-35k & transmission_std=automatic,3,0.06744079478155501
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & transmission_std=automatic,3,0.0669476956071117
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & transmission_std=manual,3,0.0663572067828303
+global_brand_excluded,age_band=4-5 & price_band=20k-35k & transmission_std=automatic,3,0.06585795668313406
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & transmission_std=manual,3,0.06460829370258021
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & transmission_std=automatic,3,0.06365695059679352
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & transmission_std=automatic,3,0.06235192928896329
+global_brand_excluded,mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,3,0.060978222649141996
+global_brand_excluded,mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,3,0.060767040882124694
+global_brand_excluded,mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,3,0.06033852642283716
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & transmission_std=automatic,3,0.06014272196895218
+global_brand_excluded,power_band=126-150 & price_band=20k-35k & seller_country=DE,3,0.059599390238276595
+global_brand_excluded,body_type_std=suv_offroad & price_band=20k-35k & seller_country=DE,3,0.059265189966200664
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & transmission_std=automatic,3,0.05924366172781541
+global_brand_excluded,age_band=4-5 & seller_country=DE & transmission_std=automatic,3,0.05921085679313311
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & transmission_std=automatic,3,0.05919137886316549
+global_brand_excluded,body_type_std=suv_offroad & price_band=35k-60k & transmission_std=automatic,3,0.05869520422609571
+global_brand_excluded,fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,3,0.058610116426763496
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & seller_country=DE,3,0.058352802720349206
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & seller_country=DE,3,0.05783817530752063
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & price_band=10k-20k,3,0.05776436420448546
+global_brand_excluded,mileage_band=101-10k & seller_country=DE & transmission_std=automatic,3,0.05750500018965353
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & transmission_std=automatic,3,0.057226158244853984
+global_brand_excluded,mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,3,0.056865303963348685
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k & transmission_std=automatic,3,0.055913960857562
+global_brand_excluded,age_band=0-1 & power_band=126-150 & transmission_std=automatic,3,0.05547416970197742
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,3,0.05520967991610138
+global_brand_excluded,power_band=201-300 & price_band=35k-60k & transmission_std=automatic,3,0.054959542289148844
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,3,0.05478731638206677
+global_brand_excluded,age_band=0-1 & price_band=20k-35k & seller_country=DE,3,0.05469710281169045
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & price_band=20k-35k,3,0.05468582611539341
+global_brand_excluded,age_band=8+ & fuel_std=petrol & transmission_std=manual,3,0.054661222414381684
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & seller_country=DE,3,0.05316962304054587
+global_brand_excluded,age_band=0-1 & price_band=35k-60k & seller_country=DE,3,0.05279851721695236
+global_brand_excluded,age_band=0-1 & fuel_std=hybrid & transmission_std=automatic,3,0.052679599328729024
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & transmission_std=automatic,3,0.05253710289370279
+global_brand_excluded,age_band=2-3 & price_band=20k-35k & seller_country=DE,3,0.05233104689772959
+global_brand_excluded,age_band=8+ & price_band=<10k & transmission_std=manual,3,0.05193533737312435
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & transmission_std=automatic,3,0.05193431221891553
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=20k-35k,3,0.05169647644246886
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE,3,0.05150477260541917
+global_brand_excluded,body_type_std=estate & seller_country=DE & transmission_std=automatic,3,0.051497596525957416
+global_brand_excluded,mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,3,0.051424810577131067
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k & transmission_std=automatic,3,0.05096349118316123
+global_brand_excluded,mileage_band=60k-100k & price_band=10k-20k & transmission_std=manual,3,0.050955289949490654
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k,3,0.050808692897629126
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & transmission_std=manual,3,0.050759485495605675
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & transmission_std=automatic,3,0.050730781177758665
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & transmission_std=automatic,3,0.05026126055011825
+global_brand_excluded,power_band=>300 & seller_country=DE & transmission_std=automatic,3,0.050161820591862534
+global_brand_excluded,fuel_std=diesel & price_band=35k-60k & transmission_std=automatic,3,0.050101336493542044
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k & transmission_std=manual,3,0.04988400380127181
+global_brand_excluded,power_band=201-300 & price_band=20k-35k & transmission_std=automatic,3,0.04977841291776315
+global_brand_excluded,power_band=101-125 & seller_country=DE & transmission_std=manual,3,0.049518023748722405
+global_brand_excluded,fuel_std=petrol & price_band=35k-60k & transmission_std=automatic,3,0.04918074801402001
+global_brand_excluded,fuel_std=diesel & price_band=20k-35k & seller_country=DE,3,0.04917664739718472
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=hybrid & transmission_std=automatic,3,0.049139741845667134
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & seller_country=DE,3,0.04897776748067328
+global_brand_excluded,power_band=126-150 & price_band=10k-20k & transmission_std=automatic,3,0.048870126288746984
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & seller_country=DE,3,0.04826528530554208
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & transmission_std=automatic,3,0.04795978935131317
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE,3,0.047954663580269064
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k,3,0.047516922733102124
+global_brand_excluded,fuel_std=petrol & price_band=<10k & transmission_std=manual,3,0.04657173055256837
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k,3,0.046529699230006674
+global_brand_excluded,age_band=0-1 & power_band=201-300 & transmission_std=automatic,3,0.04635439786029814
+global_brand_excluded,power_band=<=100 & price_band=10k-20k & transmission_std=manual,3,0.04595458771885761
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k & transmission_std=automatic,3,0.04589410362053712
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & seller_country=DE,3,0.045796713970699045
+global_brand_excluded,age_band=4-5 & price_band=10k-20k & transmission_std=manual,3,0.045528123567987716
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & seller_country=DE,3,0.04545533761916136
+global_brand_excluded,age_band=2-3 & power_band=126-150 & transmission_std=automatic,3,0.04511601157604132
+global_brand_excluded,power_band=126-150 & price_band=10k-20k & seller_country=DE,3,0.044638289714730335
+global_brand_excluded,age_band=0-1 & power_band=151-200 & transmission_std=automatic,3,0.04428563666689562
+global_brand_excluded,price_band=20k-35k & seller_country=NL & transmission_std=automatic,3,0.044162618161836996
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200 & transmission_std=automatic,3,0.044085731596175355
+global_brand_excluded,age_band=8+ & price_band=10k-20k & transmission_std=automatic,3,0.043981165866875525
+global_brand_excluded,fuel_std=petrol & power_band=151-200 & transmission_std=automatic,3,0.04368387114631719
+global_brand_excluded,fuel_std=petrol & power_band=>300 & transmission_std=automatic,3,0.04365414167426135
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k,3,0.043635688898502556
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k & seller_country=DE,3,0.04360903488907319
+global_brand_excluded,body_type_std=sedan & seller_country=DE & transmission_std=automatic,3,0.04346756360825577
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & transmission_std=manual,3,0.04338350096313238
+global_brand_excluded,power_band=101-125 & price_band=10k-20k & seller_country=DE,3,0.043260482458073755
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & transmission_std=automatic,3,0.043184621046620936
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150,3,0.04306467800418878
+global_brand_excluded,body_type_std=suv_offroad & power_band=201-300 & transmission_std=automatic,3,0.04301342029374769
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k,3,0.04293345826545958
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & transmission_std=automatic,3,0.042913980335491965
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & seller_country=DE,3,0.04278788636780688
+global_brand_excluded,power_band=151-200 & price_band=20k-35k & seller_country=DE,3,0.04271510041898052
+global_brand_excluded,age_band=8+ & fuel_std=petrol & seller_country=DE,3,0.042570553675536645
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & transmission_std=automatic,3,0.042076429346884506
+global_brand_excluded,mileage_band=10k-30k & price_band=35k-60k & transmission_std=automatic,3,0.042061052033752176
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=10k-20k,3,0.041849870266734875
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & transmission_std=automatic,3,0.04183039233676726
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & transmission_std=automatic,3,0.041636638191299924
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=10k-30k & transmission_std=automatic,3,0.041535147924626564
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & transmission_std=manual,3,0.04153412277041774
+global_brand_excluded,fuel_std=diesel & power_band=101-125 & transmission_std=manual,3,0.041398802414853254
+global_brand_excluded,age_band=8+ & fuel_std=diesel & price_band=10k-20k,3,0.04116404210103305
+global_brand_excluded,power_band=151-200 & price_band=35k-60k & transmission_std=automatic,3,0.04108715553537141
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & transmission_std=manual,3,0.04098669042290687
+global_brand_excluded,body_type_std=suv_offroad & price_band=10k-20k & transmission_std=manual,3,0.040979514343445114
+global_brand_excluded,age_band=8+ & fuel_std=diesel & mileage_band=>150k,3,0.040947734562971634
+global_brand_excluded,age_band=8+ & fuel_std=diesel & transmission_std=automatic,3,0.040859571301012955
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & price_band=10k-20k,3,0.04078165958114249
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k & transmission_std=automatic,3,0.04051511948684881
+global_brand_excluded,age_band=8+ & seller_country=DE & transmission_std=automatic,3,0.0405099937158047
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & seller_country=DE,3,0.04041875499121955
+global_brand_excluded,age_band=0-1 & fuel_std=diesel & transmission_std=automatic,3,0.04001381907873492
+global_brand_excluded,mileage_band=101-10k & price_band=35k-60k & transmission_std=automatic,3,0.039820064933267584
+global_brand_excluded,age_band=2-3 & price_band=35k-60k & transmission_std=automatic,3,0.03964578871776787
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & price_band=10k-20k,3,0.03958940523628267
+global_brand_excluded,mileage_band=30k-60k & price_band=10k-20k & transmission_std=manual,3,0.03950329228274163
+global_brand_excluded,age_band=8+ & fuel_std=petrol & price_band=10k-20k,3,0.039345418534583065
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k & transmission_std=automatic,3,0.03926443135208614
+global_brand_excluded,fuel_std=petrol & mileage_band=101-10k & transmission_std=automatic,3,0.03901224341671596
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & seller_country=DE,3,0.03894048262209843
+global_brand_excluded,fuel_std=petrol & seller_country=NL & transmission_std=automatic,3,0.03892818077159257
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=20k-35k,3,0.03891997953792199
+global_brand_excluded,age_band=8+ & fuel_std=petrol & transmission_std=automatic,3,0.03885847028539268
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=10k-20k,3,0.038770307023434
+global_brand_excluded,power_band=<=100 & price_band=<10k & transmission_std=manual,3,0.03841252820455517
+global_brand_excluded,mileage_band=100k-150k & seller_country=DE & transmission_std=automatic,3,0.0384043269708846
+global_brand_excluded,body_type_std=suv_offroad & price_band=10k-20k & transmission_std=automatic,3,0.03839407542879638
+global_brand_excluded,fuel_std=hybrid & seller_country=NL & transmission_std=automatic,3,0.03833256617626706
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k,3,0.03828643423687008
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & seller_country=DE,3,0.038248503531143674
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k & seller_country=DE,3,0.03821057282541726
+global_brand_excluded,age_band=6-7 & price_band=10k-20k & transmission_std=manual,3,0.03810600709611743
+global_brand_excluded,age_band=8+ & price_band=10k-20k & transmission_std=manual,3,0.03791635356748539
+global_brand_excluded,age_band=6-7 & seller_country=DE & transmission_std=automatic,3,0.03790917748802364
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k,3,0.037858944931791365
+global_brand_excluded,age_band=8+ & price_band=10k-20k & seller_country=DE,3,0.03780768722135027
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & price_band=10k-20k,3,0.03770004602942398
+global_brand_excluded,age_band=8+ & fuel_std=diesel & transmission_std=manual,3,0.03769697056679751
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & transmission_std=automatic,3,0.03765186378160935
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & transmission_std=automatic,3,0.03763956193110349
+global_brand_excluded,age_band=0-1 & power_band=126-150 & seller_country=DE,3,0.03753602135601248
+global_brand_excluded,age_band=2-3 & power_band=126-150 & price_band=20k-35k,3,0.037514493117627216
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & price_band=10k-20k,3,0.0373730218368098
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k & seller_country=DE,3,0.037350468444215724
+global_brand_excluded,age_band=8+ & seller_country=DE & transmission_std=manual,3,0.03733714143950104
+global_brand_excluded,age_band=0-1 & power_band=126-150 & price_band=20k-35k,3,0.037325864743204
+global_brand_excluded,age_band=2-3 & price_band=10k-20k & transmission_std=manual,3,0.03730023588798345
+global_brand_excluded,body_type_std=estate & fuel_std=diesel & transmission_std=automatic,3,0.037210022317607123
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k,3,0.037066500728372066
+global_brand_excluded,price_band=10k-20k & seller_country=IT & transmission_std=manual,3,0.03697628715799574
+global_brand_excluded,body_type_std=suv_offroad & price_band=10k-20k & seller_country=DE,3,0.036840966802431256
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & seller_country=DE,3,0.036836866185595965
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & price_band=10k-20k,3,0.03674255199838436
+global_brand_excluded,mileage_band=10k-30k & price_band=20k-35k & seller_country=DE,3,0.03672614953104321
+global_brand_excluded,fuel_std=petrol & mileage_band=101-10k & seller_country=DE,3,0.036539571465037626
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k,3,0.036492414371431824
+global_brand_excluded,power_band=126-150 & price_band=10k-20k & transmission_std=manual,3,0.03642680450206722
+global_brand_excluded,fuel_std=diesel & price_band=35k-60k & seller_country=DE,3,0.03639194925896728
+global_brand_excluded,mileage_band=100k-150k & price_band=10k-20k & transmission_std=automatic,3,0.0362145975808411
+global_brand_excluded,body_type_std=suv_offroad & seller_country=NL & transmission_std=automatic,3,0.03608235268790308
+global_brand_excluded,fuel_std=diesel & seller_country=DE & transmission_std=manual,3,0.03606082444951782
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & transmission_std=automatic,3,0.03594395686971213
+global_brand_excluded,mileage_band=100k-150k & price_band=20k-35k & transmission_std=automatic,3,0.03590705131819454
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & transmission_std=manual,3,0.03588757338822692
+global_brand_excluded,mileage_band=60k-100k & price_band=10k-20k & seller_country=DE,3,0.035607706289218555
+global_brand_excluded,body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE,3,0.03560360567238327
+global_brand_excluded,power_band=126-150 & seller_country=DE & transmission_std=manual,3,0.0355584988871951
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & price_band=20k-35k,3,0.03547956201311582
+global_brand_excluded,age_band=4-5 & price_band=20k-35k & seller_country=DE,3,0.0354549583121041
+global_brand_excluded,age_band=4-5 & mileage_band=30k-60k & transmission_std=automatic,3,0.0353329649612543
+global_brand_excluded,age_band=8+ & fuel_std=petrol & price_band=<10k,3,0.03530221033498964
+global_brand_excluded,mileage_band=60k-100k & price_band=10k-20k & transmission_std=automatic,3,0.035300160026572
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol,3,0.03514843720366636
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & transmission_std=manual,3,0.03513716050736932
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & transmission_std=manual,3,0.03512998442790757
+global_brand_excluded,mileage_band=30k-60k & price_band=20k-35k & seller_country=DE,3,0.03471172151070825
+global_brand_excluded,fuel_std=diesel & power_band=201-300 & transmission_std=automatic,3,0.03463483494504661
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k,3,0.03438469731809408
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k,3,0.034351892383411776
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & transmission_std=manual,3,0.03426270396724427
+global_brand_excluded,fuel_std=petrol & seller_country=NL & transmission_std=manual,3,0.03423399964939726
+global_brand_excluded,fuel_std=hybrid & price_band=35k-60k & transmission_std=automatic,3,0.03418684255579146
+global_brand_excluded,power_band=>300 & price_band=35k-60k & transmission_std=automatic,3,0.034032044270259354
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & mileage_band=30k-60k,3,0.03393157915779481
+global_brand_excluded,fuel_std=diesel & power_band=101-125 & price_band=10k-20k,3,0.0338464913584626
+global_brand_excluded,age_band=8+ & fuel_std=diesel & seller_country=DE,3,0.033838290124792024
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k & price_band=20k-35k,3,0.03383008889112145
+global_brand_excluded,fuel_std=petrol & power_band=151-200 & seller_country=DE,3,0.03381573673219794
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k,3,0.033807535498527365
+global_brand_excluded,age_band=6-7 & price_band=10k-20k & transmission_std=automatic,3,0.033646586287742336
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150 & transmission_std=automatic,3,0.03349076284800141
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & price_band=20k-35k,3,0.0333308387914252
+global_brand_excluded,age_band=4-5 & price_band=10k-20k & transmission_std=automatic,3,0.033256002534181206
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=101-10k & transmission_std=automatic,3,0.033235499450004764
+global_brand_excluded,age_band=6-7 & fuel_std=diesel & transmission_std=automatic,3,0.03321704667424597
+global_brand_excluded,age_band=2-3 & power_band=126-150 & seller_country=DE,3,0.03317399019747545
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & transmission_std=manual,3,0.033058147771878585
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & transmission_std=automatic,3,0.03293307895840232
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & price_band=10k-20k,3,0.03289514825267591
+global_brand_excluded,body_type_std=estate & fuel_std=diesel & seller_country=DE,3,0.03288797217321415
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & seller_country=DE,3,0.03285311693011421
+global_brand_excluded,mileage_band=100k-150k & price_band=10k-20k & transmission_std=manual,3,0.03281313591597016
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & seller_country=DE,3,0.03263168362100869
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=10k-30k & seller_country=DE,3,0.032623482387338115
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k & transmission_std=manual,3,0.03260502961157932
+global_brand_excluded,fuel_std=petrol & power_band=201-300 & transmission_std=automatic,3,0.032546595821676474
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & seller_country=DE,3,0.03240409938665024
+global_brand_excluded,mileage_band=60k-100k & price_band=20k-35k & seller_country=DE,3,0.03239077238193555
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & seller_country=DE,3,0.032380520839847333
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & transmission_std=automatic,3,0.03235591713883561
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & seller_country=DE,3,0.032308760045229805
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & seller_country=DE,3,0.03225340171795342
+global_brand_excluded,mileage_band=101-10k & price_band=20k-35k & transmission_std=automatic,3,0.0322380244048211
+global_brand_excluded,age_band=4-5 & price_band=10k-20k & seller_country=DE,3,0.03215498691390652
+global_brand_excluded,age_band=0-1 & fuel_std=diesel & seller_country=DE,3,0.03214781083444477
+global_brand_excluded,power_band=201-300 & price_band=35k-60k & seller_country=DE,3,0.0319755849273627
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k,3,0.03196738369369213
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & price_band=20k-35k,3,0.0318679437354364
+global_brand_excluded,age_band=2-3 & mileage_band=60k-100k & transmission_std=automatic,3,0.031857692193348185
+global_brand_excluded,body_type_std=sedan & price_band=20k-35k & transmission_std=automatic,3,0.031842314880215855
+global_brand_excluded,power_band=<=100 & seller_country=DE & transmission_std=manual,3,0.0318207866418306
+global_brand_excluded,body_type_std=estate & price_band=20k-35k & transmission_std=automatic,3,0.031708019678860194
+global_brand_excluded,power_band=101-125 & price_band=20k-35k & transmission_std=automatic,3,0.03169469267414551
+global_brand_excluded,age_band=8+ & fuel_std=petrol & mileage_band=100k-150k,3,0.031664963202089676
+global_brand_excluded,age_band=2-3 & power_band=151-200 & transmission_std=automatic,3,0.03164240980949559
+global_brand_excluded,power_band=101-125 & seller_country=DE & transmission_std=automatic,3,0.03158500117380157
+global_brand_excluded,age_band=6-7 & price_band=20k-35k & transmission_std=automatic,3,0.03156347293541631
+global_brand_excluded,age_band=0-1 & price_band=60k-100k & transmission_std=automatic,3,0.03147735998187527
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & seller_country=NL,3,0.03140047341621363
+global_brand_excluded,age_band=2-3 & fuel_std=hybrid & transmission_std=automatic,3,0.031392272182543056
+global_brand_excluded,age_band=6-7 & price_band=10k-20k & seller_country=DE,3,0.03131333530846377
+global_brand_excluded,age_band=0-1 & power_band=201-300 & price_band=35k-60k,3,0.0312815555279903
+global_brand_excluded,age_band=0-1 & power_band=101-125 & price_band=20k-35k,3,0.03126617821485797
+global_brand_excluded,age_band=4-5 & power_band=126-150 & transmission_std=automatic,3,0.031248750593308
+global_brand_excluded,age_band=8+ & fuel_std=petrol & mileage_band=60k-100k,3,0.031217995967043343
+global_brand_excluded,fuel_std=petrol & mileage_band=100k-150k & transmission_std=manual,3,0.031170838873437537
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & price_band=10k-20k,3,0.03079153181617345
+global_brand_excluded,age_band=2-3 & power_band=201-300 & transmission_std=automatic,3,0.030744374722567643
+global_brand_excluded,mileage_band=60k-100k & power_band=126-150 & transmission_std=automatic,3,0.03050551379191215
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & transmission_std=manual,3,0.030503463483494506
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & price_band=20k-35k,3,0.030496287404032752
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200 & seller_country=DE,3,0.03043990392254755
+global_brand_excluded,mileage_band=60k-100k & seller_country=DE & transmission_std=manual,3,0.03042452660941522
+global_brand_excluded,mileage_band=60k-100k & power_band=101-125 & price_band=10k-20k,3,0.03033636334745654
+global_brand_excluded,power_band=201-300 & price_band=20k-35k & seller_country=DE,3,0.03025435101075079
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & seller_country=DE,3,0.030239998851827286
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & power_band=126-150,3,0.030106728804680443
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol,3,0.03005547109423935
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & transmission_std=manual,3,0.030014464925886476
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & mileage_band=60k-100k,3,0.029979609682786533
+global_brand_excluded,fuel_std=petrol & price_band=35k-60k & seller_country=DE,3,0.029919125584466043
+global_brand_excluded,age_band=8+ & mileage_band=>150k & transmission_std=automatic,3,0.02988529549557492
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & price_band=20k-35k,3,0.029875043953486703
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & price_band=20k-35k,3,0.029849415098266156
+global_brand_excluded,age_band=0-1 & power_band=>300 & transmission_std=automatic,3,0.029820710780419146
+global_brand_excluded,mileage_band=30k-60k & power_band=126-150 & transmission_std=automatic,3,0.02981661016358386
+global_brand_excluded,fuel_std=petrol & price_band=20k-35k & transmission_std=manual,3,0.0297950819251986
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & price_band=35k-60k,3,0.029709994125866383
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k & price_band=10k-20k,3,0.029629006943369455
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & price_band=10k-20k,3,0.029551095223498997
+global_brand_excluded,age_band=4-5 & fuel_std=hybrid & transmission_std=automatic,3,0.029496762050431436
+global_brand_excluded,mileage_band=60k-100k & power_band=151-200 & transmission_std=automatic,3,0.029474208657837356
+global_brand_excluded,age_band=8+ & power_band=101-125 & transmission_std=manual,3,0.029468057732584423
+global_brand_excluded,age_band=8+ & power_band=<=100 & transmission_std=manual,3,0.02946498226995796
+global_brand_excluded,mileage_band=30k-60k & price_band=10k-20k & seller_country=DE,3,0.029293781517084706
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & power_band=101-125,3,0.029167687549399617
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & price_band=10k-20k,3,0.029166662395190796
+global_brand_excluded,power_band=101-125 & price_band=10k-20k & transmission_std=automatic,3,0.029107203451079127
+global_brand_excluded,age_band=2-3 & price_band=10k-20k & seller_country=DE,3,0.029086700366902692
+global_brand_excluded,age_band=0-1 & seller_country=NL & transmission_std=automatic,3,0.029027241422791023
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & price_band=10k-20k,3,0.02898726040864697
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k & seller_country=DE,3,0.028962656707635245
+global_brand_excluded,age_band=6-7 & fuel_std=diesel & price_band=10k-20k,3,0.028916524768238264
+global_brand_excluded,mileage_band=>150k & price_band=10k-20k & transmission_std=automatic,3,0.02884271366520309
+global_brand_excluded,age_band=6-7 & mileage_band=60k-100k & transmission_std=automatic,3,0.028823235735235472
+global_brand_excluded,price_band=<10k & seller_country=DE & transmission_std=manual,3,0.028773003179003203
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & seller_country=DE,3,0.02872379577697975
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & transmission_std=manual,3,0.028697141767550383
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & mileage_band=30k-60k,3,0.028643833748691647
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & power_band=126-150,3,0.028532091939930063
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k & price_band=20k-35k,3,0.02846853237898311
+global_brand_excluded,power_band=151-200 & price_band=10k-20k & transmission_std=automatic,3,0.02841317405170673
+global_brand_excluded,body_type_std=suv_offroad & power_band=201-300 & seller_country=DE,3,0.028399847046992045
+global_brand_excluded,body_type_std=sedan & price_band=10k-20k & transmission_std=manual,3,0.02838754519648618
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & transmission_std=manual,3,0.02828708008402164
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & price_band=20k-35k,3,0.028214294135195286
+global_brand_excluded,body_type_std=suv_offroad & power_band=101-125 & transmission_std=manual,3,0.028088200167510197
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=0-100,3,0.027969282279286863
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & seller_country=DE,3,0.027949804349319245
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k & transmission_std=automatic,3,0.027933401881978098
+global_brand_excluded,mileage_band=60k-100k & power_band=101-125 & transmission_std=manual,3,0.027844213465810595
+global_brand_excluded,fuel_std=hybrid & power_band=201-300 & transmission_std=automatic,3,0.02780935822271065
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & power_band=101-125,3,0.02778577967590775
+global_brand_excluded,fuel_std=petrol & mileage_band=100k-150k & transmission_std=automatic,3,0.027712993727081397
+global_brand_excluded,age_band=4-5 & mileage_band=30k-60k & seller_country=DE,3,0.02768223910081674
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & price_band=10k-20k,3,0.027653534782969728
+global_brand_excluded,age_band=8+ & fuel_std=diesel & mileage_band=100k-150k,3,0.02747823341326119
+global_brand_excluded,fuel_std=petrol & mileage_band=100k-150k & price_band=10k-20k,3,0.02746695671696415
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & mileage_band=60k-100k,3,0.027388019842884866
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & price_band=20k-35k,3,0.02734086274927906
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & price_band=20k-35k,3,0.027317284202476158
+global_brand_excluded,age_band=0-1 & power_band=151-200 & seller_country=DE,3,0.02729678111829972
+global_brand_excluded,age_band=4-5 & power_band=101-125 & price_band=10k-20k,3,0.0272957559640909
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & price_band=20k-35k,3,0.027270127108870352
+global_brand_excluded,body_type_std=suv_offroad & seller_country=DE & transmission_std=manual,3,0.02719836631425282
+global_brand_excluded,body_type_std=suv_offroad & power_band=>300 & transmission_std=automatic,3,0.027196316005835178
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & transmission_std=manual,3,0.027157360145899947
+global_brand_excluded,power_band=<=100 & seller_country=IT & transmission_std=manual,3,0.027145058295394084
+global_brand_excluded,fuel_std=diesel & seller_country=IT & transmission_std=manual,3,0.02709380058495299
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & price_band=20k-35k,3,0.027036391949258966
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & seller_country=DE,3,0.02696053053780615
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & price_band=<10k,3,0.026956429920970863
+global_brand_excluded,mileage_band=100k-150k & price_band=10k-20k & seller_country=DE,3,0.02687236727584747
+global_brand_excluded,age_band=0-1 & fuel_std=electric & transmission_std=automatic,3,0.026871342121638647
+global_brand_excluded,body_type_std=suv_offroad & power_band=101-125 & price_band=10k-20k,3,0.026848788729044566
+global_brand_excluded,age_band=4-5 & power_band=151-200 & transmission_std=automatic,3,0.026804707098065227
+global_brand_excluded,fuel_std=petrol & power_band=>300 & seller_country=DE,3,0.026724745069777123
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k & seller_country=DE,3,0.026723719915568298
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=hybrid & price_band=20k-35k,3,0.026700141368765397
+global_brand_excluded,age_band=8+ & mileage_band=>150k & transmission_std=manual,3,0.026660160354621345
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & seller_country=DE,3,0.026656059737786057
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & price_band=35k-60k,3,0.026583273788959704
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & price_band=35k-60k,3,0.026565846167409733
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & power_band=<=100,3,0.026519714228012747
+global_brand_excluded,body_type_std=small_hatchback & power_band=<=100 & transmission_std=manual,3,0.026400796339789413
+global_brand_excluded,fuel_std=hybrid & seller_country=DE & transmission_std=automatic,3,0.026354664400392427
+global_brand_excluded,power_band=126-150 & price_band=35k-60k & transmission_std=automatic,3,0.026308532460995446
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k & seller_country=IT,3,0.02630545699836898
+global_brand_excluded,mileage_band=30k-60k & price_band=35k-60k & transmission_std=automatic,3,0.026296230610489583
+global_brand_excluded,age_band=0-1 & fuel_std=diesel & price_band=35k-60k,3,0.026165010871760385
+global_brand_excluded,age_band=0-1 & power_band=151-200 & price_band=35k-60k,3,0.026153734175463343
+global_brand_excluded,age_band=6-7 & mileage_band=60k-100k & price_band=10k-20k,3,0.02615065871283688
+global_brand_excluded,age_band=8+ & power_band=<=100 & price_band=<10k,3,0.026132205937078084
+global_brand_excluded,power_band=>300 & price_band=60k-100k & transmission_std=automatic,3,0.0261188789323634
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150 & price_band=20k-35k,3,0.026084023689263457
+global_brand_excluded,fuel_std=petrol & power_band=151-200 & price_band=20k-35k,3,0.026080948226636994
+global_brand_excluded,fuel_std=hybrid & power_band=151-200 & transmission_std=automatic,3,0.02605224390878998
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=30k-60k,3,0.026041992366701763
+global_brand_excluded,mileage_band=60k-100k & power_band=126-150 & price_band=10k-20k,3,0.026016363511481216
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=60k-100k,3,0.026012262894645928
+global_brand_excluded,price_band=35k-60k & seller_country=NL & transmission_std=automatic,3,0.025912822936390207
+global_brand_excluded,age_band=4-5 & power_band=201-300 & transmission_std=automatic,3,0.02588206831012555
+global_brand_excluded,mileage_band=10k-30k & power_band=151-200 & transmission_std=automatic,3,0.025840036987563854
+global_brand_excluded,age_band=0-1 & power_band=201-300 & seller_country=DE,3,0.025808257207090377
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & mileage_band=10k-30k,3,0.02580518174446391
+global_brand_excluded,fuel_std=diesel & price_band=<10k & transmission_std=manual,3,0.025795955356584514
+global_brand_excluded,mileage_band=101-10k & price_band=20k-35k & seller_country=DE,3,0.02562372944950244
+global_brand_excluded,body_type_std=small_hatchback & price_band=10k-20k & transmission_std=manual,3,0.02558477358956721
+global_brand_excluded,fuel_std=hybrid & mileage_band=10k-30k & transmission_std=automatic,3,0.025507887023905572
+global_brand_excluded,mileage_band=100k-150k & price_band=<10k & transmission_std=manual,3,0.025505836715487926
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150 & seller_country=DE,3,0.025456629313464478
+global_brand_excluded,mileage_band=30k-60k & seller_country=DE & transmission_std=manual,3,0.02534181204207643
+global_brand_excluded,age_band=8+ & price_band=<10k & seller_country=DE,3,0.025233145695941313
+global_brand_excluded,mileage_band=>150k & seller_country=DE & transmission_std=automatic,3,0.025185988602335507
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k & seller_country=DE,3,0.025175737060247286
+global_brand_excluded,age_band=8+ & mileage_band=>150k & price_band=<10k,3,0.025148057896609097
+global_brand_excluded,age_band=6-7 & mileage_band=100k-150k & transmission_std=automatic,3,0.025129605120850305
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & price_band=20k-35k,3,0.025112177499300333
+global_brand_excluded,fuel_std=diesel & power_band=201-300 & seller_country=DE,3,0.025068095868320994
+global_brand_excluded,age_band=8+ & mileage_band=>150k & price_band=10k-20k,3,0.02504451732151809
+global_brand_excluded,power_band=101-125 & price_band=20k-35k & seller_country=DE,3,0.025025039391550475
+global_brand_excluded,mileage_band=0-100 & price_band=35k-60k & transmission_std=automatic,3,0.024991209302659353
+global_brand_excluded,mileage_band=10k-30k & power_band=201-300 & transmission_std=automatic,3,0.02497275652690056
+global_brand_excluded,body_type_std=van_minibus & fuel_std=diesel & seller_country=DE,3,0.02495635405955941
+global_brand_excluded,age_band=8+ & fuel_std=diesel & price_band=<10k,3,0.024942001900635904
+global_brand_excluded,mileage_band=10k-30k & price_band=35k-60k & seller_country=DE,3,0.024926624587503575
+global_brand_excluded,age_band=6-7 & fuel_std=diesel & seller_country=DE,3,0.024925599433294754
+global_brand_excluded,fuel_std=petrol & mileage_band=101-10k & price_band=20k-35k,3,0.024905096349118316
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE,3,0.02490202088649185
+global_brand_excluded,mileage_band=0-100 & seller_country=DE & transmission_std=automatic,3,0.02489176934440363
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & price_band=10k-20k,3,0.024881517802315414
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=10k-30k,3,0.02487331656864484
+global_brand_excluded,age_band=0-1 & power_band=101-125 & transmission_std=automatic,3,0.024803606082444953
+global_brand_excluded,price_band=20k-35k & seller_country=DE & transmission_std=manual,3,0.02474824775516857
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & price_band=20k-35k,3,0.02470826674102452
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=100k-150k & transmission_std=automatic,3,0.02470416612418923
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & mileage_band=30k-60k,3,0.024690839119474547
+global_brand_excluded,mileage_band=101-10k & price_band=35k-60k & seller_country=DE,3,0.024595499778054114
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k & price_band=10k-20k,3,0.024569870922833567
+global_brand_excluded,age_band=8+ & mileage_band=60k-100k & transmission_std=manual,3,0.02448375796929253
+global_brand_excluded,mileage_band=60k-100k & power_band=201-300 & transmission_std=automatic,3,0.024464280039324916
+global_brand_excluded,mileage_band=10k-30k & price_band=10k-20k & transmission_std=manual,3,0.024435575721477903
+global_brand_excluded,age_band=4-5 & mileage_band=100k-150k & transmission_std=automatic,3,0.024377141931575058
+global_brand_excluded,body_type_std=estate & fuel_std=petrol & transmission_std=automatic,3,0.02427462651069287
+global_brand_excluded,power_band=101-125 & seller_country=IT & transmission_std=manual,3,0.02425822404335172
+global_brand_excluded,age_band=4-5 & seller_country=NL & transmission_std=automatic,3,0.024247972501263503
+global_brand_excluded,fuel_std=diesel & mileage_band=30k-60k & transmission_std=automatic,3,0.02423054487971353
+global_brand_excluded,mileage_band=30k-60k & power_band=126-150 & price_band=20k-35k,3,0.024193639328195946
+global_brand_excluded,age_band=8+ & fuel_std=petrol & seller_country=NL,3,0.02418646324873419
+global_brand_excluded,age_band=8+ & power_band=126-150 & price_band=10k-20k,3,0.024133155229875455
+global_brand_excluded,fuel_std=diesel & mileage_band=10k-30k & transmission_std=automatic,3,0.024083947827852004
+global_brand_excluded,fuel_std=hybrid & mileage_band=60k-100k & transmission_std=automatic,3,0.024029614654784447
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & price_band=20k-35k,3,0.0240039857995639
+global_brand_excluded,price_band=10k-20k & seller_country=NL & transmission_std=manual,3,0.0240039857995639
+global_brand_excluded,body_type_std=sedan & price_band=20k-35k & seller_country=DE,3,0.02393735077599048
+global_brand_excluded,age_band=0-1 & power_band=126-150 & price_band=35k-60k,3,0.023906596149725824
+global_brand_excluded,mileage_band=60k-100k & power_band=<=100 & transmission_std=manual,3,0.023890193682384674
+global_brand_excluded,mileage_band=100k-150k & power_band=126-150 & price_band=10k-20k,3,0.02383893597194358
+global_brand_excluded,body_type_std=estate & price_band=20k-35k & seller_country=DE,3,0.02383278504669065
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & price_band=20k-35k,3,0.02382253350460243
+global_brand_excluded,mileage_band=>150k & price_band=<10k & transmission_std=manual,3,0.023796904649381882
+global_brand_excluded,fuel_std=hybrid & mileage_band=30k-60k & transmission_std=automatic,3,0.023791778878337774
+global_brand_excluded,power_band=151-200 & price_band=35k-60k & seller_country=DE,3,0.0237507727099849
+global_brand_excluded,body_type_std=estate & fuel_std=petrol & seller_country=DE,3,0.02373949601368786
+global_brand_excluded,age_band=2-3 & seller_country=DE & transmission_std=manual,3,0.023609301429167482
+global_brand_excluded,price_band=60k-100k & seller_country=DE & transmission_std=automatic,3,0.023528314246670557
+global_brand_excluded,age_band=2-3 & power_band=>300 & transmission_std=automatic,3,0.02352421362983527
+global_brand_excluded,age_band=6-7 & power_band=126-150 & price_band=10k-20k,3,0.023517037550373515
+global_brand_excluded,age_band=4-5 & power_band=101-125 & transmission_std=manual,3,0.023504735699867652
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & price_band=10k-20k,3,0.023477056536229463
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k & price_band=20k-35k,3,0.02347090561097653
+global_brand_excluded,mileage_band=60k-100k & power_band=126-150 & seller_country=DE,3,0.023461679223097134
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & power_band=126-150,3,0.023452452835217737
+global_brand_excluded,age_band=4-5 & seller_country=DE & transmission_std=manual,3,0.02344835221838245
+global_brand_excluded,age_band=6-7 & seller_country=DE & transmission_std=manual,3,0.023353012876962016
+global_brand_excluded,fuel_std=petrol & power_band=201-300 & seller_country=DE,3,0.02334481164329144
+global_brand_excluded,body_type_std=sedan & power_band=<=100 & transmission_std=manual,3,0.023319182788070894
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & power_band=126-150,3,0.023285352699179775
+global_brand_excluded,age_band=2-3 & power_band=101-125 & price_band=10k-20k,3,0.023204365516682847
+global_brand_excluded,fuel_std=petrol & mileage_band=100k-150k & seller_country=DE,3,0.023202315208265205
+global_brand_excluded,power_band=101-125 & price_band=10k-20k & seller_country=IT,3,0.023188988203550517
+global_brand_excluded,mileage_band=30k-60k & power_band=151-200 & transmission_std=automatic,3,0.023152082652032932
+global_brand_excluded,mileage_band=60k-100k & price_band=35k-60k & transmission_std=automatic,3,0.023143881418362357
+global_brand_excluded,age_band=0-1 & body_type_std=sedan & transmission_std=automatic,3,0.023053667847986032
+global_brand_excluded,fuel_std=petrol & seller_country=IT & transmission_std=manual,3,0.023047516922733102
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & power_band=126-150,3,0.023009586217006692
+global_brand_excluded,mileage_band=60k-100k & seller_country=NL & transmission_std=automatic,3,0.02299625921229201
+global_brand_excluded,mileage_band=101-10k & power_band=126-150 & transmission_std=automatic,3,0.022994208903874366
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & power_band=126-150,3,0.022945001501850915
+global_brand_excluded,age_band=6-7 & mileage_band=60k-100k & seller_country=DE,3,0.022933724805553876
+global_brand_excluded,mileage_band=100k-150k & power_band=151-200 & transmission_std=automatic,3,0.022920397800839192
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & power_band=126-150,3,0.022906045641915684
+global_brand_excluded,age_band=2-3 & power_band=101-125 & transmission_std=manual,3,0.02278200198264824
+global_brand_excluded,age_band=6-7 & body_type_std=suv_offroad & transmission_std=automatic,3,0.022777901365812953
+global_brand_excluded,mileage_band=30k-60k & power_band=201-300 & transmission_std=automatic,3,0.022750222202174764
+global_brand_excluded,age_band=8+ & mileage_band=>150k & seller_country=DE,3,0.022717417267492462
+global_brand_excluded,mileage_band=30k-60k & power_band=101-125 & price_band=10k-20k,3,0.022668209865469014
+global_brand_excluded,age_band=4-5 & mileage_band=30k-60k & price_band=20k-35k,3,0.02266205894021608
+global_brand_excluded,body_type_std=estate & power_band=151-200 & transmission_std=automatic,3,0.022621052771863208
+global_brand_excluded,mileage_band=30k-60k & power_band=126-150 & seller_country=DE,3,0.022613876692401454
+global_brand_excluded,mileage_band=0-100 & price_band=20k-35k & transmission_std=automatic,3,0.022522637967816308
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & fuel_std=petrol,3,0.02248983303313401
+global_brand_excluded,fuel_std=petrol & price_band=<10k & seller_country=DE,3,0.022453952635825242
+global_brand_excluded,age_band=0-1 & seller_country=AT & transmission_std=automatic,3,0.02245292748161642
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & mileage_band=60k-100k,3,0.022447801710572313
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200 & price_band=20k-35k,3,0.02243652501427527
+global_brand_excluded,fuel_std=hybrid & power_band=126-150 & transmission_std=automatic,3,0.022432424397439987
+global_brand_excluded,power_band=151-200 & price_band=10k-20k & seller_country=DE,3,0.0224283237806047
+global_brand_excluded,age_band=4-5 & mileage_band=30k-60k & price_band=10k-20k,3,0.022370915144910672
+global_brand_excluded,age_band=0-1 & fuel_std=hybrid & price_band=20k-35k,3,0.02236988999070185
+global_brand_excluded,age_band=2-3 & price_band=35k-60k & seller_country=DE,3,0.022364764219657742
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=0-100,3,0.022358613294404812
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & transmission_std=manual,3,0.02233195928497544
+global_brand_excluded,body_type_std=sedan & price_band=10k-20k & seller_country=DE,3,0.02232375805130487
+global_brand_excluded,age_band=4-5 & power_band=126-150 & price_band=10k-20k,3,0.02229300342504021
+global_brand_excluded,mileage_band=100k-150k & power_band=101-125 & transmission_std=manual,3,0.02220996593412564
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & power_band=126-150,3,0.022207915625707998
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & transmission_std=manual,3,0.022207915625707998
+global_brand_excluded,age_band=6-7 & power_band=101-125 & price_band=10k-20k,3,0.022194588620993314
+global_brand_excluded,age_band=8+ & power_band=151-200 & transmission_std=automatic,3,0.022179211307860984
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & power_band=126-150,3,0.022132054214255178
+global_brand_excluded,age_band=0-1 & price_band=20k-35k & transmission_std=manual,3,0.022074645578561154
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & price_band=10k-20k,3,0.022070544961725867
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & price_band=20k-35k,3,0.022057217957011183
+global_brand_excluded,age_band=6-7 & mileage_band=60k-100k & transmission_std=manual,3,0.022009035709196555
+global_brand_excluded,power_band=<=100 & price_band=10k-20k & seller_country=DE,3,0.022003909938152447
+global_brand_excluded,age_band=4-5 & power_band=126-150 & price_band=20k-35k,3,0.02199365839606423
+global_brand_excluded,power_band=101-125 & price_band=<10k & transmission_std=manual,3,0.02195675284454664
+global_brand_excluded,age_band=2-3 & price_band=10k-20k & transmission_std=automatic,3,0.021942400685623135
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=10k-30k & price_band=20k-35k,3,0.021831684031070372
+global_brand_excluded,age_band=6-7 & fuel_std=diesel & transmission_std=manual,3,0.02179272817113514
+global_brand_excluded,body_type_std=estate & price_band=10k-20k & transmission_std=automatic,3,0.02178452693746457
+global_brand_excluded,age_band=0-1 & power_band=101-125 & seller_country=DE,3,0.021781451474838103
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & power_band=101-125,3,0.021781451474838103
+global_brand_excluded,age_band=8+ & fuel_std=petrol & power_band=<=100,3,0.021690212750252957
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & mileage_band=60k-100k,3,0.021656382661361835
+global_brand_excluded,fuel_std=diesel & power_band=101-125 & seller_country=DE,3,0.021634854422976576
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & power_band=101-125,3,0.021626653189306
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & fuel_std=hybrid,3,0.021616401647217783
+global_brand_excluded,age_band=4-5 & power_band=126-150 & seller_country=DE,3,0.02159282310041488
+global_brand_excluded,fuel_std=diesel & seller_country=IT & transmission_std=automatic,3,0.021579496095700194
+global_brand_excluded,age_band=6-7 & mileage_band=100k-150k & price_band=10k-20k,3,0.021575395478864907
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & price_band=<10k,3,0.02147800582902683
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & price_band=10k-20k,3,0.02146570397852097
+global_brand_excluded,age_band=8+ & mileage_band=60k-100k & price_band=10k-20k,3,0.0214390499690916
+global_brand_excluded,price_band=10k-20k & seller_country=NL & transmission_std=automatic,3,0.021428798427003383
+global_brand_excluded,age_band=8+ & price_band=20k-35k & transmission_std=automatic,3,0.021419572039123987
+global_brand_excluded,age_band=6-7 & fuel_std=diesel & mileage_band=100k-150k,3,0.021369339482891714
+global_brand_excluded,body_type_std=estate & power_band=126-150 & transmission_std=automatic,3,0.02136113824922114
+global_brand_excluded,mileage_band=30k-60k & price_band=10k-20k & transmission_std=automatic,3,0.02131193084719769
+global_brand_excluded,mileage_band=10k-30k & price_band=10k-20k & seller_country=DE,3,0.021230943664700762
+global_brand_excluded,age_band=8+ & mileage_band=60k-100k & seller_country=DE,3,0.02122889335628312
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & price_band=35k-60k,3,0.021171484720589096
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k & price_band=20k-35k,3,0.021148931327995012
+global_brand_excluded,age_band=6-7 & power_band=151-200 & transmission_std=automatic,3,0.021100749080180385
+global_brand_excluded,mileage_band=100k-150k & power_band=126-150 & transmission_std=automatic,3,0.021094598154927455
+global_brand_excluded,age_band=8+ & power_band=101-125 & price_band=10k-20k,3,0.0210638435286628
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & power_band=126-150,3,0.021033088902398144
+global_brand_excluded,body_type_std=small_hatchback & seller_country=DE & transmission_std=manual,3,0.02097055449566001
+global_brand_excluded,age_band=6-7 & power_band=101-125 & transmission_std=manual,3,0.02095825264515415
+global_brand_excluded,age_band=0-1 & seller_country=DE & transmission_std=manual,3,0.02095415202831886
+global_brand_excluded,fuel_std=diesel & seller_country=AT & transmission_std=automatic,3,0.020862913303733716
+global_brand_excluded,mileage_band=100k-150k & seller_country=DE & transmission_std=manual,3,0.02084446052797492
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & power_band=126-150,3,0.020840359911139632
+global_brand_excluded,body_type_std=van_minibus & seller_country=DE & transmission_std=automatic,3,0.020824982598007306
+global_brand_excluded,age_band=8+ & fuel_std=diesel & seller_country=IT,3,0.02081575621012791
+global_brand_excluded,price_band=20k-35k & seller_country=IT & transmission_std=automatic,3,0.020803454359622046
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & seller_country=NL,3,0.020759372728642707
+global_brand_excluded,mileage_band=100k-150k & power_band=101-125 & price_band=10k-20k,3,0.020722467177125118
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & seller_country=NL,3,0.020721442022916297
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & price_band=20k-35k,3,0.020671209466684028
+global_brand_excluded,age_band=4-5 & price_band=35k-60k & transmission_std=automatic,3,0.02066813400405756
+global_brand_excluded,age_band=2-3 & seller_country=NL & transmission_std=automatic,3,0.02066710884984874
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & power_band=126-150,3,0.02062917814412233
+global_brand_excluded,mileage_band=30k-60k & power_band=101-125 & transmission_std=manual,3,0.02062815298991351
+global_brand_excluded,fuel_std=electric & price_band=35k-60k & transmission_std=automatic,3,0.020593297746813566
+global_brand_excluded,age_band=8+ & body_type_std=suv_offroad & transmission_std=automatic,3,0.020587146821560633
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & mileage_band=10k-30k,3,0.02056356827475773
+global_brand_excluded,age_band=8+ & body_type_std=suv_offroad & price_band=10k-20k,3,0.020558442503713623
+global_brand_excluded,age_band=8+ & mileage_band=100k-150k & price_band=<10k,3,0.02054101488216365
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & transmission_std=manual,3,0.020516411181151925
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & power_band=126-150,3,0.020489757171722557
+global_brand_excluded,age_band=8+ & fuel_std=diesel & power_band=126-150,3,0.020461052853875544
+global_brand_excluded,body_type_std=suv_offroad & power_band=101-125 & seller_country=DE,3,0.02044772584916086
+global_brand_excluded,power_band=>300 & price_band=35k-60k & seller_country=DE,3,0.020414920914478562
+global_brand_excluded,fuel_std=hybrid & seller_country=IT & transmission_std=automatic,3,0.020414920914478562
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & power_band=126-150,3,0.02040979514343445
+global_brand_excluded,mileage_band=10k-30k & power_band=>300 & transmission_std=automatic,3,0.02040876998922563
+global_brand_excluded,price_band=20k-35k & seller_country=AT & transmission_std=automatic,3,0.020328807960937525
+global_brand_excluded,body_type_std=estate & price_band=10k-20k & seller_country=DE,3,0.02031548095622284
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & price_band=20k-35k,3,0.0202621729373641
+global_brand_excluded,mileage_band=101-10k & power_band=201-300 & transmission_std=automatic,3,0.020248845932649417
+global_brand_excluded,power_band=101-125 & price_band=20k-35k & transmission_std=manual,3,0.02023244346530827
+global_brand_excluded,age_band=2-3 & power_band=151-200 & price_band=20k-35k,3,0.02015453174543781
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & power_band=101-125,3,0.020141204740723125
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & power_band=101-125,3,0.020099173418161427
+global_brand_excluded,mileage_band=60k-100k & power_band=151-200 & price_band=20k-35k,3,0.02000178376832335
+global_brand_excluded,mileage_band=10k-30k & seller_country=DE & transmission_std=manual,3,0.020000758614114527
+global_brand_excluded,fuel_std=petrol & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.07139071394814565
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.05333569802237501
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.05311836533010478
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & seller_country=DE & transmission_std=manual,4,0.05226441187415617
+global_brand_excluded,body_type_std=suv_offroad & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.05178669001284518
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.05027868817166822
+global_brand_excluded,age_band=0-1 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.05012491504034494
+global_brand_excluded,power_band=126-150 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04922277933658171
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.04772707934591061
+global_brand_excluded,age_band=2-3 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04574238079763148
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.0439565621658638
+global_brand_excluded,age_band=0-1 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04333019294427364
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.04290885456444786
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.042735603503156964
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.04119992249834181
+global_brand_excluded,fuel_std=diesel & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04056842750570755
+global_brand_excluded,power_band=151-200 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.04019322106527874
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.03930441236623019
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.03908092874870702
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.038036296609917544
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.03777180682404151
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.03775232889407389
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.036940406760686974
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k & transmission_std=automatic,4,0.03685429380714594
+global_brand_excluded,body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03528785817606613
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.034993638918134264
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.03495775852082549
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & price_band=10k-20k & transmission_std=manual,4,0.03467071534235537
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.034529244061537956
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k & transmission_std=automatic,4,0.0339920632561153
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & seller_country=DE & transmission_std=manual,4,0.03376960479280096
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.03314016010858433
+global_brand_excluded,fuel_std=diesel & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03309607847760499
+global_brand_excluded,fuel_std=petrol & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.03267268978936157
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.032514816041203
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k & transmission_std=manual,4,0.032353866830417966
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & transmission_std=automatic,4,0.032307734891020984
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.03202684263780379
+global_brand_excluded,age_band=0-1 & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.03192330206271279
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.03179105716977476
+global_brand_excluded,age_band=0-1 & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.03172749760882781
+global_brand_excluded,power_band=201-300 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.03162600734215444
+global_brand_excluded,age_band=8+ & fuel_std=petrol & price_band=<10k & transmission_std=manual,4,0.031542969851239874
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=20k-35k & transmission_std=automatic,4,0.03128463099061676
+global_brand_excluded,mileage_band=10k-30k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.03120569411653748
+global_brand_excluded,age_band=2-3 & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.031070373760972995
+global_brand_excluded,age_band=0-1 & power_band=201-300 & price_band=35k-60k & transmission_std=automatic,4,0.030955556489584944
+global_brand_excluded,age_band=4-5 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.030887896311802703
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.030683890624247152
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k & transmission_std=automatic,4,0.030262552244421367
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.03013338281410981
+global_brand_excluded,mileage_band=30k-60k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.030100577879427513
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & seller_country=DE,4,0.029892471575036675
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.02984121386459558
+global_brand_excluded,fuel_std=petrol & power_band=101-125 & price_band=10k-20k & seller_country=DE,4,0.029809434084122104
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k & transmission_std=manual,4,0.029769453069978052
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & seller_country=DE,4,0.02955314553191664
+global_brand_excluded,power_band=101-125 & price_band=10k-20k & seller_country=DE & transmission_std=manual,4,0.029543919144037242
+global_brand_excluded,fuel_std=petrol & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.0293450392275258
+global_brand_excluded,power_band=201-300 & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.029314284601261145
+global_brand_excluded,fuel_std=petrol & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.029312234292843502
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & price_band=35k-60k & transmission_std=automatic,4,0.02897495855814111
+global_brand_excluded,mileage_band=60k-100k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.028852965207291307
+global_brand_excluded,age_band=2-3 & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.028625380972932855
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.028527991323094776
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.02841419920591555
+global_brand_excluded,body_type_std=suv_offroad & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.02816201127054537
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & seller_country=DE & transmission_std=manual,4,0.028006187830804448
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.027933401881978098
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.027927250956725165
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.02779193060116068
+global_brand_excluded,fuel_std=petrol & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.02772632073179608
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k & transmission_std=automatic,4,0.027716069189707863
+global_brand_excluded,age_band=0-1 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.027435176936490672
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.02730190688934383
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.027245523407858626
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=10k-30k & seller_country=DE & transmission_std=automatic,4,0.02712558036542647
+global_brand_excluded,body_type_std=estate & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.02711532882333825
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,4,0.0270425428745119
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.026888769743188618
+global_brand_excluded,fuel_std=diesel & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.026730895995030052
+global_brand_excluded,age_band=2-3 & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.026714493527688902
+global_brand_excluded,age_band=0-1 & power_band=151-200 & seller_country=DE & transmission_std=automatic,4,0.026534066386936256
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.026285979068401365
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.02624497290004849
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.026082998535054636
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & price_band=35k-60k & transmission_std=automatic,4,0.026031740824613542
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.02603071567040472
+global_brand_excluded,fuel_std=petrol & power_band=>300 & seller_country=DE & transmission_std=automatic,4,0.025878992847499085
+global_brand_excluded,fuel_std=petrol & power_band=<=100 & price_band=<10k & transmission_std=manual,4,0.025786728968705118
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.025772376809781613
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=20k-35k & seller_country=DE,4,0.02570061601516408
+global_brand_excluded,age_band=0-1 & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.02562270429529362
+global_brand_excluded,power_band=126-150 & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.0255796478185231
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,4,0.025379742747802837
+global_brand_excluded,age_band=0-1 & power_band=151-200 & price_band=35k-60k & transmission_std=automatic,4,0.02536949120571462
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,4,0.025275177018503008
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,4,0.025029140008385763
+global_brand_excluded,fuel_std=diesel & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.02481898339557728
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & seller_country=DE,4,0.024658034184792246
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & price_band=10k-20k & seller_country=DE,4,0.024652908413748138
+global_brand_excluded,age_band=8+ & power_band=<=100 & price_band=<10k & transmission_std=manual,4,0.024553468455492417
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.024436600875686724
+global_brand_excluded,age_band=8+ & fuel_std=petrol & seller_country=DE & transmission_std=manual,4,0.024325884221133964
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.024216192720790026
+global_brand_excluded,mileage_band=10k-30k & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.024181337477690083
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & seller_country=DE & transmission_std=automatic,4,0.024143406771963673
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & price_band=20k-35k & seller_country=DE,4,0.024113677299907838
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & price_band=35k-60k & transmission_std=automatic,4,0.024105476066237263
+global_brand_excluded,fuel_std=diesel & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.024067545360510856
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,4,0.02404909258475206
+global_brand_excluded,fuel_std=petrol & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.023863539672955306
+global_brand_excluded,mileage_band=101-10k & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.023698489845334986
+global_brand_excluded,body_type_std=suv_offroad & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.023648257289102713
+global_brand_excluded,fuel_std=diesel & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.023521138167208803
+global_brand_excluded,age_band=0-1 & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.02350781116249412
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & price_band=10k-20k & seller_country=DE,4,0.02332020794227972
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & price_band=10k-20k & seller_country=DE,4,0.02329457908705917
+global_brand_excluded,age_band=2-3 & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.023250497456079832
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.023218717675606352
+global_brand_excluded,fuel_std=diesel & mileage_band=100k-150k & seller_country=DE & transmission_std=automatic,4,0.023115177100515347
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & power_band=<=100 & transmission_std=manual,4,0.02310185009580066
+global_brand_excluded,power_band=151-200 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.02305776846482132
+global_brand_excluded,age_band=0-1 & mileage_band=10k-30k & price_band=20k-35k & transmission_std=automatic,4,0.022976781282324395
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=35k-60k & seller_country=DE,4,0.022815832071539362
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & price_band=20k-35k & transmission_std=automatic,4,0.022695889029107203
+global_brand_excluded,age_band=6-7 & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.022646681627083755
+global_brand_excluded,age_band=0-1 & fuel_std=diesel & price_band=35k-60k & transmission_std=automatic,4,0.022597474225060303
+global_brand_excluded,body_type_std=small_hatchback & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.022569795061422114
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k & seller_country=DE & transmission_std=automatic,4,0.022529814047278062
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & mileage_band=10k-30k & transmission_std=automatic,4,0.022397569154340043
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=10k-30k & transmission_std=automatic,4,0.022238670251972653
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE & transmission_std=automatic,4,0.022235594789346187
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150 & price_band=20k-35k & transmission_std=automatic,4,0.02222124263042268
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & mileage_band=101-10k & seller_country=DE,4,0.02218023646206981
+global_brand_excluded,age_band=8+ & fuel_std=diesel & price_band=10k-20k & transmission_std=automatic,4,0.022177160999443342
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & power_band=126-150 & transmission_std=automatic,4,0.022128978751628715
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & seller_country=DE & transmission_std=manual,4,0.02199980932131716
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE & transmission_std=manual,4,0.02197930623714072
+global_brand_excluded,body_type_std=estate & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.02193419945195256
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & power_band=126-150 & seller_country=DE,4,0.02189011782097322
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & price_band=20k-35k & seller_country=DE,4,0.021871665045214428
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=101-10k & price_band=20k-35k,4,0.021870639891005603
+global_brand_excluded,fuel_std=petrol & power_band=201-300 & seller_country=DE & transmission_std=automatic,4,0.021862438657335028
+global_brand_excluded,age_band=2-3 & power_band=126-150 & price_band=20k-35k & seller_country=DE,4,0.021734294381232297
+global_brand_excluded,fuel_std=diesel & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.02166355874082359
+global_brand_excluded,age_band=2-3 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.021662533586614765
+global_brand_excluded,age_band=8+ & price_band=10k-20k & seller_country=DE & transmission_std=automatic,4,0.021651256890317726
+global_brand_excluded,age_band=0-1 & mileage_band=0-100 & price_band=20k-35k & transmission_std=automatic,4,0.02164203050243833
+global_brand_excluded,mileage_band=60k-100k & power_band=101-125 & price_band=10k-20k & transmission_std=manual,4,0.021635879577185397
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & price_band=10k-20k & seller_country=DE,4,0.02160922556775603
+global_brand_excluded,age_band=4-5 & fuel_std=petrol & seller_country=DE & transmission_std=automatic,4,0.021509785609500308
+global_brand_excluded,age_band=2-3 & fuel_std=petrol & mileage_band=30k-60k & transmission_std=automatic,4,0.021480056137444477
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & transmission_std=automatic,4,0.02139394318390344
+global_brand_excluded,age_band=0-1 & power_band=126-150 & price_band=35k-60k & transmission_std=automatic,4,0.02132833331453884
+global_brand_excluded,age_band=4-5 & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.021277075604097747
+global_brand_excluded,age_band=8+ & fuel_std=diesel & mileage_band=>150k & transmission_std=automatic,4,0.02122889335628312
+global_brand_excluded,fuel_std=diesel & power_band=126-150 & price_band=10k-20k & transmission_std=automatic,4,0.021198138730018464
+global_brand_excluded,age_band=4-5 & body_type_std=suv_offroad & seller_country=DE & transmission_std=automatic,4,0.02117456018321556
+global_brand_excluded,body_type_std=suv_offroad & power_band=151-200 & price_band=20k-35k & transmission_std=automatic,4,0.021149956482203837
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & power_band=126-150 & transmission_std=automatic,4,0.021148931327995012
+global_brand_excluded,mileage_band=10k-30k & power_band=126-150 & seller_country=DE & transmission_std=automatic,4,0.02096030295357179
+global_brand_excluded,age_band=8+ & fuel_std=diesel & seller_country=DE & transmission_std=automatic,4,0.020929548327307135
+global_brand_excluded,fuel_std=petrol & mileage_band=10k-30k & price_band=10k-20k & transmission_std=manual,4,0.02089366792999837
+global_brand_excluded,age_band=2-3 & fuel_std=diesel & price_band=20k-35k & transmission_std=automatic,4,0.020864963612151358
+global_brand_excluded,fuel_std=petrol & mileage_band=60k-100k & price_band=20k-35k & transmission_std=automatic,4,0.020808580130666155
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & price_band=35k-60k & seller_country=DE,4,0.02080550466803969
+global_brand_excluded,body_type_std=sedan & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.020792177663325005
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=30k-60k & price_band=20k-35k & transmission_std=automatic,4,0.02073886964446627
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol & seller_country=DE,4,0.020698888630322217
+global_brand_excluded,fuel_std=petrol & mileage_band=30k-60k & seller_country=DE & transmission_std=manual,4,0.02065788246196934
+global_brand_excluded,body_type_std=sedan & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.02062917814412233
+global_brand_excluded,body_type_std=suv_offroad & fuel_std=petrol & power_band=126-150 & price_band=20k-35k,4,0.02062815298991351
+global_brand_excluded,age_band=0-1 & fuel_std=hybrid & price_band=20k-35k & transmission_std=automatic,4,0.020598423517857675
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & mileage_band=10k-30k & seller_country=DE,4,0.020595348055231208
+global_brand_excluded,age_band=4-5 & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.020570744354219482
+global_brand_excluded,age_band=0-1 & body_type_std=suv_offroad & fuel_std=hybrid & transmission_std=automatic,4,0.02051436087273428
+global_brand_excluded,age_band=0-1 & fuel_std=petrol & power_band=126-150 & price_band=20k-35k,4,0.020445675540743218
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & price_band=10k-20k & transmission_std=automatic,4,0.020383141134005082
+global_brand_excluded,age_band=0-1 & mileage_band=101-10k & power_band=126-150 & transmission_std=automatic,4,0.020379040517169794
+global_brand_excluded,fuel_std=diesel & mileage_band=>150k & seller_country=DE & transmission_std=automatic,4,0.020286776638375827
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & price_band=10k-20k & transmission_std=manual,4,0.02024372016160531
+global_brand_excluded,mileage_band=101-10k & price_band=20k-35k & seller_country=DE & transmission_std=automatic,4,0.020219116460593586
+global_brand_excluded,age_band=8+ & fuel_std=petrol & price_band=10k-20k & transmission_std=manual,4,0.020196563067999503
+global_brand_excluded,age_band=2-3 & body_type_std=suv_offroad & fuel_std=petrol & transmission_std=automatic,4,0.020130953198634904
+global_brand_excluded,body_type_std=suv_offroad & mileage_band=60k-100k & seller_country=DE & transmission_std=automatic,4,0.02011147526866729
+global_brand_excluded,power_band=>300 & price_band=35k-60k & seller_country=DE & transmission_std=automatic,4,0.02011045011445847
+global_brand_excluded,age_band=8+ & price_band=<10k & seller_country=DE & transmission_std=manual,4,0.02009404764711732
+global_brand_excluded,fuel_std=petrol & price_band=<10k & seller_country=DE & transmission_std=manual,4,0.02008892187607321
+global_brand_excluded,fuel_std=petrol & power_band=126-150 & seller_country=DE & transmission_std=manual,4,0.02000588438515864

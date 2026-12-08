@@ -88,8 +88,10 @@ def capture_run_metadata(
     *,
     package_names: Sequence[str] = DEFAULT_PACKAGES,
     captured_at_utc: str | None = None,
+    source_files: Sequence[str | Path] = (),
+    provenance: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Capture public runtime/repository metadata, excluding host and env secrets."""
+    """Capture runtime/repository metadata and optional source/config provenance."""
     root = Path(repository_root).resolve()
     try:
         commit_result = subprocess.run(
@@ -111,7 +113,20 @@ def capture_run_metadata(
         except importlib.metadata.PackageNotFoundError:
             versions[package] = None
 
-    return {
+    source_hashes: dict[str, str] = {}
+    for source_file in source_files:
+        path = Path(source_file)
+        path = path if path.is_absolute() else root / path
+        path = path.resolve()
+        try:
+            relative = path.relative_to(root).as_posix()
+        except ValueError as exc:
+            raise ValueError("source files must be inside the repository root") from exc
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        source_hashes[relative] = sha256_file(path)
+
+    result = {
         "captured_at_utc": captured_at_utc or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_commit": git_commit,
         "git_dirty": git_dirty,
@@ -119,6 +134,11 @@ def capture_run_metadata(
         "operating_system": platform.system() or None,
         "package_versions": versions,
     }
+    if source_hashes:
+        result["source_file_sha256"] = source_hashes
+    if provenance is not None:
+        result["experiment_provenance"] = dict(provenance)
+    return result
 
 
 def validate_experiment_manifest(manifest: Mapping[str, Any]) -> None:

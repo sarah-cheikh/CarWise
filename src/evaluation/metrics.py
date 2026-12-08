@@ -317,6 +317,7 @@ def build_standard_segment_frame(
     metadata: pd.DataFrame,
     y_true_eur: np.ndarray | pd.Series,
     *,
+    missingness_metadata: pd.DataFrame | None = None,
     primary_feature_columns: Sequence[str] = (
         "vehicle_age",
         "mileage_km",
@@ -365,9 +366,14 @@ def build_standard_segment_frame(
         make = metadata["make_clean"].astype("string").fillna("__MISSING__")
         model = metadata["model_clean"].astype("string").fillna("__MISSING__")
         segments["make_model"] = make + " / " + model
-    available_features = [column for column in primary_feature_columns if column in metadata]
+    missing_source = metadata if missingness_metadata is None else missingness_metadata
+    if not isinstance(missing_source, pd.DataFrame) or len(missing_source) != len(metadata):
+        raise ValueError("missingness_metadata must be a DataFrame aligned to metadata")
+    if not missing_source.index.equals(metadata.index):
+        raise ValueError("missingness_metadata index must match metadata index")
+    available_features = [column for column in primary_feature_columns if column in missing_source]
     if available_features:
-        missing_any = metadata[available_features].isna().any(axis=1)
+        missing_any = missing_source[available_features].isna().any(axis=1)
         segments["missing_primary_feature"] = np.where(missing_any, "one_or_more_missing", "all_present")
 
     price_labels = pd.cut(

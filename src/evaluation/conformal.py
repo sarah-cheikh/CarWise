@@ -52,8 +52,11 @@ class SplitConformalRegressor:
 
         scores = np.abs(y_arr - p_arr)
         n = len(scores)
-        q_level = min(1.0, float(np.ceil((n + 1) * (1.0 - self.alpha)) / n))
-        self.q_hat_ = float(np.quantile(scores, q_level, method="higher"))
+        k = int(np.ceil((n + 1) * (1.0 - self.alpha)))
+        # The split-conformal threshold is the k-th order statistic (1-based).
+        # If k > n no finite threshold can attain the requested finite-sample
+        # coverage, so use an unbounded interval rather than an under-covering one.
+        self.q_hat_ = float(np.inf if k > n else np.partition(scores, k - 1)[k - 1])
         self.n_cal_ = n
         return self
 
@@ -61,7 +64,7 @@ class SplitConformalRegressor:
         self, pred_log: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """Return `(lo_log, hi_log, lo_eur, hi_eur)` for log-space point predictions."""
-        if not np.isfinite(self.q_hat_):
+        if np.isnan(self.q_hat_) or self.q_hat_ < 0.0:
             raise RuntimeError("SplitConformalRegressor must be fitted before predict_intervals().")
         p_arr = _validate_1d_finite(pred_log, "pred_log")
         lo_log = p_arr - self.q_hat_

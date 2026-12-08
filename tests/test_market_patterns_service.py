@@ -95,9 +95,9 @@ def test_saved_global_rule_matches_real_vehicle_and_preserves_metrics(service):
     assert any(
         rule["antecedents"] == ["age_band=8+", "power_band=<=100"]
         and rule["consequent"] == "price_band=<10k"
-        and rule["support"] == pytest.approx(0.0260976594568944)
-        and rule["confidence"] == pytest.approx(0.7804, abs=0.0001)
-        and rule["lift"] == pytest.approx(8.540938144741332)
+        and rule["support"] == pytest.approx(0.026132205937078084)
+        and rule["confidence"] == pytest.approx(0.7820284697508897)
+        and rule["lift"] == pytest.approx(8.531643465587914)
         for rule in result["global_price_patterns"]
     )
 

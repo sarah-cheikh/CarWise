@@ -25,8 +25,9 @@ from src.data.schema import SNAPSHOT_YEAR
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_TABLES_DIR = PROJECT_ROOT / "reports" / "results" / "tables"
-DEFAULT_AUDIT_PATH = PROJECT_ROOT / "reports" / "results" / "metrics" / "module2_preparation_audit.json"
+DEFAULT_M2_RUN_DIR = PROJECT_ROOT / "reports" / "experiments" / "module2-market-patterns-dev-v2-20261208T155000Z"
+DEFAULT_TABLES_DIR = DEFAULT_M2_RUN_DIR / "tables"
+DEFAULT_AUDIT_PATH = DEFAULT_M2_RUN_DIR / "preparation_audit.json"
 RULE_FILES = {
     ("global", "price"): "module2_global_rules_price.csv",
     ("within_brand", "price"): "module2_within_brand_rules_price.csv",

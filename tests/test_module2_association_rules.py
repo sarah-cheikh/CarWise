@@ -18,6 +18,10 @@ from src.association_rules.prepare_transactions import (
     prepare_transactions_from_df,
     select_group_representatives,
 )
+from src.association_rules.run_module2_development import (
+    _filter_price_antecedent_rules,
+    _rank_nonprice_for_export,
+)
 
 
 def _make_raw_row(**overrides: object) -> dict[str, object]:
@@ -195,7 +199,7 @@ def test_within_brand_filtering_and_synthetic_support_confidence_lift() -> None:
     # P(petrol) = 0.6, P(20k-35k) = 0.6, P(both) = 0.6 => conf = 1.0, lift = 1.0 / 0.6 = 1.6667
     ohe = build_boolean_matrix(tx_df, GLOBAL_ITEM_COLS[1:])  # exclude make_item
     assert "model_clean=rare_one" not in ohe.columns
-    _, price_rules, _, _ = mine_subset(
+    itemsets, price_rules, _, _ = mine_subset(
         tx_df,
         ("price_band", "age_band", "fuel_std"),
         min_support=0.5,
@@ -210,3 +214,40 @@ def test_within_brand_filtering_and_synthetic_support_confidence_lift() -> None:
     assert match.iloc[0]["support"] == pytest.approx(0.6)
     assert match.iloc[0]["confidence"] == pytest.approx(1.0)
     assert match.iloc[0]["lift"] == pytest.approx(1.0 / 0.6)
+
+    # FP-Growth and rule ordering are deterministic for this fixed transaction set.
+    itemsets_again, price_again, _, _ = mine_subset(
+        tx_df,
+        ("price_band", "age_band", "fuel_std"),
+        min_support=0.5,
+        max_len=3,
+        min_confidence=0.8,
+    )
+    assert itemsets["support"].tolist() == itemsets_again["support"].tolist()
+    assert price_rules["antecedents_str"].tolist() == price_again["antecedents_str"].tolist()
+
+
+def test_development_runner_removes_price_to_price_rules() -> None:
+    rules = pd.DataFrame(
+        {
+            "antecedents": [frozenset({"age_band=8+"}), frozenset({"price_band=<10k"})],
+            "consequents": [frozenset({"price_band=<10k"}), frozenset({"price_band=10k-20k"})],
+            "support": [0.04, 0.03],
+            "confidence": [0.7, 0.6],
+            "lift": [2.0, 1.8],
+        }
+    )
+    filtered, removed = _filter_price_antecedent_rules(rules)
+    assert removed == 1
+    assert filtered["antecedents"].tolist() == [frozenset({"age_band=8+"})]
+
+
+def test_nonprice_display_ranking_uses_support_confidence_and_lift() -> None:
+    rules = pd.DataFrame(
+        {
+            "support": [0.10, 0.05], "confidence": [0.70, 0.95], "lift": [1.30, 5.0],
+            "support_count": [1000, 500],
+        }
+    )
+    selected = _rank_nonprice_for_export(rules, limit=1)
+    assert selected.iloc[0]["support_count"] == 1000

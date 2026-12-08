@@ -192,3 +192,33 @@ def test_target_asking_price_does_not_change_retrieval_or_price_stats():
         np.testing.assert_allclose(result.verified_neighbors.distance, result_without_price.verified_neighbors.distance)
         assert result.price_stats == result_without_price.price_stats
         assert result.status_code == result_without_price.status_code
+
+
+def test_numeric_mixed_feature_distance_is_range_normalized_and_bounded():
+    pool = _pool(_verified_specs([20000, 20100, 20200, 20300, 20400]))
+    finder = SimilarListingFinder(pool)
+    query = finder.standardize_query(_query())
+    distances, observed = finder._distance(
+        np.arange(len(pool), dtype=np.int32), query,
+        {"vehicle_age": 3.0, "mileage_km": 2.0, "power_hp": 1.5,
+         "fuel_std": 1.5, "transmission_std": 1.0, "body_type_std": 0.5,
+         "seller_country": 0.5},
+    )
+    assert np.isfinite(distances).all()
+    assert ((distances >= 0.0) & (distances <= 1.0)).all()
+    assert (observed == 7).all()
+    assert distances[0] <= distances[-1]
+
+
+def test_minimum_feature_coverage_can_exclude_incomplete_numeric_candidates():
+    pool = _pool(_verified_specs([20000, 20100, 20200, 20300, 20400, 20500]))
+    pool.loc[0, ["vehicle_age", "mileage_km"]] = np.nan
+    finder = SimilarListingFinder(pool)
+
+    unfiltered = finder.query(_query(), k=20)
+    covered = finder.query(_query(), k=20, min_feature_coverage=7)
+
+    assert "id0" in set(unfiltered.verified_neighbors.id)
+    assert "id0" not in set(covered.verified_neighbors.id)
+    assert covered.n_candidates < unfiltered.n_candidates
+    assert covered.verified_neighbors.feature_coverage.min() == 1.0

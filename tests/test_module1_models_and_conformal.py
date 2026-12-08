@@ -104,6 +104,34 @@ def test_split_conformal_coverage_and_positive_widths() -> None:
     assert metrics["median_rel_width_pct"] > 0.0
 
 
+def test_split_conformal_uses_finite_sample_order_statistic_and_inverse_transform() -> None:
+    # n=9, alpha=.2 gives k=ceil((9+1)*.8)=8; the exact 8th score is selected.
+    y_cal = np.arange(1.0, 10.0)
+    pred_cal = np.zeros(9)
+    conf = SplitConformalRegressor(alpha=0.2).fit(y_cal, pred_cal)
+
+    assert conf.n_cal_ == 9
+    assert conf.q_hat_ == 8.0
+    lo_log, hi_log, lo_eur, hi_eur = conf.predict_intervals(np.array([np.log(100.0)]))
+    assert lo_log[0] == pytest.approx(np.log(100.0) - 8.0)
+    assert hi_log[0] == pytest.approx(np.log(100.0) + 8.0)
+    assert lo_eur[0] == pytest.approx(np.exp(lo_log[0]))
+    assert hi_eur[0] == pytest.approx(np.exp(hi_log[0]))
+    assert 0.0 < lo_eur[0] < hi_eur[0]
+
+
+def test_split_conformal_rejects_invalid_calibration_and_evaluation_values() -> None:
+    conf = SplitConformalRegressor(alpha=0.10)
+    with pytest.raises(ValueError, match="finite"):
+        conf.fit(np.array([1.0, np.nan]), np.array([1.0, 1.0]))
+    with pytest.raises(RuntimeError, match="must be fitted"):
+        conf.predict_intervals(np.array([1.0]))
+
+    conf.fit(np.array([1.0, 2.0]), np.array([1.0, 2.0]))
+    with pytest.raises(ValueError, match="finite"):
+        conf.evaluate(np.array([1.0, np.inf]), np.array([1.0, 2.0]))
+
+
 def test_models_oof_smearing_and_segment_eval_end_to_end() -> None:
     raw = _make_synthetic_cars(120)
     cleaned = clean_and_normalize(raw, compute_normalized_groups=True, add_flags=True)
@@ -235,7 +263,9 @@ def test_conformal_validation_and_failed_refit_resets_state() -> None:
 
     # Valid fit first
     conf.fit(np.array([10.0, 10.2, 9.8, 10.1]), np.array([10.0, 10.0, 10.0, 10.0]))
-    assert np.isfinite(conf.q_hat_)
+    # With n=4 and 90% target coverage, k=ceil(5*.9)=5 is beyond
+    # the available scores; a finite-sample-valid threshold is unbounded.
+    assert np.isposinf(conf.q_hat_)
 
     # Failed refit must invalidate old q_hat_
     with pytest.raises(ValueError, match="finite"):
