@@ -1,0 +1,702 @@
+{
+  "audit_created_utc": "2026-12-08T11:57:23+00:00",
+  "audit_method": "Parquet footer/schema inspection and streaming SHA-256; no model or notebook execution.",
+  "files": [
+    {
+      "column_count": 26,
+      "path": "data/raw/train-00000-of-00001 (1).parquet",
+      "row_count": 2003645,
+      "row_group_count": 17,
+      "schema": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "source_site",
+          "type": "string"
+        },
+        {
+          "name": "seller_country",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "name": "model_group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "price_eur",
+          "type": "double"
+        },
+        {
+          "name": "previous_price_eur",
+          "type": "double"
+        },
+        {
+          "name": "price_evaluation",
+          "type": "string"
+        },
+        {
+          "name": "mileage_km",
+          "type": "int64"
+        },
+        {
+          "name": "first_registration",
+          "type": "string"
+        },
+        {
+          "name": "reg_year",
+          "type": "int32"
+        },
+        {
+          "name": "power_hp",
+          "type": "int32"
+        },
+        {
+          "name": "fuel",
+          "type": "string"
+        },
+        {
+          "name": "transmission",
+          "type": "string"
+        },
+        {
+          "name": "body_type",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "drive_type",
+          "type": "string"
+        },
+        {
+          "name": "doors",
+          "type": "int32"
+        },
+        {
+          "name": "seats",
+          "type": "int32"
+        },
+        {
+          "name": "seller_city",
+          "type": "string"
+        },
+        {
+          "name": "images_count",
+          "type": "int32"
+        },
+        {
+          "name": "accident_free",
+          "type": "int32"
+        },
+        {
+          "name": "first_seen_at",
+          "type": "string"
+        },
+        {
+          "name": "last_verified_at",
+          "type": "string"
+        }
+      ],
+      "selected_column_summaries": {
+        "first_registration": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2025-10-29",
+          "footer_min": "01-2016",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "first_seen_at": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2026-10-15 03:12:29",
+          "footer_min": "2026-09-20 21:49:33",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "wh_999993237",
+          "footer_min": "ah_ah297781",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "last_verified_at": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2026-10-15 03:12:29",
+          "footer_min": "2026-10-04 18:20:40",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "mileage_km": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "40000362",
+          "footer_min": "0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "power_hp": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1500",
+          "footer_min": "0",
+          "null_count": 2429,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "previous_price_eur": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "9999999.0",
+          "footer_min": "0.0",
+          "null_count": 1796844,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "price_eur": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "123456789.0",
+          "footer_min": "2500.0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "seller_country": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "US",
+          "footer_min": "AE",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        }
+      },
+      "sha256": "81e37434c013672a68290e062b02664cc23e4bc61cf7284c2422354a03b50807",
+      "size_bytes": 78681600,
+      "status": "present"
+    },
+    {
+      "column_count": 33,
+      "path": "data/processed/d2_cleaned.parquet",
+      "row_count": 2003635,
+      "row_group_count": 2,
+      "schema": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "source_site",
+          "type": "string"
+        },
+        {
+          "name": "seller_country",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "name": "model_group",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "price_eur",
+          "type": "double"
+        },
+        {
+          "name": "previous_price_eur",
+          "type": "double"
+        },
+        {
+          "name": "price_evaluation",
+          "type": "string"
+        },
+        {
+          "name": "mileage_km",
+          "type": "double"
+        },
+        {
+          "name": "first_registration",
+          "type": "string"
+        },
+        {
+          "name": "reg_year",
+          "type": "int32"
+        },
+        {
+          "name": "power_hp",
+          "type": "double"
+        },
+        {
+          "name": "fuel",
+          "type": "string"
+        },
+        {
+          "name": "transmission",
+          "type": "string"
+        },
+        {
+          "name": "body_type",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "drive_type",
+          "type": "null"
+        },
+        {
+          "name": "doors",
+          "type": "double"
+        },
+        {
+          "name": "seats",
+          "type": "double"
+        },
+        {
+          "name": "seller_city",
+          "type": "string"
+        },
+        {
+          "name": "images_count",
+          "type": "int32"
+        },
+        {
+          "name": "accident_free",
+          "type": "double"
+        },
+        {
+          "name": "first_seen_at",
+          "type": "timestamp[ns]"
+        },
+        {
+          "name": "last_verified_at",
+          "type": "timestamp[ns]"
+        },
+        {
+          "name": "first_registration_date",
+          "type": "timestamp[ns]"
+        },
+        {
+          "name": "fuel_std",
+          "type": "string"
+        },
+        {
+          "name": "transmission_std",
+          "type": "string"
+        },
+        {
+          "name": "body_type_std",
+          "type": "string"
+        },
+        {
+          "name": "color_std",
+          "type": "string"
+        },
+        {
+          "name": "listing_group_id",
+          "type": "int64"
+        },
+        {
+          "name": "listing_group_size",
+          "type": "int64"
+        }
+      ],
+      "selected_column_summaries": {
+        "first_registration": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2025-10-29",
+          "footer_min": "01-2016",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "first_registration_date": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2026-12-01T00:00:00",
+          "footer_min": "2016-01-01T00:00:00",
+          "null_count": 219551,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "first_seen_at": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2026-10-15T03:12:29",
+          "footer_min": "2026-09-20T21:49:33",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "wh_999993237",
+          "footer_min": "ah_ah297781",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "last_verified_at": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2026-10-15T03:12:29",
+          "footer_min": "2026-10-04T18:20:40",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "listing_group_id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1662673",
+          "footer_min": "0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "mileage_km": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1000000.0",
+          "footer_min": "-0.0",
+          "null_count": 3892,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "power_hp": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1500.0",
+          "footer_min": "1.0",
+          "null_count": 157131,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "previous_price_eur": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "2649500.0",
+          "footer_min": "-0.0",
+          "null_count": 1796835,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "price_eur": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "11765067.0",
+          "footer_min": "2500.0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "seller_country": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "US",
+          "footer_min": "AE",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        }
+      },
+      "sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+      "size_bytes": 129523485,
+      "status": "present"
+    },
+    {
+      "column_count": 12,
+      "path": "data/processed/module2_transactions.parquet",
+      "row_count": 1639534,
+      "row_group_count": 2,
+      "schema": [
+        {
+          "name": "normalized_listing_group_id",
+          "type": "int64"
+        },
+        {
+          "name": "make_clean",
+          "type": "dictionary<values=string, indices=int16, ordered=0>"
+        },
+        {
+          "name": "model_clean",
+          "type": "dictionary<values=string, indices=int16, ordered=0>"
+        },
+        {
+          "name": "make_item",
+          "type": "dictionary<values=string, indices=int8, ordered=0>"
+        },
+        {
+          "name": "price_band",
+          "type": "dictionary<values=string, indices=int8, ordered=1>"
+        },
+        {
+          "name": "age_band",
+          "type": "dictionary<values=string, indices=int8, ordered=1>"
+        },
+        {
+          "name": "mileage_band",
+          "type": "dictionary<values=string, indices=int8, ordered=1>"
+        },
+        {
+          "name": "power_band",
+          "type": "dictionary<values=string, indices=int8, ordered=1>"
+        },
+        {
+          "name": "fuel_std",
+          "type": "dictionary<values=string, indices=int8, ordered=0>"
+        },
+        {
+          "name": "transmission_std",
+          "type": "dictionary<values=string, indices=int8, ordered=0>"
+        },
+        {
+          "name": "body_type_std",
+          "type": "dictionary<values=string, indices=int8, ordered=0>"
+        },
+        {
+          "name": "seller_country",
+          "type": "dictionary<values=string, indices=int8, ordered=0>"
+        }
+      ],
+      "selected_column_summaries": {
+        "normalized_listing_group_id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1639616",
+          "footer_min": "0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "seller_country": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "other_country",
+          "footer_min": "AT",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        }
+      },
+      "sha256": "53ad949d30733b40f8aafba56d9505c774159f72b41a7dee549b670a800d70a8",
+      "size_bytes": 16749837,
+      "status": "present"
+    },
+    {
+      "column_count": 15,
+      "path": "data/processed/similarity_pool.parquet",
+      "row_count": 1639534,
+      "row_group_count": 2,
+      "schema": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "normalized_listing_group_id",
+          "type": "int64"
+        },
+        {
+          "name": "make_clean",
+          "type": "string"
+        },
+        {
+          "name": "model_clean",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "reg_year",
+          "type": "int32"
+        },
+        {
+          "name": "vehicle_age",
+          "type": "double"
+        },
+        {
+          "name": "mileage_km",
+          "type": "double"
+        },
+        {
+          "name": "power_hp",
+          "type": "double"
+        },
+        {
+          "name": "fuel_std",
+          "type": "string"
+        },
+        {
+          "name": "transmission_std",
+          "type": "string"
+        },
+        {
+          "name": "body_type_std",
+          "type": "string"
+        },
+        {
+          "name": "seller_country",
+          "type": "string"
+        },
+        {
+          "name": "source_site",
+          "type": "string"
+        },
+        {
+          "name": "price_eur",
+          "type": "double"
+        }
+      ],
+      "selected_column_summaries": {
+        "id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "wh_999993237",
+          "footer_min": "ah_ah301774",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "mileage_km": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1000000.0",
+          "footer_min": "-0.0",
+          "null_count": 3882,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "normalized_listing_group_id": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1639616",
+          "footer_min": "0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "power_hp": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "1500.0",
+          "footer_min": "1.0",
+          "null_count": 112242,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "price_eur": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "11765067.0",
+          "footer_min": "2500.0",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        },
+        "seller_country": {
+          "footer_extrema_note": "Parquet footer values; string extrema are lexicographic, not parsed dates.",
+          "footer_max": "US",
+          "footer_min": "AE",
+          "null_count": 0,
+          "null_count_source": "parquet_row_group_statistics"
+        }
+      },
+      "sha256": "74829c32dc799c126958d8219439a009d8b6892b58a3e4e0cbb7536d7581e9a8",
+      "size_bytes": 84942545,
+      "status": "present"
+    }
+  ],
+  "reconciliation": {
+    "extreme_price_rule": {
+      "effect": "83 rows excluded from the processed-data Module 1 population; raw file's prior audit reported 89",
+      "generic_iqr_trimming": false,
+      "implementation": "src/models/baselines.py::identify_verified_feed_errors",
+      "rule": "flag price == 999999 EUR or price > 1000000 EUR for non-exotic makes/models; retain recognized exotic/hypercar cases"
+    },
+    "feed_error_delta_explanation": "unresolved; the deterministic rule applies to different local file populations",
+    "processed_feed_error_count": 83,
+    "processed_minus_raw_feed_errors": -6,
+    "processed_minus_raw_rows": -10,
+    "processed_rows": 2003635,
+    "raw_feed_error_count": 89,
+    "raw_rows": 2003645,
+    "row_delta_explanation": "unresolved; no row-level transformation manifest or exclusion list is checked in",
+    "verified_feed_error_counts": {
+      "delta_processed_minus_raw": -6,
+      "processed_reported": 83,
+      "raw_reported": 89,
+      "source": "notebooks/data_preparation/02_cleaning_and_preprocessing.ipynb saved output and reports/MODULE1_EXPERIMENT_LOG.md",
+      "status": "unresolved; rules are deterministic, but the changed row populations have not been reconciled"
+    }
+  },
+  "schema_version": "1.0",
+  "target_and_time_semantics": {
+    "currency_assumption": "EUR from field name and repository documentation; conversion/provenance not independently verified",
+    "currency_column": null,
+    "target_column": "price_eur",
+    "target_description": "advertised listing price; not a completed transaction price",
+    "temporal_evaluation": {
+      "current_snapshot_supports_defensible_chronological_future_market_evaluation": false,
+      "future_unseen_listings_evaluation": false,
+      "longitudinal_depreciation": false,
+      "reason": "single snapshot; only about 25 days of unverified observation dates; no timestamped price trajectory or persistent vehicle identity",
+      "same_physical_vehicle_price_tracking": false
+    },
+    "timestamps": {
+      "first_registration": {
+        "blank_count": 0,
+        "future_date_comparison": "compared with first_seen_at after UTC localization; marktplaats/willhaben dates masked as in production preprocessing",
+        "future_registration_date_count": 643,
+        "max_utc_assumption": "2026-12-01T00:00:00",
+        "meaning": "vehicle registration attribute, not a listing event",
+        "min_utc_assumption": "2016-01-01T00:00:00",
+        "null_count": 0,
+        "parse_count": 2003645,
+        "parse_count_caveat": "mixed registration formats; generic parser count is not a comprehensive invalid-date count",
+        "parse_failures_nonblank": 0,
+        "parse_formats": [
+          "%Y-%m-%d",
+          "%m/%Y",
+          "%m.%Y",
+          "%m-%Y"
+        ],
+        "row_count": 2003645,
+        "timezone_assumption": "date-only parse; no timezone applies"
+      },
+      "first_registration_date": {
+        "future_registration_date_count_vs_first_seen": 643,
+        "implementation": "src/data/clean_and_normalize.py::_parse_first_registration",
+        "meaning": "derived parsed registration date; not listing publication/collection time",
+        "processed_footer_max": "2026-12-01T00:00:00",
+        "suspicious_value": "the processed registration-date maximum is later than all recorded first_seen_at values; future-registration rows are counted using the production site-masking policy"
+      },
+      "first_seen_at": {
+        "blank_count": 0,
+        "max_utc_assumption": "2026-10-15T03:12:29+00:00",
+        "meaning": "source event semantics unverified; field name does not prove publication time",
+        "min_utc_assumption": "2026-09-20T21:49:33+00:00",
+        "null_count": 0,
+        "parse_count": 2003645,
+        "parse_failures_nonblank": 0,
+        "row_count": 2003645,
+        "timezone_assumption": "naive strings parsed with utc=True; source timezone unverified"
+      },
+      "last_verified_at": {
+        "blank_count": 0,
+        "max_utc_assumption": "2026-10-15T03:12:29+00:00",
+        "meaning": "source event semantics unverified; field name does not prove publication time",
+        "min_utc_assumption": "2026-10-04T18:20:40+00:00",
+        "null_count": 0,
+        "parse_count": 1959855,
+        "parse_failures_nonblank": 43790,
+        "row_count": 2003645,
+        "timezone_assumption": "naive strings parsed with utc=True; source timezone unverified"
+      }
+    }
+  },
+  "transformation_lineage": {
+    "cleaning_implementation": "src/data/clean_and_normalize.py::clean_and_normalize",
+    "raw_to_processed_reproduction": "not established: the notebook's in-memory raw normalization preserves 2,003,645 rows and does not write the processed file",
+    "training_input": "data/processed/d2_cleaned.parquet"
+  },
+  "upstream": {
+    "license_applicability_to_local_snapshot": "unverified",
+    "license_recorded_locally": "CC-BY-NC-4.0",
+    "notes": [
+      "The repository README names this upstream dataset, but no immutable revision or retrieval receipt is present.",
+      "The current public card's displayed schema/size differs from the local 2M-row files; do not infer an exact source revision."
+    ],
+    "recorded_reference": "https://huggingface.co/datasets/KTHESAT/european-used-cars-100k-sample",
+    "retrieval_timestamp": null,
+    "revision": null
+  }
+}
