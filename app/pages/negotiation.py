@@ -30,15 +30,15 @@ def _evaluate_offer_frontend(
     if offer_amount <= target_price:
         badge = "Target Zone"
     elif offer_amount <= max_budget and offer_amount <= asking_price:
-        badge = "Strong Value" if offer_amount <= anchor else "Within Budget"
+        badge = "Below Mock References" if offer_amount <= anchor else "Within Budget"
     elif offer_amount > max_budget:
         badge = "Caution"
     else:
         badge = "Aligned"
 
     market_note = (
-        f"Mock market support: {format_currency(offer_amount)} sits {diff_est_pct:+.1f}% vs. the "
-        f"illustrative estimated market price ({format_currency(estimated_price)})"
+        f"Mock advertised-price references: {format_currency(offer_amount)} sits {diff_est_pct:+.1f}% vs. the "
+        f"illustrative model advertised-price estimate ({format_currency(estimated_price)})"
         + (f" and {format_delta_currency(offer_amount, comp_median)} vs. the comparable median." if comp_median else ".")
     )
     return badge, market_note
@@ -61,7 +61,7 @@ def render() -> None:
 
     render_demo_banner(
         "Module 6 Frontend Simulation — Offer submissions, affordability indicators, and market-support notes "
-        "are simulated locally in session state without calling the backend negotiation service."
+        "are simulated locally in session state without calling the backend negotiation service or predicting seller acceptance."
     )
     render_workflow_strip(show_descriptions=False, key_prefix="m6_wf")
     st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
@@ -73,7 +73,7 @@ def render() -> None:
     with s2:
         render_kpi_card("Seller Asking Price", format_currency(asking_price, currency), "Listed price")
     with s3:
-        render_kpi_card("Estimated Market Price", format_currency(est_price, currency), "Illustrative benchmark")
+        render_kpi_card("Estimated Advertised Price", format_currency(est_price, currency), "Illustrative model reference")
     with s4:
         render_kpi_card("Current Deal Verdict", deal["verdict"], "Today's price assessment", badge=deal["verdict"])
     with s5:
@@ -118,16 +118,16 @@ def render() -> None:
         with st.container(border=True):
             render_section_header(
                 "Negotiation Evidence",
-                "Market benchmarks vs. long-term ownership context (kept separate from fair-price math)",
+                "Advertised-price comparisons and future scenarios remain separate from buyer affordability",
             )
             ev1, ev2 = st.columns(2)
             with ev1:
                 comp_med_str = format_currency(comp_median, currency) if comp_median else "Insufficient"
                 st.markdown(
                     f"""
-                    - **Estimated market price:** {format_currency(est_price, currency)}
-                    - **Comparable median:** {comp_med_str}
-                    - **Comparable range:** {format_currency_range(sim['comparable_min'], sim['comparable_max'], currency)}
+                    - **Model estimated advertised price:** {format_currency(est_price, currency)}
+                    - **Comparable listing median:** {comp_med_str}
+                    - **Comparable advertised-price range:** {format_currency_range(sim['comparable_min'], sim['comparable_max'], currency)}
                     - **Current deal assessment:** {deal['verdict']}
                     """
                 )
@@ -183,7 +183,7 @@ def render() -> None:
                         </div>
                         <div style="font-size:0.81rem;color:#475569;margin-top:0.35rem;">
                             vs. Asking: <strong>{html.escape(diff_ask)}</strong> &nbsp;|&nbsp;
-                            vs. Est. Market: <strong>{html.escape(diff_est)}</strong>
+                            vs. Model Estimate: <strong>{html.escape(diff_est)}</strong>
                         </div>
                         <div style="font-size:0.8rem;color:#64748B;margin-top:0.2rem;">
                             {html.escape(entry.get('note', ''))}
@@ -283,7 +283,7 @@ def render() -> None:
         with st.container(border=True):
             render_section_header(
                 "Market Support (Listing Evidence)",
-                "Evaluated against estimated market price & comparable listings—separate from affordability",
+                "Compared with an illustrative model estimate and comparable advertised listings—not an outcome prediction",
             )
             comp_line = (
                 f"Comparable median stands at <strong>{html.escape(format_currency(comp_median, currency))}</strong>."
@@ -293,7 +293,7 @@ def render() -> None:
             st.markdown(
                 f"""
                 <ul style="font-size:0.88rem;color:#334155;padding-left:1.2rem;margin-bottom:0;">
-                    <li>Latest offer vs. estimated price ({html.escape(format_currency(est_price, currency))}):
+                    <li>Latest offer vs. model estimated advertised price ({html.escape(format_currency(est_price, currency))}):
                     <strong>{html.escape(format_delta_currency(latest_val, est_price, currency))}</strong></li>
                     <li>{comp_line}</li>
                     <li><strong>Deal verdict:</strong> {html.escape(deal['verdict'])}</li>

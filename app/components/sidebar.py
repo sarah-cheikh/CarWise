@@ -119,7 +119,7 @@ def render_sidebar() -> None:
             ("price_estimation", "01  Price Estimation", "wf_price"),
             ("market_patterns", "02  Market Patterns", "wf_patterns"),
             ("similar_vehicles", "03  Similar Vehicles", "wf_similar"),
-            ("depreciation_forecast", "04  Depreciation Forecast", "wf_depreciation"),
+            ("depreciation_forecast", "04  Conditional Price Scenarios", "wf_depreciation"),
             ("deal_intelligence", "05  Deal Intelligence", "wf_deal"),
             ("negotiation", "06  Negotiation", "wf_negotiation"),
         ]

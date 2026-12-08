@@ -1,4 +1,4 @@
-"""Page 7 — Depreciation Forecast (Module 4)."""
+"""Page 7 — Conditional Advertised-Price Scenarios (Module 4)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from app.utils.navigation import get_active_analysis
 
 
 def render() -> None:
-    """Render Module 4 — Conditional Depreciation Forecast."""
+    """Render Module 4 — conditional cross-sectional advertised-price scenarios."""
     analysis = get_active_analysis()
     v = analysis["vehicle"]
     dep = analysis["depreciation"]
@@ -26,8 +26,8 @@ def render() -> None:
     years = dep["years"]
 
     render_demo_banner(
-        "Illustrative conditional market-price projection — Static cross-sectional mock projections "
-        "conditioned on age and annual mileage. Not a guaranteed resale value."
+        "Demo only — conditional cross-sectional advertised-price scenarios based on age and annual mileage. "
+        "They are not observed depreciation for this vehicle or validated future-price forecasts."
     )
     render_workflow_strip(show_descriptions=False, key_prefix="m4_wf")
     st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
@@ -35,7 +35,7 @@ def render() -> None:
     # Interactive scenario + annual mileage assumption controls
     with st.container(border=True):
         render_section_header(
-            "Illustrative Conditional Market-Price Projection",
+            "Conditional Cross-Sectional Advertised-Price Scenarios",
             "Select a benchmark mileage scenario and test your own annual driving assumption.",
         )
         c1, c2 = st.columns([1.3, 1.3], vertical_alignment="center")

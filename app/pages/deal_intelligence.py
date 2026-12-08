@@ -28,8 +28,8 @@ def render() -> None:
     currency = v.get("currency", "EUR")
 
     render_demo_banner(
-        "Module 5 Demo Data — Current deal verdict and future ownership outlook are kept strictly separate. "
-        "Future projections never adjust today's fair price or merge into one combined score."
+        "Module 5 Demo Data — Current asking-price comparisons use illustrative model and comparable-listing references. "
+        "Future cross-sectional advertised-price scenarios are separate and do not establish fair transaction prices."
     )
     render_workflow_strip(show_descriptions=False, key_prefix="m5_wf")
     st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
@@ -44,7 +44,7 @@ def render() -> None:
                 Section A · Current Deal Assessment
             </div>
             <div style="font-size:1.22rem;font-weight:700;color:#14263D;margin-top:0.15rem;">
-                Is the seller's asking price reasonable today?
+                How does today's asking price compare with the available references?
             </div>
         </div>
         """,
@@ -85,7 +85,7 @@ def render() -> None:
             )
         with m2:
             render_kpi_card(
-                "Estimated Market Price",
+                "Estimated Advertised Price",
                 format_currency(pe["estimated_price"], currency),
                 f"90% PI: {format_currency_range(pe['interval_low'], pe['interval_high'], currency)}",
                 accent=True,
@@ -105,7 +105,7 @@ def render() -> None:
             render_kpi_card(
                 "Comparable Price Range",
                 format_currency_range(sim["comparable_min"], sim["comparable_max"], currency),
-                "Verified listing spread",
+                "Verified comparable advertised prices",
             )
 
         render_section_header("Evidence Breakdown", "Structured signals supporting today's assessment")
@@ -145,7 +145,7 @@ def render() -> None:
                 Section B · Future Ownership Outlook (Strictly Separate from Today's Verdict)
             </div>
             <div style="font-size:1.22rem;font-weight:700;color:#14263D;margin-top:0.15rem;">
-                How might this vehicle's advertised market value evolve?
+                How do advertised-price scenarios change under the stated age and mileage assumptions?
             </div>
         </div>
         """,
@@ -198,9 +198,9 @@ def render() -> None:
             render_kpi_card("Year 5 Projection", format_currency(proj_prices[5], currency), f"Custom: {format_currency(custom_proj[5], currency)}")
 
         st.info(
-            "**Boundary Note:** Future projections are conditional cross-sectional market references—not "
-            "guaranteed resale values. They are never combined into a single score with Section A and are "
-            "never subtracted from today's fair price."
+            "**Boundary Note:** These are conditional cross-sectional advertised-price scenarios, not observed "
+            "depreciation for this vehicle, validated future prices, or guaranteed resale values. They remain "
+            "separate from today's asking-price comparison."
         )
         with st.expander("Important outlook limitations"):
             for lim in dep["assumptions"]:

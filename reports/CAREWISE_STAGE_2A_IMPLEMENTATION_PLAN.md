@@ -141,7 +141,7 @@ This is a forward plan produced by the Stage 2A audit. **No task below was imple
 
 **Stage / objective:** Assess whether anomaly scores can help flag suspicious listings for review. This is not automatic data cleaning and does not alter training populations in this stage.
 
-**Expected files:** A feasibility analysis in `reports/experiments/<experiment_id>/`, a separate experimental script if approved, and tests that guarantee flags do not delete rows or enter predictive features. No clustering method is permitted.
+**Expected files:** A feasibility analysis in `reports/experiments/<experiment_id>/`, a separate experimental script if approved, and tests that guarantee flags do not delete rows or enter predictive features. No clustering method is permitted. The Stage 2E feasibility decision is recorded in `reports/experiments/CAREWISE_STAGE_2E_ANOMALY_FEASIBILITY.md`; it recommends no detector until an actual review owner, workflow, and useful follow-up action are established.
 
 **Behavior invariant:** Existing feed-error rules and training records stay unchanged. Anomaly candidates are review flags only; legitimate exotic vehicles must remain protected.
 

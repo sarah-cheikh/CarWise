@@ -65,7 +65,7 @@ WORKFLOW_STAGES: list[dict[str, str]] = [
         "step": "4",
         "key": "depreciation_forecast",
         "label": "Forecast",
-        "full_name": "Depreciation Forecast",
+        "full_name": "Conditional Price Scenarios",
         "description": "Review conditional age/mileage price trajectories",
     },
     {
@@ -392,15 +392,15 @@ ACTUAL_VS_PREDICTED_DEMO: list[dict[str, Any]] = [
 VERDICT_REFERENCE: dict[str, dict[str, str]] = {
     "Underpriced": {
         "tone": "success",
-        "meaning": "Seller asking price sits meaningfully below both estimated market price and comparable median.",
+        "meaning": "In this mock example, the seller ask is below the model's advertised-price estimate and comparable advertised-price median; this is not objective value or a transaction-price claim.",
     },
     "Fairly priced": {
         "tone": "teal",
-        "meaning": "Seller asking price aligns closely with estimated market value and comparable market listings.",
+        "meaning": "In this mock example, the seller ask is near the model estimate and comparable advertised listings; this does not establish a fair transaction price.",
     },
     "Overpriced": {
         "tone": "danger",
-        "meaning": "Seller asking price sits meaningfully above estimated market value and comparable listings.",
+        "meaning": "In this mock example, the seller ask is above the model estimate and comparable advertised listings; this is not objective value or a transaction-price claim.",
     },
     "Conflicting evidence": {
         "tone": "warning",
@@ -572,7 +572,7 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                 "outlook_summary": (
                     "Under the typical 15,000 km/yr cross-sectional scenario, comparable vehicles three years older "
                     "with ~45,000 km higher mileage cluster around €21,950 (-28.0% vs. current €30,500 reference). "
-                    "This long-term market trajectory is provided purely for ownership planning and does not reduce today's fair price."
+                    "This is an illustrative cross-sectional advertised-price scenario for ownership planning, not observed depreciation for this vehicle; it does not change today's asking-price comparison."
                 ),
             },
             "negotiation": {
@@ -603,7 +603,7 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                         "type": "Seller counteroffer",
                         "author": "Seller",
                         "amount": 26400,
-                        "evaluation": "Strong Value",
+                        "evaluation": "Below Mock References",
                         "note": "Seller conceded €600; includes recent brake service invoice.",
                     },
                     {
@@ -617,12 +617,12 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                     },
                 ],
                 "strengths": [
-                    "Listing is already priced €3,500 below the €30,500 estimated market price, giving strong value protection.",
-                    "Seller has already demonstrated flexibility by moving from €27,000 down to €26,400.",
-                    "18 verified comparable listings support an upper fair benchmark around €29,950.",
+                    "In this mock example, the ask is €3,500 below the €30,500 model estimated advertised price.",
+                    "The simulated offer history includes a seller counteroffer; it does not establish future flexibility.",
+                    "18 mock comparable listings have a median advertised price around €29,950; this is not a fair-value ceiling.",
                 ],
                 "weaknesses": [
-                    "Because the asking price is already competitive, aggressive discounts below €25,400 risk losing the vehicle to competing buyers.",
+                    "The mock listing evidence does not show whether another buyer is interested or whether an offer will be accepted.",
                     "Verify documented maintenance intervals and tire/brake wear in person before closing.",
                 ],
                 "suggested_message": (
@@ -698,18 +698,18 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                 "verdict": "Fairly priced",
                 "evidence_quality": "Strong (22 verified comparables)",
                 "summary": (
-                    "The €22,400 asking price sits within €250 (+1.1%) of the €22,150 estimated market price "
-                    "and €100 of the €22,300 comparable median. Pricing aligns closely with prevailing market listings."
+                    "The €22,400 asking price sits within €250 (+1.1%) of the €22,150 model estimated advertised price "
+                    "and €100 of the €22,300 comparable advertised-price median in this mock example."
                 ),
                 "evidence_breakdown": [
-                    {"signal": "Price Estimation Alignment", "status": "Aligned", "detail": "Only +1.1% above the €22,150 illustrative market estimate."},
+                    {"signal": "Model Reference Comparison", "status": "Aligned", "detail": "Only +1.1% above the €22,150 illustrative model estimated advertised price."},
                     {"signal": "Conformal Interval Position", "status": "Centered", "detail": "Positioned near the midpoint of €17,900–€27,400."},
-                    {"signal": "Comparable Market Median", "status": "Aligned", "detail": "Matches the €22,300 median across 22 verified comparables."},
+                    {"signal": "Comparable Listing Median", "status": "Aligned", "detail": "Near the €22,300 median across 22 mock comparable advertised listings."},
                     {"signal": "Evidence Coverage Quality", "status": "Strong", "detail": "High listing density in the German compact hybrid segment."},
                 ],
                 "outlook_summary": (
-                    "Typical 15,000 km/yr cross-sectional peers show ~28% lower advertised prices over a 3-year horizon. "
-                    "This informs holding-cost expectations without changing today's fair-price verdict."
+                    "An illustrative 15,000 km/yr cross-sectional scenario shows ~28% lower advertised prices after 3 years. "
+                    "This is not observed depreciation for this vehicle and does not change today's asking-price comparison."
                 ),
             },
             "negotiation": {
@@ -717,14 +717,14 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                 "default_target_price": 21200,
                 "initial_offers": [
                     {"id": "off-1", "timestamp": "2026-12-03 11:00", "type": "Seller asking price", "author": "Seller", "amount": 22400, "evaluation": "Market Fair", "note": "Standard dealer asking price."},
-                    {"id": "off-2", "timestamp": "2026-12-04 09:20", "type": "Buyer initial offer", "author": "Buyer", "amount": 21100, "evaluation": "Reasonable Opening", "note": "Leaves room for a realistic 3–5% dealer margin negotiation."},
+                    {"id": "off-2", "timestamp": "2026-12-04 09:20", "type": "Buyer initial offer", "author": "Buyer", "amount": 21100, "evaluation": "Buyer-entered offer", "note": "Illustrative offer entry; no dealer margin or acceptance outcome is known."},
                 ],
                 "strengths": [
                     "Plenty of comparable Golf eTSI inventory (22 verified matches) gives you credible alternatives.",
                     "Asking price sits within your €22,500 budget ceiling.",
                 ],
                 "weaknesses": [
-                    "Because the car is already fairly priced, large price drops are unlikely unless add-ons or warranty extras are included.",
+                    "The available mock advertised-price references do not predict whether the seller will accept a lower offer.",
                 ],
                 "suggested_message": (
                     "Hello,\n\nI am very interested in the 2021 VW Golf 1.5 eTSI listed at €22,400. "
@@ -794,18 +794,18 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                 "verdict": "Overpriced",
                 "evidence_quality": "Strong (15 verified comparables)",
                 "summary": (
-                    "The €38,900 asking price exceeds the €33,400 estimated price by €5,500 (+16.5%) and sits "
+                    "The €38,900 asking price exceeds the €33,400 model estimated advertised price by €5,500 (+16.5%) and sits "
                     "above the highest verified comparable listing (€37,400)."
                 ),
                 "evidence_breakdown": [
-                    {"signal": "Price Estimation Alignment", "status": "Unfavorable", "detail": "Asking price is +16.5% above the €33,400 model estimate."},
+                    {"signal": "Model Reference Comparison", "status": "Unfavorable", "detail": "Asking price is +16.5% above the €33,400 model estimated advertised price."},
                     {"signal": "Conformal Interval Position", "status": "Upper Quartile", "detail": "Near the upper range of the €26,900–€41,450 prediction band."},
-                    {"signal": "Comparable Market Median", "status": "Unfavorable", "detail": "€5,100 above the €33,800 median and above max verified comparable (€37,400)."},
+                    {"signal": "Comparable Listing Median", "status": "Unfavorable", "detail": "€5,100 above the €33,800 median and above the highest mock comparable advertised price (€37,400)."},
                     {"signal": "Provenance Note", "status": "Caution", "detail": "Two previous owners and minor cosmetic repair listed."},
                 ],
                 "outlook_summary": (
-                    "Expected cross-sectional value after 3 years at 15,000 km/yr is ~€24,050. Overpaying today compounds "
-                    "cash exposure, though future projection remains separate from today's fair-price assessment."
+                    "An illustrative conditional cross-sectional advertised-price scenario after 3 years at 15,000 km/yr is ~€24,050. "
+                    "It is not an observed future price for this vehicle and remains separate from today's asking-price comparison."
                 ),
             },
             "negotiation": {
@@ -820,7 +820,7 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                     "Minor cosmetic repair history further weakens the seller's premium pricing.",
                 ],
                 "weaknesses": [
-                    "Large €5,500 gap between seller asking price and fair market estimate may require walking away.",
+                    "The mock ask is €5,500 above the model's advertised-price estimate; this comparison alone does not determine whether to buy or walk away.",
                 ],
                 "suggested_message": (
                     "Hello,\n\nI inspected the listing for the 2020 Audi Q5 40 TDI. Comparable 2020 models with similar mileage "
@@ -1067,12 +1067,12 @@ def get_mock_analyses_catalog() -> dict[str, dict[str, Any]]:
                 "verdict": "Underpriced",
                 "evidence_quality": "Strong (21 verified comparables)",
                 "summary": (
-                    "At €21,900, the asking price sits €1,900 (-8.0%) below estimated market value (€23,800) "
-                    "and €1,750 below the comparable median (€23,650)."
+                    "In this mock example, the €21,900 ask is €1,900 (-8.0%) below the €23,800 model estimated advertised price "
+                    "and €1,750 below the €23,650 comparable advertised-price median. This does not establish objective value."
                 ),
                 "evidence_breakdown": [
-                    {"signal": "Price Estimation Alignment", "status": "Favorable", "detail": "€1,900 below the €23,800 illustrative estimate."},
-                    {"signal": "Comparable Market Median", "status": "Favorable", "detail": "Below 21 verified hybrid estate comparables (€21,200–€26,100)."},
+                    {"signal": "Model Reference Comparison", "status": "Favorable", "detail": "€1,900 below the €23,800 illustrative model estimated advertised price."},
+                    {"signal": "Comparable Listing Median", "status": "Favorable", "detail": "Below the €23,650 median among 21 mock hybrid-estate advertised listings (€21,200–€26,100)."},
                 ],
                 "outlook_summary": (
                     "Hybrid estates tend to retain value steadily in the 3-to-5 year cross-sectional window (~€17,150 at Year 3, 15,000 km/yr)."
@@ -1194,7 +1194,7 @@ def build_mock_analysis_from_submission(
             "evidence_quality": "Strong (14 illustrative verified comparables)",
             "summary": (
                 f"Illustrative demo assessment for {year} {make} {model}: asking price ({asking_price:,} {currency}) "
-                f"is {diff_pct:+.1f}% vs. the illustrative estimated market price ({est_price:,} {currency}) "
+                f"is {diff_pct:+.1f}% vs. the illustrative model estimated advertised price ({est_price:,} {currency}) "
                 f"and compared against a mock comparable median of {comp_median:,} {currency}."
             ),
             "evidence_breakdown": [

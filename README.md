@@ -9,8 +9,8 @@ CarWise is a used-car **advertised-price** decision-support project. It combines
 1. **Price estimation** — HistGradientBoosting model and current-price conformal interval.
 2. **Market pattern discovery** — saved FP-Growth itemsets and association rules; co-occurrence is not causation.
 3. **Similar vehicle analysis** — recorded-attribute compatible comparables with verified/exploratory separation.
-4. **Depreciation forecasting** — cross-sectional conditional projection under explicit age/mileage scenarios; not observed individual depreciation.
-5. **Deal intelligence** — current deal verdict from current-price evidence plus a separate future ownership outlook.
+4. **Conditional price scenarios** — cross-sectional advertised-price projections under explicit age/mileage assumptions; not observed individual depreciation or a validated future-price forecast.
+5. **Deal intelligence** — current asking-price comparison against model and comparable-listing evidence, plus a separate future ownership scenario.
 6. **Negotiation intelligence** — buyer constraints, offer history, explanations, and reusable sessions over the existing analysis snapshot.
 
 Shared data audit and preprocessing are in `notebooks/data_preparation/`. Academic module notebooks are in `notebooks/modules/` (01–06). See [architecture](docs/architecture.md) and [implementation notes](docs/IMPLEMENTATION_NOTES.md).
