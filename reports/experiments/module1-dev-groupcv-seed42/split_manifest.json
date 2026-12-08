@@ -1,0 +1,81 @@
+{
+  "assignment_reproduction": "regenerate from the dataset in original row order using src/evaluation/splits.py with this config; no final-test rows are included",
+  "created_at_utc": "2026-12-08T12:00:57+00:00",
+  "creates_final_test": false,
+  "dataset": {
+    "path": "data/processed/d2_cleaned.parquet",
+    "sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f"
+  },
+  "development_only": true,
+  "fold_assignment_sha256": "69a4264e3c81f1cd24ba35463833bc030db6ada763d10f14489bc41d6015b83c",
+  "folds": [
+    {
+      "fit_groups": 918135,
+      "fit_rows": 1122118,
+      "fold": 0,
+      "validation_groups": 229533,
+      "validation_rows": 280530
+    },
+    {
+      "fit_groups": 918133,
+      "fit_rows": 1122119,
+      "fold": 1,
+      "validation_groups": 229535,
+      "validation_rows": 280529
+    },
+    {
+      "fit_groups": 918134,
+      "fit_rows": 1122119,
+      "fold": 2,
+      "validation_groups": 229534,
+      "validation_rows": 280529
+    },
+    {
+      "fit_groups": 918135,
+      "fit_rows": 1122118,
+      "fold": 3,
+      "validation_groups": 229533,
+      "validation_rows": 280530
+    },
+    {
+      "fit_groups": 918135,
+      "fit_rows": 1122118,
+      "fold": 4,
+      "validation_groups": 229533,
+      "validation_rows": 280530
+    }
+  ],
+  "group_count": 1147668,
+  "group_definition": "normalized_listing_group_id exact tuple proxy; not physical-vehicle identity",
+  "limitations": [
+    "Development-only CV: no final test partition is created.",
+    "The historical calibration and test partitions are reconstructed and excluded; they are not used for training, metrics, or selection.",
+    "The underlying normalized group is an exact make/model/year/mileage/asking-price duplicate proxy, not physical-vehicle identity.",
+    "This is the prior seed-42 training population and does not establish independent or future-market validation."
+  ],
+  "missing_group_policy": "each missing value is assigned a unique singleton group",
+  "n_splits": 5,
+  "partition_reconstruction": {
+    "development_fold_groups": 1147668,
+    "development_fold_rows": 1402648,
+    "excluded_partitions": [
+      "historical_calibration",
+      "historical_test",
+      "seed_20261207_sensitivity_test"
+    ],
+    "historical_filtered_row_counts": {
+      "calibration": 300241,
+      "test": 300663,
+      "train": 1402648
+    },
+    "historical_group_overlap_asserted_zero": true,
+    "historical_split_seed": 42,
+    "test_partition_use": "recreated only for exclusion and row-count assertion; no labels/predictions/metrics enter selection folds"
+  },
+  "partition_role": "development_train",
+  "random_state": 42,
+  "row_count": 1402648,
+  "schema_version": "1.0",
+  "split_id": "module1-dev-groupcv-seed42",
+  "strategy": "seeded_greedy_group_k_fold_by_row_count"
+}
