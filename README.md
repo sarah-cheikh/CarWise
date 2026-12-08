@@ -41,7 +41,7 @@ python -m pytest
 
 ## Service and application boundaries
 
-`CarWiseService` loads and reuses the model, similarity pool, and Module 2 service; it returns Modules 1–5 evidence. `NegotiationSessionManager` reuses that analysis snapshot for Module 6 offers and explanations. The intended Streamlit journey is documented in [architecture](docs/architecture.md). `app/app.py` is currently empty; no Streamlit UI is claimed as implemented.
+`CarWiseService` loads and reuses the model, similarity pool, and Module 2 service; it returns Modules 1–5 evidence. `NegotiationSessionManager` reuses that analysis snapshot for Module 6 offers and explanations. A standalone Streamlit prototype is available under `app/` and currently uses mock data only. The backend PDF and reference-image services are documented in [backend reports and images](docs/backend_reports_and_images.md). The intended application journey is documented in [architecture](docs/architecture.md).
 
 ## Reports and figures
 

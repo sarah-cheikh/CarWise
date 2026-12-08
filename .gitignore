@@ -8,6 +8,7 @@ __pycache__/
 .venv/
 venv/
 env/
+.cache/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -15,6 +16,7 @@ env/
 # Environment variables and secrets
 .env
 .env.*
+!.env.example
 
 # Raw and processed datasets
 data/raw/*

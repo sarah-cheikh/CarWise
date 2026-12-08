@@ -21,6 +21,10 @@ gower>=0.1.2
 # Application
 streamlit>=1.39
 
+# Backend PDF reports
+reportlab>=4.2
+pypdf>=5.0
+
 # Model persistence
 joblib>=1.4
 
