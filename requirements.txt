@@ -21,6 +21,7 @@ gower>=0.1.2
 # Application
 streamlit>=1.39
 plotly>=5.24
+requests>=2.31
 
 # Backend PDF reports
 reportlab>=4.2
