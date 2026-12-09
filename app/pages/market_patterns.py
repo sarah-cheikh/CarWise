@@ -1,19 +1,23 @@
-"""Listing patterns related to the selected vehicle."""
+"""Page 5 — Listing co-occurrence patterns related to the selected vehicle."""
 
 from __future__ import annotations
 
+import html
+
 import streamlit as st
 
-from app.components.data_tables import render_association_rules_table
+from app.components.charts import build_association_rules_bar_chart
+from app.components.data_tables import _plain_market_value, render_association_rules_table
 from app.components.metric_cards import render_kpi_card, render_section_header
-from app.components.status_badges import render_live_banner
 from app.utils.backend import get_active_live_analysis
+from app.utils.formatting import format_status_label
+from app.utils.vehicle_catalog import display_make
 
 _GROUPS = (
-    ("Price patterns across listings", "global_price_patterns"),
-    ("Vehicle details often listed together", "global_non_price_patterns"),
-    ("Price patterns for this make", "within_brand_price_patterns"),
-    ("Details often listed together for this make", "within_brand_non_price_patterns"),
+    ("Price patterns across all listings", "global_price_patterns"),
+    ("Price patterns within this brand", "within_brand_price_patterns"),
+    ("Attributes listed together across all cars", "global_non_price_patterns"),
+    ("Attributes listed together within this brand", "within_brand_non_price_patterns"),
 )
 
 
@@ -22,29 +26,111 @@ def render() -> None:
     if record is None:
         st.info("Select or create a vehicle analysis to view market insights.")
         return
+
     result = record.get("backend_result", {})
     patterns = result.get("market_patterns_result", {}) if isinstance(result, dict) else {}
-    render_live_banner("These patterns describe details that appear together in listings. They do not show that one detail causes another or determines this car's price.")
     status = patterns.get("status", "unavailable")
-    groups = {key: patterns.get(key, []) if isinstance(patterns.get(key), (list, tuple)) else [] for _, key in _GROUPS}
-    total = sum(map(len, groups.values()))
+    brand = patterns.get("canonical_brand")
+    matched_attrs = list(patterns.get("matched_attributes") or [])
+    omitted_attrs = list(patterns.get("omitted_attributes") or [])
+
+    groups = {
+        key: [row for row in (patterns.get(key) or []) if isinstance(row, dict)]
+        for _, key in _GROUPS
+    }
+    all_rules = [rule for rows in groups.values() for rule in rows]
+    total = len(all_rules)
+
     c1, c2, c3 = st.columns(3)
     with c1:
-        render_kpi_card("Availability", str(status).replace("_", " ").title(), "For this vehicle")
+        render_kpi_card(
+            "Pattern Availability",
+            format_status_label(status),
+            f"Brand scope: {display_make(brand)}" if brand else "Global listing rules",
+            badge=format_status_label(status),
+            accent=True,
+        )
     with c2:
-        render_kpi_card("Patterns found", str(total), "Across the available listing groups")
+        render_kpi_card(
+            "Matched Rules",
+            str(total),
+            "Across price and equipment groups",
+        )
     with c3:
-        render_kpi_card("Vehicle details found", str(len(patterns.get("matched_attributes", []) or [])), "Used to find related patterns")
+        render_kpi_card(
+            "Attributes Matched",
+            str(len(matched_attrs)),
+            f"{len(omitted_attrs)} omitted due to missing input" if omitted_attrs else "All available inputs encoded",
+        )
+
     if patterns.get("error"):
         st.warning("Market insights could not be loaded for this vehicle.")
+
+    # Matched & Omitted Attribute Chips
+    with st.container(border=True):
+        render_section_header(
+            "Vehicle Attributes Used to Retrieve Patterns",
+            "Rules are retrieved only when all rule conditions match the attributes below. Co-occurrence never implies causation.",
+        )
+        if matched_attrs:
+            chips = "".join(
+                f'<span class="cw-chip">{html.escape(_plain_market_value(attr))}</span>'
+                for attr in matched_attrs
+            )
+            st.markdown(chips, unsafe_allow_html=True)
+        else:
+            st.caption("No attributes could be encoded for pattern matching.")
+
+        if omitted_attrs:
+            omitted_html = "".join(
+                f'<span class="cw-chip cw-chip-muted">Omitted: {html.escape(str(attr).replace("_", " "))}</span>'
+                for attr in omitted_attrs
+            )
+            st.markdown(f'<div style="margin-top:0.35rem;">{omitted_html}</div>', unsafe_allow_html=True)
+
+    # Plain-language metric guide
+    with st.container(border=True):
+        render_section_header(
+            "How to Read Association Metrics",
+            "These metrics summarize historical listing co-occurrences across the dataset—not price causes or individual probabilities.",
+        )
+        m1, m2, m3 = st.columns(3)
+        with m1:
+            st.markdown("**Support**  \nShare of all analyzed listings where both the condition and outcome appear together.")
+        with m2:
+            st.markdown("**Confidence**  \nAmong listings matching the condition, the share that also show the outcome.")
+        with m3:
+            st.markdown("**Lift (> 1.0×)**  \nHow many times more often they co-occur than expected by chance (`1.0×` = independent; not causal).")
+
     if total == 0:
-        st.info("No relevant patterns were found for this vehicle in the available listing data.")
-    st.caption("The shares describe the listings used to find each pattern. A listing detail appearing alongside another does not mean it caused it or changed the price.")
-    for title, key in _GROUPS:
-        rows = [row for row in groups[key] if isinstance(row, dict)]
-        with st.container(border=True):
-            render_section_header(title, f"{len(rows)} patterns found in the available listing data.")
-            if rows:
-                render_association_rules_table(rows)
-            else:
-                st.caption("No patterns are available in this group for the selected vehicle.")
+        st.info("No saved association rules matched this exact combination of vehicle attributes.")
+        return
+
+    # Visualization of top rules by Lift
+    with st.container(border=True):
+        render_section_header(
+            "Strongest Matched Co-occurrence Patterns",
+            "Ranked by Lift relative to the 1.0× independence baseline. Hover a bar to inspect Confidence and Support.",
+        )
+        st.plotly_chart(
+            build_association_rules_bar_chart(all_rules, label_formatter=_plain_market_value),
+            use_container_width=True,
+        )
+
+    # Rule Groups in clean tabs (or expandable sections)
+    non_empty = [(title, groups[key]) for title, key in _GROUPS if groups[key]]
+    tabs = st.tabs([f"{title} ({len(rows)})" for title, rows in non_empty])
+    for tab, (title, rows) in zip(tabs, non_empty):
+        with tab:
+            render_section_header(title, f"{len(rows)} matched pattern(s) from saved listing rules.")
+            render_association_rules_table(rows)
+            top = rows[0]
+            ant_txt = _plain_market_value(top.get("antecedents", ()))
+            con_txt = _plain_market_value(top.get("consequent", ""))
+            conf_pct = float(top.get("confidence", 0)) * 100
+            lift_val = float(top.get("lift", 1))
+            st.caption(
+                f"Practical reading of top rule: Listings with {ant_txt} also show {con_txt} in "
+                f"{conf_pct:.0f}% of cases ({lift_val:.2f}× as often as average listings). "
+                "Treat this as market context only—not a pricing rule."
+            )

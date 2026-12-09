@@ -1,22 +1,33 @@
-"""Interactive Plotly charts following the CarWise visual design system."""
+"""Interactive Plotly charts following the CarWise visual design system.
+
+Every chart accepts real CarWise backend outputs and omits unavailable series
+rather than fabricating data.
+"""
 
 from __future__ import annotations
 
-import math
 from typing import Any, Optional
 
+import pandas as pd
 import plotly.graph_objects as go
 
-from app.data.mock_data import COLORS
-from app.utils.formatting import CURRENCY_SYMBOLS
+from app.utils.constants import COLORS
+from app.utils.formatting import CURRENCY_SYMBOLS, format_currency
 
 BASE_LAYOUT: dict[str, Any] = {
     "font": {"family": "Inter, Segoe UI, Arial, sans-serif", "color": COLORS["main_text"], "size": 12},
     "paper_bgcolor": COLORS["white"],
     "plot_bgcolor": COLORS["white"],
-    "margin": {"l": 45, "r": 25, "t": 44, "b": 42},
     "hoverlabel": {"bgcolor": COLORS["primary_navy"], "font": {"color": "#FFFFFF", "size": 12}},
 }
+
+
+def _apply_layout(fig: go.Figure, **overrides: Any) -> go.Figure:
+    layout = dict(BASE_LAYOUT)
+    layout["margin"] = {"l": 48, "r": 28, "t": 46, "b": 52}
+    layout.update(overrides)
+    fig.update_layout(**layout)
+    return fig
 
 
 def _currency_prefix(currency: str) -> str:
@@ -24,456 +35,339 @@ def _currency_prefix(currency: str) -> str:
 
 
 def build_price_comparison_chart(
-    asking_price: int,
-    estimated_price: int,
-    interval_low: int,
-    interval_high: int,
-    comparable_median: Optional[int] = None,
+    asking_price: Optional[float],
+    estimated_price: float,
+    interval_low: Optional[float],
+    interval_high: Optional[float],
+    comparable_median: Optional[float] = None,
+    comparable_p25: Optional[float] = None,
+    comparable_p75: Optional[float] = None,
     currency: str = "EUR",
 ) -> go.Figure:
-    """Horizontal range & marker comparison of asking price vs. estimate & prediction interval."""
+    """Horizontal range chart comparing asking price, model estimate/interval, and comparables."""
     sym = _currency_prefix(currency)
     fig = go.Figure()
 
-    # Prediction interval band
-    fig.add_trace(
-        go.Scatter(
-            x=[interval_low, interval_high],
-            y=["Market Range", "Market Range"],
-            mode="lines+markers",
-            line={"color": "#CBD5E1", "width": 14},
-            marker={"color": COLORS["secondary_navy"], "size": 10, "symbol": "line-ns-open"},
-            name="90% Prediction Interval",
-            hovertemplate=f"Interval bound: {sym}%{{x:,.0f}}<extra></extra>",
-        )
-    )
+    y_model = "Model Estimate (90% Range)"
+    x_values: list[float] = [float(estimated_price)]
 
-    if comparable_median is not None:
+    if interval_low is not None and interval_high is not None:
+        lo, hi = float(interval_low), float(interval_high)
+        x_values.extend([lo, hi])
         fig.add_trace(
             go.Scatter(
-                x=[comparable_median],
-                y=["Market Range"],
-                mode="markers+text",
-                marker={"color": COLORS["secondary_navy"], "size": 13, "symbol": "circle"},
-                text=[f"Comp. Median<br>{sym}{comparable_median:,.0f}"],
-                textposition="bottom center",
-                name="Comparable Median",
-                hovertemplate=f"Comparable Median: {sym}%{{x:,.0f}}<extra></extra>",
+                x=[lo, hi],
+                y=[y_model, y_model],
+                mode="lines+markers",
+                line={"color": "#CBD5E1", "width": 16},
+                marker={"color": COLORS["secondary_navy"], "size": 11, "symbol": "line-ns-open"},
+                name="90% Prediction Interval",
+                hovertemplate=f"90% Interval bound: {sym}%{{x:,.0f}}<extra></extra>",
             )
         )
 
     fig.add_trace(
         go.Scatter(
-            x=[estimated_price],
-            y=["Market Range"],
+            x=[float(estimated_price)],
+            y=[y_model],
             mode="markers+text",
-            marker={"color": COLORS["teal"], "size": 15, "symbol": "diamond"},
-            text=[f"Estimated Price<br>{sym}{estimated_price:,.0f}"],
+            marker={"color": COLORS["teal"], "size": 15, "symbol": "diamond", "line": {"color": "#FFFFFF", "width": 1.5}},
+            text=[f"Est. {format_currency(estimated_price, currency)}"],
             textposition="top center",
-            name="Estimated Market Price",
-            hovertemplate=f"Estimated Price: {sym}%{{x:,.0f}}<extra></extra>",
+            textfont={"size": 11, "color": COLORS["teal_dark"]},
+            name="Estimated Advertised Price",
+            hovertemplate=f"Model Estimate: {sym}%{{x:,.0f}}<extra></extra>",
         )
     )
 
-    fig.add_trace(
-        go.Scatter(
-            x=[asking_price],
-            y=["Market Range"],
-            mode="markers+text",
-            marker={"color": COLORS["primary_navy"], "size": 16, "symbol": "star"},
-            text=[f"Asking Price<br>{sym}{asking_price:,.0f}"],
-            textposition="bottom center" if comparable_median is None else "top center",
-            name="Seller Asking Price",
-            hovertemplate=f"Seller Asking Price: {sym}%{{x:,.0f}}<extra></extra>",
+    if comparable_median is not None:
+        y_comp = "Confirmed Comparables (IQR)"
+        med = float(comparable_median)
+        x_values.append(med)
+        if comparable_p25 is not None and comparable_p75 is not None:
+            p25, p75 = float(comparable_p25), float(comparable_p75)
+            x_values.extend([p25, p75])
+            fig.add_trace(
+                go.Scatter(
+                    x=[p25, p75],
+                    y=[y_comp, y_comp],
+                    mode="lines+markers",
+                    line={"color": "#99F6E4", "width": 14},
+                    marker={"color": COLORS["teal_dark"], "size": 10, "symbol": "line-ns-open"},
+                    name="Comparable Middle Half (P25–P75)",
+                    hovertemplate=f"Comparable IQR bound: {sym}%{{x:,.0f}}<extra></extra>",
+                )
+            )
+        fig.add_trace(
+            go.Scatter(
+                x=[med],
+                y=[y_comp],
+                mode="markers+text",
+                marker={"color": COLORS["secondary_navy"], "size": 13, "symbol": "circle", "line": {"color": "#FFFFFF", "width": 1.5}},
+                text=[f"Median {format_currency(med, currency)}"],
+                textposition="top center",
+                textfont={"size": 11, "color": COLORS["secondary_navy"]},
+                name="Comparable Median",
+                hovertemplate=f"Comparable Median: {sym}%{{x:,.0f}}<extra></extra>",
+            )
         )
-    )
 
-    pad = max(2500, int((interval_high - interval_low) * 0.14))
-    min_x = min(interval_low, asking_price) - pad
-    max_x = max(interval_high, asking_price) + pad
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=230,
-        title={"text": "Asking Price vs. Illustrative Estimate & 90% Interval", "font": {"size": 14}},
-        xaxis={"range": [min_x, max_x], "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        yaxis={"visible": False},
-        legend={"orientation": "h", "yanchor": "bottom", "y": -0.28, "xanchor": "center", "x": 0.5},
-    )
-    return fig
-
-
-def build_price_distribution_chart(
-    segment_prices: list[int],
-    asking_price: int,
-    estimated_price: int,
-    interval_low: int,
-    interval_high: int,
-    currency: str = "EUR",
-) -> go.Figure:
-    """Histogram of illustrative segment prices with asking & interval markers."""
-    sym = _currency_prefix(currency)
-    fig = go.Figure()
-
-    fig.add_vrect(
-        x0=interval_low,
-        x1=interval_high,
-        fillcolor="rgba(20, 184, 166, 0.08)",
-        line_width=0,
-        annotation_text="90% Prediction Interval",
-        annotation_position="top left",
-        annotation_font={"size": 11, "color": COLORS["teal_dark"]},
-    )
-
-    fig.add_trace(
-        go.Histogram(
-            x=segment_prices,
-            nbinsx=14,
-            marker={"color": "#94A3B8", "line": {"color": "#FFFFFF", "width": 1}},
-            opacity=0.82,
-            name="Illustrative Segment Listings",
-            hovertemplate=f"Price bin: {sym}%{{x:,.0f}}<br>Count: %{{y}}<extra></extra>",
+    if asking_price is not None:
+        ask = float(asking_price)
+        x_values.append(ask)
+        fig.add_vline(
+            x=ask,
+            line_color=COLORS["primary_navy"],
+            line_width=2.5,
+            line_dash="dash",
+            annotation_text=f"Asking {format_currency(ask, currency)}",
+            annotation_position="top right",
+            annotation_font={"color": COLORS["primary_navy"], "size": 11},
         )
+
+    span = max(x_values) - min(x_values)
+    pad = max(1800.0, span * 0.16)
+    min_x = max(0.0, min(x_values) - pad)
+    max_x = max(x_values) + pad
+
+    return _apply_layout(
+        fig,
+        height=245 if comparable_median is not None else 200,
+        margin={"l": 180 if comparable_median is not None else 175, "r": 28, "t": 44, "b": 56},
+        title={"text": "Seller Asking Price vs. Estimated Range & Market Evidence", "font": {"size": 14}},
+        xaxis={"range": [min_x, max_x], "tickprefix": sym, "tickformat": ",.0f", "gridcolor": COLORS["grid"]},
+        yaxis={"title": "", "gridcolor": COLORS["grid"]},
+        legend={"orientation": "h", "yanchor": "top", "y": -0.25, "xanchor": "center", "x": 0.5},
     )
-
-    fig.add_vline(
-        x=estimated_price,
-        line_width=2.5,
-        line_color=COLORS["teal"],
-        annotation_text=f"Est. {sym}{estimated_price:,.0f}",
-        annotation_position="top right",
-        annotation_font={"color": COLORS["teal_dark"], "size": 11},
-    )
-    fig.add_vline(
-        x=asking_price,
-        line_width=2.5,
-        line_dash="dash",
-        line_color=COLORS["primary_navy"],
-        annotation_text=f"Asking {sym}{asking_price:,.0f}",
-        annotation_position="bottom right",
-        annotation_font={"color": COLORS["primary_navy"], "size": 11},
-    )
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=320,
-        title={"text": "Illustrative Segment Price Distribution", "font": {"size": 14}},
-        xaxis={"title": f"Advertised Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        yaxis={"title": "Mock Listing Count", "gridcolor": "#F1F5F9"},
-        showlegend=False,
-    )
-    return fig
-
-
-def build_actual_vs_predicted_chart(points: list[dict[str, Any]], currency: str = "EUR") -> go.Figure:
-    """Illustrative historical Actual vs. Predicted scatter plot (static mock examples)."""
-    sym = _currency_prefix(currency)
-    actuals = [p["actual"] for p in points]
-    preds = [p["predicted"] for p in points]
-    segments = [p["segment"] for p in points]
-
-    min_val = min(min(actuals), min(preds)) * 0.9
-    max_val = max(max(actuals), max(preds)) * 1.05
-
-    fig = go.Figure()
-    fig.add_trace(
-        go.Scatter(
-            x=[min_val, max_val],
-            y=[min_val, max_val],
-            mode="lines",
-            line={"color": COLORS["teal"], "dash": "dash", "width": 2},
-            name="Perfect Alignment (y = x)",
-            hoverinfo="skip",
-        )
-    )
-    fig.add_trace(
-        go.Scatter(
-            x=actuals,
-            y=preds,
-            mode="markers",
-            text=segments,
-            marker={"color": COLORS["primary_navy"], "size": 9, "opacity": 0.8, "line": {"color": "#FFFFFF", "width": 1}},
-            name="Illustrative Historical Examples",
-            hovertemplate=f"%{{text}}<br>Actual: {sym}%{{x:,.0f}}<br>Predicted: {sym}%{{y:,.0f}}<extra></extra>",
-        )
-    )
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=330,
-        title={"text": "Actual vs. Predicted (Illustrative Historical Examples)", "font": {"size": 14}},
-        xaxis={"title": f"Observed Asking Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        yaxis={"title": f"Predicted Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        legend={"orientation": "h", "yanchor": "bottom", "y": -0.26, "xanchor": "center", "x": 0.5},
-    )
-    return fig
-
-
-def build_residual_chart(points: list[dict[str, Any]], currency: str = "EUR") -> go.Figure:
-    """Illustrative historical residual chart (Actual - Predicted)."""
-    sym = _currency_prefix(currency)
-    preds = [p["predicted"] for p in points]
-    residuals = [p["actual"] - p["predicted"] for p in points]
-    segments = [p["segment"] for p in points]
-    colors = [COLORS["success"] if abs(r) <= 1200 else COLORS["warning"] for r in residuals]
-
-    fig = go.Figure()
-    fig.add_hline(y=0, line_color=COLORS["teal"], line_width=2, line_dash="dash")
-    fig.add_trace(
-        go.Scatter(
-            x=preds,
-            y=residuals,
-            mode="markers",
-            text=segments,
-            marker={"color": colors, "size": 9, "opacity": 0.85, "line": {"color": "#FFFFFF", "width": 1}},
-            name="Residual (Actual - Predicted)",
-            hovertemplate=f"%{{text}}<br>Predicted: {sym}%{{x:,.0f}}<br>Residual: {sym}%{{y:+,.0f}}<extra></extra>",
-        )
-    )
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=330,
-        title={"text": "Residuals vs. Predicted (Illustrative Historical Examples)", "font": {"size": 14}},
-        xaxis={"title": f"Predicted Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        yaxis={"title": f"Residual Error ({currency})", "tickprefix": sym, "tickformat": "+,.0f", "gridcolor": "#F1F5F9"},
-        showlegend=False,
-    )
-    return fig
-
-
-def build_association_rules_bar_chart(rules: list[dict[str, Any]]) -> go.Figure:
-    """Horizontal bar chart of top association rules ranked by lift."""
-    top_rules = sorted(rules, key=lambda r: r["lift"], reverse=True)[:10][::-1]
-    labels = [f"{r['rule_id']}: {r['antecedent'][:26]}… → {r['consequent'][:22]}" for r in top_rules]
-    lifts = [r["lift"] for r in top_rules]
-    confs = [r["confidence"] * 100 for r in top_rules]
-    supps = [r["support"] * 100 for r in top_rules]
-
-    fig = go.Figure(
-        go.Bar(
-            x=lifts,
-            y=labels,
-            orientation="h",
-            marker={"color": COLORS["teal"], "line": {"color": COLORS["teal_dark"], "width": 0.5}},
-            customdata=list(zip(confs, supps)),
-            text=[f"{l:.2f}x" for l in lifts],
-            textposition="outside",
-            hovertemplate=(
-                "%{y}<br>Lift: %{x:.2f}x<br>Confidence: %{customdata[0]:.0f}%<br>"
-                "Support: %{customdata[1]:.1f}%<extra></extra>"
-            ),
-        )
-    )
-    fig.add_vline(x=1.0, line_dash="dot", line_color=COLORS["secondary_text"])
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=370,
-        margin={"l": 230, "r": 40, "t": 44, "b": 40},
-        title={"text": "Top Co-occurrence Rules Ranked by Lift (Demo Data)", "font": {"size": 14}},
-        xaxis={"title": "Lift (Baseline Independence = 1.0)", "range": [0, max(lifts or [2.5]) * 1.18], "gridcolor": "#F1F5F9"},
-        yaxis={"title": ""},
-    )
-    return fig
-
-
-def build_pattern_network_chart(edges: list[tuple[str, str, float, float]]) -> go.Figure:
-    """Circular co-occurrence network graph using Plotly."""
-    nodes: list[str] = []
-    for src, dst, _, _ in edges:
-        if src not in nodes:
-            nodes.append(src)
-        if dst not in nodes:
-            nodes.append(dst)
-
-    n = max(1, len(nodes))
-    coords = {
-        node: (math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n))
-        for i, node in enumerate(nodes)
-    }
-
-    edge_x: list[Optional[float]] = []
-    edge_y: list[Optional[float]] = []
-    for src, dst, _, _ in edges:
-        x0, y0 = coords[src]
-        x1, y1 = coords[dst]
-        edge_x.extend([x0, x1, None])
-        edge_y.extend([y0, y1, None])
-
-    fig = go.Figure()
-    fig.add_trace(
-        go.Scatter(
-            x=edge_x,
-            y=edge_y,
-            mode="lines",
-            line={"width": 1.6, "color": "#CBD5E1"},
-            hoverinfo="none",
-            showlegend=False,
-        )
-    )
-
-    node_x = [coords[node][0] for node in nodes]
-    node_y = [coords[node][1] for node in nodes]
-    node_colors = [
-        COLORS["teal"] if "Tier" in node else COLORS["primary_navy"]
-        for node in nodes
-    ]
-
-    fig.add_trace(
-        go.Scatter(
-            x=node_x,
-            y=node_y,
-            mode="markers+text",
-            text=nodes,
-            textposition="top center",
-            textfont={"size": 11, "color": COLORS["main_text"]},
-            marker={"size": 18, "color": node_colors, "line": {"color": "#FFFFFF", "width": 2}},
-            hovertemplate="%{text}<extra></extra>",
-            showlegend=False,
-        )
-    )
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=370,
-        title={"text": "Attribute Co-occurrence Network (Illustrative Demo)", "font": {"size": 14}},
-        xaxis={"visible": False, "range": [-1.35, 1.35]},
-        yaxis={"visible": False, "range": [-1.3, 1.35]},
-    )
-    return fig
 
 
 def build_comparables_distribution_chart(
-    verified: list[dict[str, Any]],
-    exploratory: list[dict[str, Any]],
-    asking_price: int,
-    estimated_price: int,
+    verified_df: pd.DataFrame,
+    exploratory_df: pd.DataFrame,
+    asking_price: Optional[float],
+    estimated_price: Optional[float],
     currency: str = "EUR",
 ) -> go.Figure:
     """Compare verified vs. exploratory comparable listing prices against target vehicle."""
     sym = _currency_prefix(currency)
     fig = go.Figure()
 
-    if verified:
+    def _extract_priced(df: pd.DataFrame) -> tuple[list[float], list[str]]:
+        if df is None or df.empty or "price_eur" not in df.columns:
+            return [], []
+        prices_series = pd.to_numeric(df["price_eur"], errors="coerce")
+        valid_mask = prices_series.notna() & (prices_series > 0)
+        sub = df.loc[valid_mask]
+        prices = prices_series.loc[valid_mask].astype(float).tolist()
+        labels: list[str] = []
+        for _, row in sub.iterrows():
+            mk = str(row.get("make_clean") or "").strip().title()
+            md = str(row.get("model_clean") or "").strip().title()
+            ver = str(row.get("version") or "").strip()
+            yr = row.get("reg_year")
+            yr_txt = str(int(yr)) if pd.notna(yr) else ""
+            name = " ".join(part for part in (yr_txt, mk, md, ver) if part)
+            labels.append(name or "Comparable listing")
+        return prices, labels
+
+    v_prices, v_labels = _extract_priced(verified_df)
+    e_prices, e_labels = _extract_priced(exploratory_df)
+
+    if e_prices:
         fig.add_trace(
             go.Box(
-                x=[r["price"] for r in verified],
-                y=["Verified Comparables"] * len(verified),
+                x=e_prices,
+                y=["Missing-Detail Listings"] * len(e_prices),
                 orientation="h",
                 boxpoints="all",
-                jitter=0.35,
+                jitter=0.32,
                 pointpos=0,
-                marker={"color": COLORS["teal"], "size": 8},
+                marker={"color": COLORS["warning"], "size": 7, "opacity": 0.8},
+                line={"color": COLORS["warning"]},
+                name="Missing-Detail Listings",
+                text=e_labels,
+                hovertemplate=f"%{{text}}<br>Asking: {sym}%{{x:,.0f}}<extra></extra>",
+            )
+        )
+
+    if v_prices:
+        fig.add_trace(
+            go.Box(
+                x=v_prices,
+                y=["Confirmed Comparables"] * len(v_prices),
+                orientation="h",
+                boxpoints="all",
+                jitter=0.32,
+                pointpos=0,
+                marker={"color": COLORS["teal"], "size": 8, "opacity": 0.9},
                 line={"color": COLORS["teal_dark"]},
-                name="Verified Comparables",
-                text=[r["vehicle"] for r in verified],
-                hovertemplate=f"%{{text}}<br>Price: {sym}%{{x:,.0f}}<extra></extra>",
+                name="Confirmed Comparables",
+                text=v_labels,
+                hovertemplate=f"%{{text}}<br>Asking: {sym}%{{x:,.0f}}<extra></extra>",
             )
         )
 
-    if exploratory:
-        fig.add_trace(
-            go.Box(
-                x=[r["price"] for r in exploratory],
-                y=["Exploratory Matches"] * len(exploratory),
-                orientation="h",
-                boxpoints="all",
-                jitter=0.35,
-                pointpos=0,
-                marker={"color": COLORS["warning"], "size": 8},
-                line={"color": "#D97706"},
-                name="Exploratory Matches",
-                text=[r["vehicle"] for r in exploratory],
-                hovertemplate=f"%{{text}}<br>Price: {sym}%{{x:,.0f}}<extra></extra>",
-            )
+    if estimated_price is not None:
+        fig.add_vline(
+            x=float(estimated_price),
+            line_color=COLORS["teal_dark"],
+            line_width=2,
+            annotation_text=f"Estimate {format_currency(estimated_price, currency)}",
+            annotation_position="bottom right",
+            annotation_font={"color": COLORS["teal_dark"], "size": 11},
         )
 
-    fig.add_vline(
-        x=asking_price,
-        line_color=COLORS["primary_navy"],
-        line_dash="dash",
-        line_width=2.2,
-        annotation_text=f"Asking {sym}{asking_price:,.0f}",
-        annotation_position="top left",
-    )
-    fig.add_vline(
-        x=estimated_price,
-        line_color=COLORS["teal_dark"],
-        line_width=2,
-        annotation_text=f"Estimate {sym}{estimated_price:,.0f}",
-        annotation_position="bottom right",
-    )
+    if asking_price is not None:
+        fig.add_vline(
+            x=float(asking_price),
+            line_color=COLORS["primary_navy"],
+            line_dash="dash",
+            line_width=2.2,
+            annotation_text=f"Asking {format_currency(asking_price, currency)}",
+            annotation_position="top left",
+            annotation_font={"color": COLORS["primary_navy"], "size": 11},
+        )
 
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=300,
-        title={"text": "Comparable Asking-Price Spread: Verified vs. Exploratory", "font": {"size": 14}},
-        xaxis={"title": f"Advertised Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
+    return _apply_layout(
+        fig,
+        height=290,
+        margin={"l": 165, "r": 28, "t": 44, "b": 46},
+        title={"text": "Comparable Asking-Price Spread: Confirmed vs. Missing-Detail Listings", "font": {"size": 14}},
+        xaxis={"title": f"Advertised Asking Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": COLORS["grid"]},
         yaxis={"title": ""},
         showlegend=False,
     )
-    return fig
+
+
+def build_association_rules_bar_chart(rules: list[dict[str, Any]], label_formatter=None) -> go.Figure:
+    """Horizontal bar chart of matched association rules ranked by lift."""
+    valid_rules = []
+    for r in rules:
+        try:
+            lift = float(r["lift"])
+            conf = float(r["confidence"])
+            supp = float(r["support"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        valid_rules.append({**r, "_lift": lift, "_conf": conf, "_supp": supp})
+
+    top_rules = sorted(valid_rules, key=lambda r: r["_lift"], reverse=True)[:10][::-1]
+
+    def _fmt(val: Any) -> str:
+        if label_formatter is not None:
+            return label_formatter(val)
+        if isinstance(val, (list, tuple)):
+            return ", ".join(str(x) for x in val)
+        return str(val)
+
+    labels = []
+    for r in top_rules:
+        ant = _fmt(r.get("antecedents", r.get("antecedent", ())))
+        con = _fmt(r.get("consequent", ""))
+        ant_short = ant if len(ant) <= 32 else ant[:29] + "…"
+        con_short = con if len(con) <= 26 else con[:23] + "…"
+        labels.append(f"{ant_short} → {con_short}")
+
+    lifts = [r["_lift"] for r in top_rules]
+    confs = [r["_conf"] * 100 for r in top_rules]
+    supps = [r["_supp"] * 100 for r in top_rules]
+
+    fig = go.Figure(
+        go.Bar(
+            x=lifts,
+            y=labels,
+            orientation="h",
+            marker={"color": COLORS["teal"], "line": {"color": COLORS["teal_dark"], "width": 0.6}},
+            customdata=list(zip(confs, supps)),
+            text=[f"{l:.2f}×" for l in lifts],
+            textposition="outside",
+            hovertemplate=(
+                "%{y}<br>Lift: %{x:.2f}×<br>Confidence: %{customdata[0]:.0f}%<br>"
+                "Support: %{customdata[1]:.1f}%<extra></extra>"
+            ),
+        )
+    )
+    fig.add_vline(
+        x=1.0,
+        line_dash="dot",
+        line_color=COLORS["secondary_text"],
+        annotation_text="Independence (1.0×)",
+        annotation_position="top right",
+        annotation_font={"size": 10, "color": COLORS["secondary_text"]},
+    )
+    return _apply_layout(
+        fig,
+        height=max(260, 75 + 36 * len(top_rules)),
+        margin={"l": 280, "r": 50, "t": 44, "b": 44},
+        title={"text": "Matched Co-occurrence Rules Ranked by Lift (Non-Causal)", "font": {"size": 14}},
+        xaxis={"title": "Lift vs. Independent Co-occurrence (1.0× = Baseline)", "range": [0, max(lifts or [2.0]) * 1.18], "gridcolor": COLORS["grid"]},
+        yaxis={"title": ""},
+    )
 
 
 def build_depreciation_forecast_chart(
-    years: list[int],
-    scenarios: dict[str, dict[str, Any]],
-    selected_scenario: str,
-    custom_prices: Optional[list[int]] = None,
-    custom_km: Optional[int] = None,
+    current_price: float,
+    scenario_series: list[dict[str, Any]],
+    horizon_years: int,
     currency: str = "EUR",
 ) -> go.Figure:
-    """Line chart of 3 conditional annual-mileage scenarios plus optional custom slider trajectory.
-
-    Strictly omits any confidence interval per Module 4 methodological boundaries.
-    """
+    """Line chart comparing conditional mileage scenarios (strictly no confidence interval)."""
     sym = _currency_prefix(currency)
     fig = go.Figure()
 
-    palette = {
-        "Low annual mileage (8,000 km/yr)": COLORS["success"],
-        "Typical annual mileage (15,000 km/yr)": COLORS["primary_navy"],
-        "High annual mileage (25,000 km/yr)": COLORS["danger"],
-    }
-
-    x_labels = [f"Year {y}" if y > 0 else "Today (Yr 0)" for y in years]
-
-    for name, payload in scenarios.items():
-        is_selected = name == selected_scenario
+    x_labels = ["Today"] + [f"Year {y}" for y in range(1, horizon_years + 1)]
+    for series in scenario_series:
+        y_vals = [float(current_price)] + list(series["prices"])
+        # Keep x/y paired only where supported values exist
+        paired_x = [lbl for lbl, val in zip(x_labels, y_vals) if val is not None]
+        paired_y = [val for val in y_vals if val is not None]
+        if len(paired_y) <= 1:
+            continue
         fig.add_trace(
             go.Scatter(
-                x=x_labels,
-                y=payload["prices"],
+                x=paired_x,
+                y=paired_y,
                 mode="lines+markers",
-                name=name,
+                name=series["label"],
                 line={
-                    "color": palette.get(name, COLORS["secondary_navy"]),
-                    "width": 3.5 if is_selected else 2.0,
+                    "color": series["color"],
+                    "width": series.get("width", 2.4),
+                    "dash": series.get("dash", "solid"),
                 },
-                marker={"size": 8 if is_selected else 6},
-                hovertemplate=f"{name}<br>%{{x}}: {sym}%{{y:,.0f}}<extra></extra>",
+                marker={"size": series.get("marker_size", 7), "symbol": series.get("symbol", "circle")},
+                hovertemplate=f"{series['label']}<br>%{{x}}: {sym}%{{y:,.0f}}<extra></extra>",
             )
         )
 
-    if custom_prices is not None and custom_km is not None:
-        fig.add_trace(
-            go.Scatter(
-                x=x_labels,
-                y=custom_prices,
-                mode="lines+markers",
-                name=f"Custom Assumption ({custom_km:,} km/yr)",
-                line={"color": COLORS["teal"], "width": 3, "dash": "dot"},
-                marker={"size": 7, "symbol": "diamond"},
-                hovertemplate=f"Custom ({custom_km:,} km/yr)<br>%{{x}}: {sym}%{{y:,.0f}}<extra></extra>",
-            )
-        )
-
-    fig.update_layout(
-        **BASE_LAYOUT,
-        height=360,
-        title={"text": "Illustrative Conditional Market-Price Projection (No Confidence Interval)", "font": {"size": 14}},
-        xaxis={"title": "Ownership Horizon", "gridcolor": "#F1F5F9"},
-        yaxis={"title": f"Projected Advertised Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": "#F1F5F9"},
-        legend={"orientation": "h", "yanchor": "bottom", "y": -0.30, "xanchor": "center", "x": 0.5},
+    return _apply_layout(
+        fig,
+        height=350,
+        margin={"l": 60, "r": 25, "t": 46, "b": 68},
+        title={"text": "Conditional Advertised-Price Scenarios (No Future Confidence Interval)", "font": {"size": 14}},
+        xaxis={"title": "Ownership Horizon", "gridcolor": COLORS["grid"]},
+        yaxis={"title": f"Conditional Advertised Price ({currency})", "tickprefix": sym, "tickformat": ",.0f", "gridcolor": COLORS["grid"]},
+        legend={"orientation": "h", "yanchor": "top", "y": -0.22, "xanchor": "center", "x": 0.5},
     )
-    return fig
+
+
+def build_deal_positioning_chart(
+    asking_price: Optional[float],
+    model_point: Optional[float],
+    model_low: Optional[float],
+    model_high: Optional[float],
+    comp_median: Optional[float],
+    comp_p25: Optional[float],
+    comp_p75: Optional[float],
+    currency: str = "EUR",
+) -> go.Figure:
+    """Dual-reference alignment chart keeping model and comparable ranges separate."""
+    return build_price_comparison_chart(
+        asking_price=asking_price,
+        estimated_price=model_point if model_point is not None else (comp_median or 0.0),
+        interval_low=model_low,
+        interval_high=model_high,
+        comparable_median=comp_median,
+        comparable_p25=comp_p25,
+        comparable_p75=comp_p75,
+        currency=currency,
+    )

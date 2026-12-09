@@ -7,6 +7,7 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timezone
 import logging
 import math
+import os
 from threading import Lock
 from typing import Any
 from uuid import uuid4
@@ -207,8 +208,6 @@ def submit_live_analysis(
         stored_result = dict(backend_result)
         comparative = stored_result.get("comparative_result")
         if isinstance(comparative, Mapping) and "similarity_result" in comparative:
-            # The UI and downstream report services use the two neighbor frames
-            # and evidence fields; retain no duplicate wrapper around those frames.
             comparative = dict(comparative)
             comparative.pop("similarity_result", None)
             stored_result["comparative_result"] = comparative
@@ -256,7 +255,7 @@ def start_live_analysis_job(
 
 
 def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
-    """Commit a finished job to this session, without exposing partial results."""
+    """Commit a finished job to this session and navigate to Analysis Overview."""
     pending = state.get("cw_live_pending_analysis")
     if not isinstance(pending, Mapping):
         return False
@@ -279,7 +278,6 @@ def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
         manager.discard(job_id)
         return True
 
-    # Refuse to attach a completed result if the session has moved to another job.
     current_pending = state.get("cw_live_pending_analysis")
     if not isinstance(current_pending, Mapping) or current_pending.get("id") != job_id:
         manager.discard(job_id)
@@ -299,6 +297,8 @@ def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
     state["cw_live_submission_status"] = "succeeded"
     state["cw_live_submission_error"] = None
     state["cw_live_pending_analysis"] = None
+    state["cw_current_page"] = "analysis_overview"
+    state["cw_just_completed_analysis_id"] = job_id
     manager.discard(job_id)
     return True
 
@@ -309,17 +309,15 @@ def _render_running_analysis_status() -> None:
     if poll_live_analysis_job(st.session_state):
         st.rerun()
     else:
-        st.info("Analysis is running. You can use the navigation buttons while CarWise works.")
+        st.info("Running valuation model, comparable listing search, market patterns, and deal checks…")
 
 
 def render_analysis_job_status() -> None:
-    """Show persistent running, completed, or failed status for the current session."""
+    """Show running or failed job feedback without pinning stale success banners across pages."""
     status = st.session_state.get("cw_live_submission_status", "idle")
     if status == "running":
         _render_running_analysis_status()
-    elif status == "succeeded":
-        st.success("Analysis complete. Results are available in the workflow pages.")
-    elif status == "failed":
+    elif status == "failed" and st.session_state.get("cw_current_page") == "new_analysis":
         error = st.session_state.get("cw_live_submission_error")
         st.error(f"Analysis failed. {error}" if error else "Analysis failed. Please review the vehicle details and try again.")
 
@@ -352,6 +350,42 @@ def select_live_analysis(state: MutableMapping[str, Any], analysis_id: str) -> b
     state["cw_live_submission_status"] = "succeeded"
     state["cw_live_submission_error"] = None
     return True
+
+
+def get_active_negotiation_session(analysis_id: str) -> dict[str, Any] | None:
+    """Return the existing negotiation session for an analysis if one was created."""
+    manager = st.session_state.get("cw_negotiation_manager")
+    ids = st.session_state.get("cw_negotiation_session_ids", {})
+    if manager is None or not isinstance(ids, Mapping):
+        return None
+    session_id = ids.get(analysis_id)
+    if not session_id:
+        return None
+    try:
+        return manager.get_session(session_id)
+    except Exception:
+        return None
+
+
+def get_optional_reference_image(record: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Fetch CarsXE reference image metadata only when CARSXE_API_KEY is configured."""
+    if not os.getenv("CARSXE_API_KEY", "").strip():
+        return None
+    analysis_id = str(record.get("id", ""))
+    cache = st.session_state.setdefault("cw_reference_images", {})
+    if analysis_id in cache:
+        return cache[analysis_id]
+    try:
+        from src.services.vehicle_image_service import VehicleImageService
+
+        vehicle_features = record.get("vehicle_features") or {}
+        result = VehicleImageService(timeout_seconds=4.0).get_reference_image(vehicle_features)
+        cache[analysis_id] = result
+        return result
+    except Exception:
+        LOGGER.debug("Optional CarsXE reference image retrieval failed", exc_info=True)
+        cache[analysis_id] = None
+        return None
 
 
 def summarize_live_analysis(record: Mapping[str, Any]) -> dict[str, Any]:
@@ -388,20 +422,36 @@ def summarize_live_analysis(record: Mapping[str, Any]) -> dict[str, Any]:
             return None
         return number if math.isfinite(number) else None
 
+    point = finite_or_none(regression.get("point_prediction_eur"))
+    lo = finite_or_none(interval.get("lower"))
+    hi = finite_or_none(interval.get("upper"))
+    ask = finite_or_none(record.get("seller_asking_price_eur"))
+
     pattern_keys = (
         "global_price_patterns", "global_non_price_patterns",
         "within_brand_price_patterns", "within_brand_non_price_patterns",
     )
-    pattern_count = sum(len(patterns.get(key, ())) for key in pattern_keys if isinstance(patterns.get(key, ()), (list, tuple)))
+    pattern_count = sum(
+        len(patterns.get(key, ()))
+        for key in pattern_keys
+        if isinstance(patterns.get(key, ()), (list, tuple))
+    )
     return {
-        "point_prediction_eur": finite_or_none(regression.get("point_prediction_eur")),
-        "interval_lower_eur": finite_or_none(interval.get("lower")),
-        "interval_upper_eur": finite_or_none(interval.get("upper")),
-        "asking_price_eur": finite_or_none(record.get("seller_asking_price_eur")),
+        "point_prediction_eur": point,
+        "interval_lower_eur": lo,
+        "interval_upper_eur": hi,
+        "interval_width_eur": (hi - lo) if (lo is not None and hi is not None) else None,
+        "asking_price_eur": ask,
+        "asking_vs_estimate_eur": (ask - point) if (ask is not None and point is not None) else None,
+        "asking_vs_estimate_pct": ((ask - point) / point * 100.0) if (ask is not None and point is not None and point > 0) else None,
         "comparable_status": comparative.get("status_code", "unavailable"),
         "comparable_status_text": comparative.get("status", "Comparable evidence unavailable"),
         "comparable_price_eligible": comparative.get("price_estimate_eligible") is True,
         "comparable_median_eur": finite_or_none(stats.get("median")),
+        "comparable_p25_eur": finite_or_none(stats.get("p25")),
+        "comparable_p75_eur": finite_or_none(stats.get("p75")),
+        "comparable_min_eur": finite_or_none(stats.get("min")),
+        "comparable_max_eur": finite_or_none(stats.get("max")),
         "verified_neighbor_count": int(evidence.get("verified_returned", 0) or 0),
         "exploratory_neighbor_count": int(evidence.get("exploratory_returned", 0) or 0),
         "market_patterns_status": patterns.get("status", "unavailable"),

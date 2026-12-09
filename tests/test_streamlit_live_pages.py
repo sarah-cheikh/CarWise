@@ -84,8 +84,8 @@ def live_record():
 def attach(monkeypatch, module, record=None):
     fake = FakeStreamlit({"cw_live_analyses": {"live_test": record or live_record()}, "cw_active_live_analysis_id": "live_test"})
     monkeypatch.setattr(module, "st", fake)
-    from app.components import data_tables, metric_cards, status_badges, workflow_navigation
-    for component in (data_tables, metric_cards, status_badges, workflow_navigation):
+    from app.components import data_tables, metric_cards, status_badges, vehicle_card, workflow_navigation
+    for component in (data_tables, metric_cards, status_badges, vehicle_card, workflow_navigation):
         monkeypatch.setattr(component, "st", fake)
     if hasattr(module, "get_active_live_analysis"):
         monkeypatch.setattr(module, "get_active_live_analysis", lambda state: record or live_record())
@@ -148,3 +148,63 @@ def test_pdf_generated_from_live_record_contains_vehicle_and_analysis_values():
     assert "Tesla" in text and "Model S" in text
     assert "47,000" in text
     assert "50,000" in text
+
+
+def test_live_charts_render_real_backend_structures():
+    from app.components import charts
+    from app.utils.constants import COLORS
+
+    price_fig = charts.build_price_comparison_chart(
+        asking_price=24_000,
+        estimated_price=22_000,
+        interval_low=18_500,
+        interval_high=26_000,
+        comparable_median=21_800,
+        comparable_p25=20_500,
+        comparable_p75=23_200,
+    )
+    assert len(price_fig.data) >= 4
+    assert "mock" not in str(price_fig.layout.title.text).casefold()
+
+    verified = pd.DataFrame([
+        {"make_clean": "vw", "model_clean": "golf", "version": "TDI", "reg_year": 2021, "price_eur": 21_500},
+    ])
+    exploratory = pd.DataFrame([
+        {"make_clean": "vw", "model_clean": "golf", "version": "", "reg_year": 2020, "price_eur": 19_800},
+    ])
+    comp_fig = charts.build_comparables_distribution_chart(verified, exploratory, 24_000, 22_000)
+    assert len(comp_fig.data) == 2
+
+    rules_fig = charts.build_association_rules_bar_chart([
+        {"antecedents": ["fuel_std=diesel"], "consequent": "price_band=20k-30k", "support": 0.12, "confidence": 0.72, "lift": 1.45},
+    ])
+    assert len(rules_fig.data) == 1
+
+    dep_fig = charts.build_depreciation_forecast_chart(
+        22_000,
+        [{"label": "Your assumption (15,000 km/yr)", "prices": [20_000, 18_200], "color": COLORS["teal"]}],
+        horizon_years=2,
+    )
+    assert len(dep_fig.data) == 1
+    assert "no future confidence interval" in str(dep_fig.layout.title.text).casefold()
+
+
+def test_status_badges_map_live_backend_codes_to_semantic_tones():
+    from app.components.status_badges import render_badge_html
+
+    assert "cw-badge-success" in render_badge_html("underpriced", humanize=True)
+    assert "cw-badge-teal" in render_badge_html("within_expected_range", humanize=True)
+    assert "cw-badge-danger" in render_badge_html("overpriced", humanize=True)
+    assert "cw-badge-neutral" in render_badge_html("insufficient_evidence", humanize=True)
+    assert "cw-badge-teal" in render_badge_html("moderate", humanize=True)
+    assert "cw-badge-warning" in render_badge_html("limited", humanize=True)
+
+
+def test_empty_dashboard_renders_workflow_guidance(monkeypatch):
+    fake = FakeStreamlit({"cw_live_analyses": {}, "cw_active_live_analysis_id": None})
+    monkeypatch.setattr(dashboard, "st", fake)
+    from app.components import data_tables, metric_cards, status_badges, workflow_navigation
+    for component in (data_tables, metric_cards, status_badges, workflow_navigation):
+        monkeypatch.setattr(component, "st", fake)
+    dashboard.render()
+    assert any("no vehicles have been evaluated" in str(args).casefold() for _, args, _ in fake.messages)

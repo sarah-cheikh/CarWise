@@ -11,12 +11,8 @@ import sys
 
 import streamlit as st
 
-# Ensure repo root is importable regardless of the working directory used to launch Streamlit.
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT_TEXT = str(REPO_ROOT)
-# Streamlit may place the script's own ``app`` directory before the repository
-# root. Move the root to the front so ``import app.components`` resolves the
-# package (``app/__init__.py``), rather than this ``app.py`` entrypoint.
 sys.path[:] = [
     entry for entry in sys.path
     if Path(entry or ".").resolve() != REPO_ROOT
@@ -27,7 +23,6 @@ from app.components.header import render_header
 from app.components.sidebar import render_sidebar
 from app.components.styles import inject_global_styles
 from app.components.workflow_navigation import render_workflow_strip
-from app.utils.backend import render_analysis_job_status
 from app.pages import (
     analysis_history,
     analysis_overview,
@@ -40,6 +35,7 @@ from app.pages import (
     price_estimation,
     similar_vehicles,
 )
+from app.utils.backend import render_analysis_job_status
 from app.utils.navigation import get_current_page, init_session_state
 
 PAGE_RENDERERS = {
@@ -59,7 +55,7 @@ PAGE_RENDERERS = {
 def main() -> None:
     """Configure Streamlit and render the active CarWise frontend page."""
     st.set_page_config(
-        page_title="CarWise — Make smarter decisions before you buy",
+        page_title="CarWise — Used-Car Decision Support",
         page_icon="◈",
         layout="wide",
         initial_sidebar_state="expanded",
@@ -70,12 +66,12 @@ def main() -> None:
 
     render_sidebar()
     render_header()
-    render_workflow_strip()
+    render_workflow_strip(key_prefix="wf_strip", include_overview=True)
+    render_analysis_job_status()
 
     current_page = get_current_page()
     renderer = PAGE_RENDERERS.get(current_page, dashboard.render)
     renderer()
-    render_analysis_job_status()
 
 
 if __name__ == "__main__":

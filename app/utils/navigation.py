@@ -6,13 +6,13 @@ from typing import Any
 
 import streamlit as st
 
-from app.data.mock_data import WORKFLOW_STAGES
 from app.utils.backend import get_active_live_analysis, select_live_analysis, submit_live_analysis
+from app.utils.constants import WORKFLOW_STAGES
 
 PAGES: dict[str, dict[str, Any]] = {
     "dashboard": {
         "title": "Dashboard",
-        "subtitle": "A quick view of your recent vehicle analyses",
+        "subtitle": "Workspace overview and recent session evaluations",
         "breadcrumb": "CarWise / Dashboard",
         "group": "main",
         "icon": "◈",
@@ -21,7 +21,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "new_analysis": {
         "title": "New Vehicle Analysis",
-        "subtitle": "Add vehicle details to review an advertised-price estimate and supporting evidence",
+        "subtitle": "Enter vehicle specifications and seller asking price separately",
         "breadcrumb": "CarWise / New Vehicle Analysis",
         "group": "main",
         "icon": "⊕",
@@ -30,16 +30,16 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "analysis_overview": {
         "title": "Analysis Overview",
-        "subtitle": "A clear summary of the selected vehicle and its available evidence",
+        "subtitle": "Executive summary of estimated price, market evidence, and deal assessment",
         "breadcrumb": "CarWise / Analyses / Overview",
         "group": "analysis",
         "icon": "◎",
-        "cta_label": "Open Negotiation",
-        "cta_target": "negotiation",
+        "cta_label": "Start Price Review",
+        "cta_target": "price_estimation",
     },
     "analysis_history": {
         "title": "Analysis History",
-        "subtitle": "Search and reopen analyses saved in this browser session",
+        "subtitle": "Search, sort, and reopen evaluations saved in this browser session",
         "breadcrumb": "CarWise / Analysis History",
         "group": "main",
         "icon": "▤",
@@ -48,7 +48,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "price_estimation": {
         "title": "Price Estimation",
-        "subtitle": "Estimated advertised price and its historical 90% range",
+        "subtitle": "Estimated advertised price and historical 90% prediction interval",
         "breadcrumb": "CarWise / Price Estimation",
         "group": "workflow",
         "stage": 1,
@@ -58,7 +58,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "market_patterns": {
         "title": "Market Insights",
-        "subtitle": "Listing patterns that may provide context for this vehicle",
+        "subtitle": "Observed listing co-occurrence patterns for market context",
         "breadcrumb": "CarWise / Market Insights",
         "group": "workflow",
         "stage": 2,
@@ -68,7 +68,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "similar_vehicles": {
         "title": "Similar Vehicle Analysis",
-        "subtitle": "Listings with confirmed details, shown separately from listings with unknown details",
+        "subtitle": "Confirmed comparable listings shown separately from incomplete matches",
         "breadcrumb": "CarWise / Similar Vehicles",
         "group": "workflow",
         "stage": 3,
@@ -78,7 +78,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "depreciation_forecast": {
         "title": "Future Value",
-        "subtitle": "Conditional advertised-price projections under stated age and mileage assumptions",
+        "subtitle": "Conditional advertised-price scenarios under explicit mileage and age assumptions",
         "breadcrumb": "CarWise / Future Value",
         "group": "workflow",
         "stage": 4,
@@ -88,7 +88,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "deal_intelligence": {
         "title": "Deal Assessment",
-        "subtitle": "Compare the asking price with available estimates and verified listings",
+        "subtitle": "Seller asking price evaluated against model and comparable evidence",
         "breadcrumb": "CarWise / Deal Assessment",
         "group": "workflow",
         "stage": 5,
@@ -98,7 +98,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "negotiation": {
         "title": "Negotiation Assistant",
-        "subtitle": "Explore offers using your budget and the evidence available for this vehicle",
+        "subtitle": "Prepare evidence-backed arguments and test offers against your limits",
         "breadcrumb": "CarWise / Negotiation Assistant",
         "group": "workflow",
         "stage": 6,
@@ -111,12 +111,11 @@ PAGES: dict[str, dict[str, Any]] = {
 
 def init_session_state() -> None:
     """Initialize live analysis and page state without loading mock analyses."""
-    # These defaults also support sessions that were already initialized by an
-    # earlier app version during Streamlit hot reload.
     st.session_state.setdefault("cw_live_analyses", {})
     st.session_state.setdefault("cw_active_live_analysis_id", None)
     st.session_state.setdefault("cw_live_submission_status", "idle")
     st.session_state.setdefault("cw_live_submission_error", None)
+    st.session_state.setdefault("cw_reference_images", {})
     if "cw_initialized" in st.session_state:
         return
 

@@ -16,10 +16,15 @@ def render_kpi_card(
     subtitle: str = "",
     badge: Optional[str] = None,
     accent: bool = False,
+    badge_tone: Optional[str] = None,
 ) -> None:
     """Render a clean SaaS metric card with optional status badge."""
     card_cls = "cw-card-accent" if accent else "cw-card"
-    badge_html = f'<div style="margin-top:0.45rem;">{render_badge_html(badge)}</div>' if badge else ""
+    badge_html = (
+        f'<div style="margin-top:0.4rem;">{render_badge_html(badge, tone=badge_tone)}</div>'
+        if badge
+        else ""
+    )
     sub_html = f'<div class="cw-kpi-sub">{html.escape(subtitle)}</div>' if subtitle else ""
     st.markdown(
         f"""
@@ -52,8 +57,8 @@ def render_info_card(title: str, body: str, muted: bool = False) -> None:
     st.markdown(
         f"""
         <div class="{cls}">
-            <div style="font-weight:600;color:#14263D;margin-bottom:0.35rem;font-size:0.96rem;">{html.escape(title)}</div>
-            <div style="color:#475569;font-size:0.9rem;line-height:1.5;">{html.escape(body)}</div>
+            <div style="font-weight:600;color:#14263D;margin-bottom:0.32rem;font-size:0.94rem;">{html.escape(title)}</div>
+            <div style="color:#475569;font-size:0.88rem;line-height:1.5;">{html.escape(body)}</div>
         </div>
         """,
         unsafe_allow_html=True,

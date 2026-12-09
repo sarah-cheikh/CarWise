@@ -108,6 +108,12 @@ class _FormStreamlit:
     def number_input(self, _label, **kwargs):
         return kwargs.get("value")
 
+    def text_input(self, _label, **kwargs):
+        key = kwargs.get("key")
+        if key in self.session_state:
+            return self.session_state[key]
+        return kwargs.get("value", "")
+
     def button(self, label, *_args, **_kwargs):
         return self.submit_analysis and label == "Analyze this vehicle"
 
@@ -123,6 +129,12 @@ class _FormStreamlit:
     def info(self, *_args, **_kwargs):
         return None
 
+    def caption(self, *_args, **_kwargs):
+        return None
+
+    def error(self, *_args, **_kwargs):
+        return None
+
 
 def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch):
     fake = _FormStreamlit()
@@ -130,7 +142,6 @@ def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch
     monkeypatch.setattr(new_analysis, "get_vehicle_catalog", lambda: {
         "bmw": ("3er",), "ford": ("fiesta", "focus"),
     })
-    monkeypatch.setattr(new_analysis, "render_live_banner", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(new_analysis, "render_section_header", lambda *_args, **_kwargs: None)
 
     new_analysis.render()
@@ -154,18 +165,16 @@ def test_ford_focus_submission_keeps_canonical_family_key(monkeypatch):
     monkeypatch.setattr(new_analysis, "get_vehicle_catalog", lambda: {
         "bmw": ("3er",), "ford": ("fiesta", "focus"),
     })
-    monkeypatch.setattr(new_analysis, "render_live_banner", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(new_analysis, "render_section_header", lambda *_args, **_kwargs: None)
     calls = []
-    monkeypatch.setattr(new_analysis, "submit_live_analysis", lambda payload, *, state: calls.append((payload, state)))
+    monkeypatch.setattr(new_analysis, "start_live_analysis_job", lambda payload, *, state: calls.append((payload, state)) or "job-1")
 
     new_analysis.render()
 
     assert len(calls) == 1
-    payload, state = calls[0]
+    payload, _state = calls[0]
     assert payload["make"] == "ford"
     assert payload["model"] == "focus"
     assert payload["model_display"] == "Focus"
     assert payload["currency"] == "EUR"
     assert payload["asking_price"] == 27_000
-    assert state["cw_current_page"] == "analysis_overview"
