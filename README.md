@@ -15,6 +15,18 @@ CarWise is a used-car **advertised-price** decision-support project. It combines
 
 Shared data audit and preprocessing are in `notebooks/data_preparation/`. Academic module notebooks are in `notebooks/modules/` (01–06). See [architecture](docs/architecture.md) and [implementation notes](docs/IMPLEMENTATION_NOTES.md).
 
+## M7 — Price Dynamics Research (Experimental)
+
+M7 is an exploratory research extension, not a seventh implemented CareWise application module.
+
+We investigated whether European used-car listing data could support the analysis of changes in advertised asking prices over time, including descriptive price-reduction analysis and potential future predictive modeling.
+
+The research examined the D3 KTHESAT dataset, whose available price-history fields do not provide reliable dated, repeated observations for individual listings. We also examined a small Karoto sample of 18 German Peugeot 208 listing histories containing 35 dated price events.
+
+The Karoto sample was small, selected from active listings, and outcome-stratified. It is therefore not representative of the wider market and cannot establish the general frequency of price reductions. The D3 dataset also lacks the longitudinal evidence required to establish when individual price changes occurred.
+
+Consequently, the available evidence is insufficient for reliable predictive modeling or broader market conclusions. M7 remains experimental and separate from CareWise's six implemented modules, M1–M6. Its results constitute feasibility research, not a validated price-dynamics model.
+
 ## Current data and evaluation boundaries
 
 The checkout uses D2 files under `data/`; D1 and D3 are not present. The target is asking price, not completed sale price. Processed D2 (`data/processed/d2_cleaned.parquet`) is the Module 1 pipeline source. Its 2,003,635 rows, 83 feed-error flags, and filtered seed-42 grouped split (1,402,648 / 300,241 / 300,663) reproduce the saved artifact. The separate raw file currently has 2,003,645 rows and 89 flags.
