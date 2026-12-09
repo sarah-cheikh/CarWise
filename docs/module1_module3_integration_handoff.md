@@ -55,7 +55,7 @@ The supported named strategies are `"domain"` (default), `"uniform"`, and `"nume
 | `fuel` or `fuel_std` | String | Standardized fuel category; known mismatches are excluded. | Required for a fully verified match. |
 | `transmission` or `transmission_std` | String | Standardized transmission category; known mismatches are excluded. | Required for a fully verified match. |
 | `body_type` or `body_type_std` | String | Standardized body category; known mismatches are excluded. | Required for a fully verified match. |
-| `seller_country` | String country code | Uppercased and used as a market-context ranking feature. | Optional. |
+| `seller_country` | ISO alpha-2 country code; the nine country names shown by the Streamlit form are converted to their corresponding codes by the shared cleaner. | Canonicalized and used as a market-context ranking feature. | Optional. |
 | `normalized_listing_group_id` | Same scalar type as pool group ID | May be present on the row, but pass the value explicitly as `exclude_group_id`. | Optional; required to exclude a known existing listing group. |
 
 The normalizer maps common fuel values to `plug_in_hybrid`, `hybrid`, `electric`, `diesel`, `petrol`, `lpg`, `cng`, `hydrogen`, `ethanol`, or `other`; transmissions to `semi_automatic`, `automatic`, `manual`, or `other`; and bodies to `suv_offroad`, `convertible`, `estate`, `sedan`, `coupe_sports`, `commercial_van`, `van_minibus`, `small_hatchback`, or `other`. The query accepts raw localized descriptions and runs them through this normalizer. `other` is unknown technical evidence, not a confirmed match. These labels are rule-based categories, not a vehicle-registry identity check.
@@ -184,13 +184,13 @@ combined = {
 }
 ```
 
-`point_prediction_eur` above is a proposed label for `exp(pred_log)`, which the repository's metrics interpret as a conditional-median EUR estimate under the log-error interpretation. The stored `smearing_factor` supports the separately interpreted mean-scale value `exp(pred_log) * smearing_factor`; the repository has no inference wrapper that chooses and names the application's canonical point estimate. Choose and label that policy explicitly. `predict_intervals` returns `(lo_log, hi_log, lo_eur, hi_eur)` from the calibrated `SplitConformalRegressor`.
+The serving API is `CarWiseService.evaluate_vehicle()`: it reports `exp(pred_log)` as `point_prediction_eur` with kind `conditional_median`, and obtains EUR interval endpoints from the saved conformal regressor using `exp(pred_log ± q_hat)`. The artifact's `smearing_factor` is used for a separate mean-scale metric in evaluation; it is not applied to the serving point estimate or interval. `predict_intervals` returns `(lo_log, hi_log, lo_eur, hi_eur)` from the calibrated `SplitConformalRegressor`.
 
 ### What exists for Module 1 serving
 
 The trained bundle `models/hgbr_primary.joblib` is a dictionary with keys `feature_builder`, `model`, `conformal`, and `smearing_factor`. `CarWiseFeatureBuilder.transform_user_input(...)` accepts a mapping, a sequence of mappings, or a DataFrame and returns a model-ready DataFrame. The primary builder uses numeric `vehicle_age`, `mileage_km`, `power_hp` and categorical `make_clean`, `model_clean`, `fuel_std`, `transmission_std`, `body_type_std`, `seller_country`, with native missing numeric values. `model.predict(X)` outputs log-price predictions; exponentiate for EUR. `conformal.predict_intervals(pred_log_array)` returns log and EUR lower/upper arrays.
 
-This is a verified low-level bundle interface, not a stable application API. There is no repository helper that loads the bundle, transforms one user query, predicts a point, computes the interval, and returns a typed response. The teammate should wrap those operations in the application layer and add integration tests there; this handoff does not implement that wrapper.
+`CarWiseService` is the current application-facing helper that loads the bundle, transforms a feature-only query, predicts the point and interval, and returns them with other module results. Streamlit obtains a cached service instance through `app.utils.backend.get_carwise_service()`.
 
 ## 7. Integration examples (hypothetical)
 

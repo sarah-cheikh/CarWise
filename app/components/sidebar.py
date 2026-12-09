@@ -63,9 +63,8 @@ def render_sidebar() -> None:
 
         nav_items = [
             ("dashboard", "◈  Dashboard", "nav_dashboard"),
-            ("new_analysis", "⊕  New Vehicle Analysis", "nav_new_analysis"),
-            ("analysis_history", "▤  My Analyses", "nav_my_analyses"),
-            ("market_patterns", "❖  Market Insights", "nav_market_insights"),
+            ("new_analysis", "⊕  New Analysis", "nav_new_analysis"),
+            ("analysis_history", "▤  Analysis History", "nav_my_analyses"),
         ]
 
         nav_origin = st.session_state.get("cw_nav_origin", "main")
@@ -83,7 +82,7 @@ def render_sidebar() -> None:
                 navigate_to(target_key)
 
         st.markdown(
-            '<div class="cw-sidebar-section-label">Analysis Workflow</div>',
+            '<div class="cw-sidebar-section-label">Vehicle Analysis</div>',
             unsafe_allow_html=True,
         )
 
@@ -96,13 +95,13 @@ def render_sidebar() -> None:
             verdict = str(summary.get("deal_status", "unavailable")).replace("_", " ").title()
             context_text = f"Asking: {asking_str} · {verdict}"
         else:
-            vehicle_title = "No live analysis selected"
-            context_text = "Run an analysis to view vehicle context."
+            vehicle_title = "No analysis selected"
+            context_text = "Analyze a vehicle to see its details here."
         st.markdown(
             f"""
             <div style="background:#203A56;border:1px solid #2C4A6B;border-radius:9px;padding:0.65rem 0.75rem;margin-bottom:0.55rem;">
                 <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;font-weight:600;">
-                    Active Vehicle
+                    Selected Vehicle
                 </div>
                 <div style="font-size:0.86rem;font-weight:600;color:#FFFFFF;margin-top:0.15rem;line-height:1.25;">
                     {html.escape(vehicle_title)}
@@ -127,11 +126,11 @@ def render_sidebar() -> None:
 
         workflow_items = [
             ("price_estimation", "01  Price Estimation", "wf_price"),
-            ("market_patterns", "02  Market Patterns", "wf_patterns"),
+            ("market_patterns", "02  Market Insights", "wf_patterns"),
             ("similar_vehicles", "03  Similar Vehicles", "wf_similar"),
-            ("depreciation_forecast", "04  Conditional Price Scenarios", "wf_depreciation"),
-            ("deal_intelligence", "05  Deal Intelligence", "wf_deal"),
-            ("negotiation", "06  Negotiation", "wf_negotiation"),
+            ("depreciation_forecast", "04  Future Value", "wf_depreciation"),
+            ("deal_intelligence", "05  Deal Assessment", "wf_deal"),
+            ("negotiation", "06  Negotiation Assistant", "wf_negotiation"),
         ]
 
         for target_key, label, btn_key in workflow_items:
@@ -150,8 +149,8 @@ def render_sidebar() -> None:
         st.markdown(
             """
             <div style="margin-top:1.4rem;padding-top:0.75rem;border-top:1px solid #2C4A6B;font-size:0.73rem;color:#94A3B8;line-height:1.4;">
-                Live results · Current browser session<br/>
-                <span style="color:#64748B;">History is not saved to a database</span>
+                Analysis is kept for this browser session<br/>
+                <span style="color:#64748B;">History is not saved to an account</span>
             </div>
             """,
             unsafe_allow_html=True,

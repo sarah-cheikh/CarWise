@@ -52,6 +52,21 @@ MAKE_ALIASES: dict[str, str] = {
     "lynk&co": "lynk & co",
 }
 
+# Streamlit presents readable country names, while the trained model and processed
+# listing data use ISO 3166-1 alpha-2 codes. Keep the conversion in the shared
+# cleaning pipeline so UI and direct service inputs receive identical treatment.
+COUNTRY_NAME_TO_CODE: dict[str, str] = {
+    "germany": "DE",
+    "france": "FR",
+    "netherlands": "NL",
+    "belgium": "BE",
+    "austria": "AT",
+    "italy": "IT",
+    "spain": "ES",
+    "poland": "PL",
+    "switzerland": "CH",
+}
+
 # Rules follow Notebook 02's ordered first-match design, extended with accent folding
 # and verified multilingual labels from the Notebook 03 semantic audit.
 FUEL_RULES: tuple[tuple[str, str], ...] = (
@@ -283,7 +298,13 @@ def standardize_categories(df: pd.DataFrame) -> pd.DataFrame:
 
     if "seller_country" in out.columns:
         sc = _clean_text_series(out["seller_country"])
-        out["seller_country"] = sc.str.upper()
+        out["seller_country"] = sc.map(
+            lambda value: (
+                COUNTRY_NAME_TO_CODE.get(str(value).casefold(), str(value).upper())
+                if pd.notna(value)
+                else pd.NA
+            )
+        ).astype("string")
 
     if "drive_type" in out.columns:
         out["drive_type"] = _clean_text_series(out["drive_type"])

@@ -1,4 +1,4 @@
-"""Status badges, deal verdict pills, and demo-mode notices."""
+"""Status badges and plain-language analysis notices."""
 
 from __future__ import annotations
 
@@ -48,9 +48,9 @@ def render_demo_banner(custom_text: str | None = None) -> None:
 
 
 def render_live_banner(custom_text: str) -> None:
-    """Display a clearly labeled live-backend indicator using the shared banner style."""
+    """Display a concise note about the selected vehicle analysis."""
     text = html.escape(custom_text)
     st.markdown(
-        f'<div class="cw-demo-banner"><strong>Live Backend:</strong> {text}</div>',
+        f'<div class="cw-demo-banner"><strong>For this vehicle:</strong> {text}</div>',
         unsafe_allow_html=True,
     )

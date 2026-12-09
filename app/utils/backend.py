@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, MutableMapping
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timezone
 import logging
 import math
+from threading import Lock
 from typing import Any
 from uuid import uuid4
 
@@ -33,6 +35,55 @@ def get_carwise_service() -> CarWiseService:
             "CarWise could not load its model and similarity data. Confirm that the "
             "saved model and similarity_pool.parquet are present and readable, then restart the app."
         ) from exc
+
+
+class _AnalysisJobManager:
+    """Run at most one heavy analysis at a time and retain results until polled."""
+
+    def __init__(self) -> None:
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="carwise-analysis")
+        self.lock = Lock()
+        self.futures: dict[str, Future[dict[str, Any]]] = {}
+
+    def submit(self, job_id: str, prepared: Mapping[str, Any]) -> None:
+        with self.lock:
+            if job_id in self.futures:
+                raise RuntimeError("This vehicle analysis has already been submitted.")
+            if len(self.futures) >= 3:
+                raise RuntimeError("CarWise is processing other analyses. Please wait and try again.")
+            self.futures[job_id] = self.executor.submit(_run_analysis_job, dict(prepared))
+
+    def get(self, job_id: str) -> Future[dict[str, Any]] | None:
+        with self.lock:
+            return self.futures.get(job_id)
+
+    def discard(self, job_id: str) -> None:
+        with self.lock:
+            self.futures.pop(job_id, None)
+
+
+@st.cache_resource(show_spinner=False)
+def _get_analysis_job_manager() -> _AnalysisJobManager:
+    """Share one bounded worker across Streamlit sessions in this process."""
+    return _AnalysisJobManager()
+
+
+def _run_analysis_job(prepared: Mapping[str, Any]) -> dict[str, Any]:
+    """Call the existing cached service off the Streamlit script thread."""
+    service = get_carwise_service()
+    result = service.evaluate_vehicle(
+        prepared["vehicle_features"],
+        seller_asking_price_eur=prepared["seller_asking_price_eur"],
+    )
+    if not isinstance(result, Mapping):
+        raise TypeError("The analysis service returned an invalid result.")
+    stored = dict(result)
+    comparative = stored.get("comparative_result")
+    if isinstance(comparative, Mapping) and "similarity_result" in comparative:
+        comparative = dict(comparative)
+        comparative.pop("similarity_result", None)
+        stored["comparative_result"] = comparative
+    return stored
 
 
 def _optional_text(value: Any) -> str | None:
@@ -99,7 +150,8 @@ def prepare_vehicle_submission(ui_input: Mapping[str, Any]) -> dict[str, Any]:
 
     display_vehicle = {
         "make": make,
-        "model": model,
+        "model": _optional_text(ui_input.get("model_display")) or model,
+        "model_family_key": model,
         "year": reg_year,
         "mileage_km": mileage,
         "fuel": _optional_text(ui_input.get("fuel")),
@@ -177,6 +229,99 @@ def submit_live_analysis(
         LOGGER.exception("Vehicle analysis submission failed")
         mark_analysis_submission_failed(state, str(exc))
         raise
+
+
+def start_live_analysis_job(
+    ui_input: Mapping[str, Any],
+    *,
+    state: MutableMapping[str, Any],
+) -> str:
+    """Queue one real analysis while returning control to Streamlit immediately."""
+    if state.get("cw_live_submission_status") == "running":
+        raise RuntimeError("A vehicle analysis is already running for this session.")
+    prepared = prepare_vehicle_submission(ui_input)
+    job_id = f"live_{uuid4().hex}"
+    created_at = datetime.now(timezone.utc).isoformat()
+    _get_analysis_job_manager().submit(job_id, prepared)
+    state.setdefault("cw_live_analyses", {})
+    state["cw_active_live_analysis_id"] = None
+    state["cw_live_pending_analysis"] = {
+        "id": job_id,
+        "created_at": created_at,
+        **prepared,
+    }
+    state["cw_live_submission_status"] = "running"
+    state["cw_live_submission_error"] = None
+    return job_id
+
+
+def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
+    """Commit a finished job to this session, without exposing partial results."""
+    pending = state.get("cw_live_pending_analysis")
+    if not isinstance(pending, Mapping):
+        return False
+    job_id = str(pending.get("id", ""))
+    manager = _get_analysis_job_manager()
+    future = manager.get(job_id)
+    if future is None:
+        mark_analysis_submission_failed(state, "The analysis job is no longer available. Please submit it again.")
+        state["cw_live_pending_analysis"] = None
+        return True
+    if not future.done():
+        return False
+
+    try:
+        backend_result = future.result()
+    except Exception as exc:
+        LOGGER.exception("Background vehicle analysis failed")
+        mark_analysis_submission_failed(state, str(exc))
+        state["cw_live_pending_analysis"] = None
+        manager.discard(job_id)
+        return True
+
+    # Refuse to attach a completed result if the session has moved to another job.
+    current_pending = state.get("cw_live_pending_analysis")
+    if not isinstance(current_pending, Mapping) or current_pending.get("id") != job_id:
+        manager.discard(job_id)
+        return False
+    record = {
+        "id": job_id,
+        "created_at": pending["created_at"],
+        "original_inputs": pending["original_inputs"],
+        "vehicle_features": pending["vehicle_features"],
+        "display_vehicle": pending["display_vehicle"],
+        "seller_asking_price_eur": pending["seller_asking_price_eur"],
+        "backend_result": backend_result,
+        "source": "live_backend",
+    }
+    state.setdefault("cw_live_analyses", {})[job_id] = record
+    state["cw_active_live_analysis_id"] = job_id
+    state["cw_live_submission_status"] = "succeeded"
+    state["cw_live_submission_error"] = None
+    state["cw_live_pending_analysis"] = None
+    manager.discard(job_id)
+    return True
+
+
+@st.fragment(run_every="1s")
+def _render_running_analysis_status() -> None:
+    """Poll in a fragment so navigation controls remain interactive."""
+    if poll_live_analysis_job(st.session_state):
+        st.rerun()
+    else:
+        st.info("Analysis is running. You can use the navigation buttons while CarWise works.")
+
+
+def render_analysis_job_status() -> None:
+    """Show persistent running, completed, or failed status for the current session."""
+    status = st.session_state.get("cw_live_submission_status", "idle")
+    if status == "running":
+        _render_running_analysis_status()
+    elif status == "succeeded":
+        st.success("Analysis complete. Results are available in the workflow pages.")
+    elif status == "failed":
+        error = st.session_state.get("cw_live_submission_error")
+        st.error(f"Analysis failed. {error}" if error else "Analysis failed. Please review the vehicle details and try again.")
 
 
 def get_active_live_analysis(state: Mapping[str, Any]) -> dict[str, Any] | None:

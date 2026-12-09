@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import re
 from typing import Any, Callable
 
 import pandas as pd
@@ -80,18 +81,18 @@ def render_analyses_action_table(
 
 
 def render_association_rules_table(rules: list[dict[str, Any]]) -> None:
-    """Render only the rule fields returned by MarketPatternsService."""
+    """Show plain-language listing patterns using the returned evidence only."""
     if not rules:
-        st.info("No association rules match the selected filter thresholds.")
+        st.info("No listing patterns are available for this selection.")
         return
 
     rows = []
     for index, rule in enumerate(rules, start=1):
         antecedents = rule.get("antecedents", rule.get("antecedent", ()))
         if isinstance(antecedents, (list, tuple)):
-            antecedent_text = " AND ".join(str(value) for value in antecedents)
+            antecedent_text = ", ".join(_plain_market_value(value) for value in antecedents)
         else:
-            antecedent_text = str(antecedents)
+            antecedent_text = _plain_market_value(antecedents)
         try:
             support = float(rule["support"])
             confidence = float(rule["confidence"])
@@ -99,16 +100,36 @@ def render_association_rules_table(rules: list[dict[str, Any]]) -> None:
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
         rows.append({
-            "Matched rule": f"Pattern {index}",
-            "Antecedent (If observed)": antecedent_text,
-            "Consequent (Co-occurs with)": rule.get("consequent", "Unavailable"),
-            "Support": f"{support * 100:.1f}%",
-            "Confidence": f"{confidence * 100:.0f}%",
-            "Lift": round(lift, 2),
-            "Scope": rule.get("metric_scope", "Unavailable"),
+            "When listings include": antecedent_text,
+            "They also often include": _plain_market_value(rule.get("consequent", "Unavailable")),
+            "Share of all listings": f"{support * 100:.1f}%",
+            "Share with these details": f"{confidence * 100:.0f}%",
+            "Compared with typical listings": f"{lift:.2f}× as often",
+            "Listing group": rule.get("metric_scope", "Unavailable"),
         })
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True, hide_index=True)
+
+
+def _plain_market_value(value: Any) -> str:
+    """Translate canonical pattern tokens into readable listing details."""
+    if isinstance(value, (list, tuple, set)):
+        return ", ".join(_plain_market_value(item) for item in value)
+    text = str(value or "Unavailable").replace("_", " ").strip()
+    labels = {
+        "fuel std": "Fuel",
+        "transmission std": "Transmission",
+        "body type std": "Body type",
+        "seller country": "Seller country",
+        "make clean": "Make",
+        "model clean": "Model family",
+        "price band": "Price range",
+        "reg year": "Registration year",
+    }
+    for source, target in labels.items():
+        text = re.sub(rf"\b{re.escape(source)}\s*=", f"{target}: ", text, flags=re.IGNORECASE)
+    text = text.replace("=", ": ").strip()
+    return text[:1].upper() + text[1:]
 
 
 def render_comparables_table(listings: list[dict[str, Any]], currency: str = "EUR") -> None:

@@ -257,6 +257,13 @@ def test_feature_builder_leakage_ablation_drive_type_and_user_input_parity() -> 
     assert X_user.loc[0, "seller_country"] == "DE"
     assert pd.notna(X_user.loc[0, "power_hp"])
 
+    # The UI supplies a readable country name, while direct callers commonly use
+    # the ISO code. Both representations must yield the same model feature row.
+    X_user_country_name = builder_prod.transform_user_input(
+        {**user_dict, "seller_country": "Germany"}
+    )
+    assert X_user_country_name.equals(X_user)
+
 
 def test_schema_validation_contracts() -> None:
     df_raw = _make_synthetic_d2(4)[list(RAW_D2_COLUMNS)]

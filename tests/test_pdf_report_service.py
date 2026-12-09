@@ -136,11 +136,12 @@ def test_all_three_reports_are_readable_and_use_existing_results(carwise_inputs)
     buyer_text = _read_pdf(buyer)
     negotiation_text = _read_pdf(negotiation)
     assert "1. Price Estimation" in full_text
-    assert "2. Market Pattern Discovery" in full_text
-    assert "3. Similar Vehicle Analysis" in full_text
-    assert "4. Depreciation Forecasting" in full_text
-    assert "5. Deal Intelligence" in full_text
-    assert "6. Negotiation Intelligence" in full_text
+    assert "2. Market Insights" in full_text
+    assert "3. Similar Vehicles" in full_text
+    assert "4. Future Value" in full_text
+    assert "5. Deal Assessment" in full_text
+    assert "6. Negotiation Assistant" in full_text
+    assert "Module 1" not in full_text and "Module 6" not in full_text
     assert "1st–99th percentile" in full_text
     assert "28,000 EUR" in full_text
     assert "25,500 EUR" in full_text
@@ -156,7 +157,7 @@ def test_buyer_report_preserves_conflicting_evidence_and_seller_ask_label(carwis
     assert "28,000 EUR" in text
     assert "Estimated advertised market price" in text
     assert "25,500 EUR" in text
-    assert "module1_module3_conflicting_signals" in text
+    assert "different price signals" in text.lower()
     assert "references disagree" in text.lower()
 
 

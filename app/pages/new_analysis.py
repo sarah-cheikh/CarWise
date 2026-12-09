@@ -2,73 +2,118 @@
 
 from __future__ import annotations
 
+import logging
+import re
+
 import streamlit as st
 
 from app.components.metric_cards import render_section_header
 from app.components.status_badges import render_live_banner
 from app.data.mock_data import FORM_OPTIONS
-from app.utils.backend import mark_analysis_submission_failed, submit_live_analysis
+from app.utils.backend import mark_analysis_submission_failed, start_live_analysis_job
 from app.utils.navigation import navigate_to
+from app.utils.vehicle_catalog import display_make, display_model, get_vehicle_catalog, model_families_for_make
+
+LOGGER = logging.getLogger(__name__)
+
+
+def _reset_model_selection() -> None:
+    """Clear the dependent model-family choice when the make changes."""
+    st.session_state["form_model"] = None
+
+
+def _optional_integer_text(key: str, prefill_value: object, minimum: int) -> str:
+    """Seed editable text fields while clearing legacy zero sentinels."""
+    value = st.session_state.get(key, prefill_value)
+    legacy_numeric_zero = not isinstance(value, str) and value == 0
+    if value is None or (minimum > 0 and legacy_numeric_zero):
+        value = ""
+    elif isinstance(value, float) and value.is_integer():
+        value = str(int(value))
+    elif not isinstance(value, str):
+        value = str(value)
+    if key not in st.session_state or not isinstance(st.session_state.get(key), str):
+        st.session_state[key] = value
+    return st.session_state[key]
+
+
+def _parse_optional_integer(
+    value: object,
+    label: str,
+    minimum: int,
+    maximum: int,
+    errors: list[str],
+) -> int | None:
+    """Validate optional integer fields that are deliberately kept editable."""
+    text = "" if value is None else str(value).strip()
+    if not text:
+        return None
+    if not re.fullmatch(r"[+-]?\d+", text):
+        errors.append(f"{label} must be a whole number.")
+        return None
+    number = int(text)
+    if not minimum <= number <= maximum:
+        errors.append(f"{label} must be between {minimum} and {maximum}.")
+        return None
+    return number
 
 
 def render() -> None:
     """Render the New Vehicle Analysis input form."""
     render_live_banner(
-        "This workflow calls the saved CarWise model and comparable-listing backend. "
-        "The selected live result is shared across the workflow; unsupported evidence remains unavailable."
+        "Enter the listing details to review its estimated advertised price and available market evidence. "
+        "The seller's asking price is assessed separately from vehicle specifications."
     )
 
     prefill = st.session_state.get("cw_form_prefill", {})
 
-    top_l, top_r = st.columns([3.2, 1.2], vertical_alignment="center")
-    with top_l:
-        render_section_header(
-            "Vehicle Specification & Listing Details",
-            "Required fields are marked with *. Technical & history fields may be left blank if unknown.",
-        )
-    with top_r:
-        if st.button("Load Sample Listing", key="load_sample_btn", type="secondary", use_container_width=True):
-            st.session_state["cw_form_prefill"] = {
-                "make": "BMW",
-                "model": "320d Touring",
-                "year": 2022,
-                "mileage_km": 54200,
-                "fuel": "Diesel",
-                "transmission": "Automatic",
-                "power_hp": 190,
-                "displacement_cc": 1995,
-                "body_type": "Estate / Wagon",
-                "drivetrain": "RWD",
-                "doors": 5,
-                "seats": 5,
-                "previous_owners": 1,
-                "accident_history": "No accidents reported",
-                "service_history": "Full authorized service history",
-                "country": "Germany",
-                "asking_price": 27000,
-                "currency": "EUR",
-            }
-            st.rerun()
+    render_section_header(
+        "Vehicle details and listing price",
+        "Required fields are marked with *. Leave optional details blank when they are not known.",
+    )
 
-    # Dynamic make selection outside form so model suggestions stay helpful, plus free-text override
+    try:
+        catalog = get_vehicle_catalog()
+    except Exception:
+        LOGGER.exception("Could not load make/model choices from the similarity pool")
+        st.error("Vehicle choices are temporarily unavailable. Please try again later.")
+        return
+
+    # The catalog contains only canonical make/model families observed in the pool.
     with st.container(border=True):
         st.markdown("#### 1. Vehicle Identity")
         c1, c2, c3 = st.columns([1.2, 1.4, 1.0])
-        makes = FORM_OPTIONS["makes"]
-        default_make = prefill.get("make", makes[0])
-        make_idx = makes.index(default_make) if default_make in makes else 0
+        makes = list(catalog)
+        if not makes:
+            st.info("No vehicle families are currently available in the listing data.")
+            return
+        requested_make = str(st.session_state.get("form_make", prefill.get("make", ""))).strip().casefold()
+        default_make = next((value for value in makes if value.casefold() == requested_make), makes[0])
+        make_idx = makes.index(default_make)
+        if st.session_state.get("form_make") not in makes:
+            st.session_state["form_make"] = default_make
         with c1:
-            make = st.selectbox("Make *", options=makes, index=make_idx, key="form_make")
-        model_suggestions = FORM_OPTIONS["models_by_make"].get(make, [])
-        default_model = prefill.get("model") or (model_suggestions[0] if model_suggestions else "")
+            make = st.selectbox("Make *", options=makes, index=make_idx, format_func=display_make, key="form_make", on_change=_reset_model_selection)
+        model_families = list(model_families_for_make(catalog, make))
+        model_options = [None, *model_families]
+        requested_model = str(prefill.get("model", "")).strip().casefold()
+        default_model = next((value for value in model_families if value.casefold() == requested_model), None)
+        current_model = st.session_state.get("form_model")
+        if current_model not in model_options:
+            st.session_state["form_model"] = default_model
+        model_idx = model_options.index(default_model) if default_model in model_options else 0
         with c2:
-            model = st.text_input(
-                "Model *",
-                value=default_model,
-                placeholder="e.g., 320d Touring, Golf 1.5 eTSI",
-                help="Enter the exact model or variant name.",
+            model = st.selectbox(
+                "Model family *",
+                options=model_options,
+                index=model_idx,
+                format_func=lambda value: "Choose a model family" if value is None else display_model(value),
+                disabled=not model_families,
+                help="Choose a family from the listing data. Trim names are not used as model families.",
                 key="form_model",
             )
+            if not model_families:
+                st.info("No model families are available for this make in the listing data.")
         with c3:
             reg_year = st.number_input(
                 "Registration year *",
@@ -110,27 +155,22 @@ def render() -> None:
                 key="form_transmission",
             )
 
-        t4, t5, t6, t7 = st.columns(4)
+        t4, t5 = st.columns(2)
         with t4:
-            power_hp = st.number_input(
+            _optional_integer_text("form_power", prefill.get("power_hp"), 30)
+            power_hp_text = st.text_input(
                 "Power (hp)",
-                min_value=30,
-                max_value=1500,
-                value=prefill.get("power_hp", None),
-                step=5,
                 placeholder="Optional",
                 key="form_power",
             )
         with t5:
-            displacement_cc = st.number_input(
-                "Engine displacement (cc)",
-                min_value=600,
-                max_value=8000,
-                value=prefill.get("displacement_cc", None),
-                step=50,
+            _optional_integer_text("form_disp", prefill.get("displacement_cc"), 600)
+            displacement_cc_text = st.text_input(
+                "Engine capacity (cc)",
                 placeholder="Optional",
                 key="form_disp",
             )
+        t6, t7 = st.columns(2)
         with t6:
             bodies = FORM_OPTIONS["body_types"]
             body_default = prefill.get("body_type", bodies[0])
@@ -151,35 +191,26 @@ def render() -> None:
             )
 
     with st.container(border=True):
-        st.markdown("#### 3. Additional Information")
+        render_section_header("3. Listing and ownership details", "History details are saved for this analysis but do not change the estimated price.")
         a1, a2, a3 = st.columns(3)
         with a1:
-            doors = st.number_input(
+            _optional_integer_text("form_doors", prefill.get("doors"), 2)
+            doors_text = st.text_input(
                 "Doors",
-                min_value=2,
-                max_value=6,
-                value=prefill.get("doors", None),
-                step=1,
                 placeholder="Optional",
                 key="form_doors",
             )
         with a2:
-            seats = st.number_input(
+            _optional_integer_text("form_seats", prefill.get("seats"), 2)
+            seats_text = st.text_input(
                 "Seats",
-                min_value=2,
-                max_value=9,
-                value=prefill.get("seats", None),
-                step=1,
                 placeholder="Optional",
                 key="form_seats",
             )
         with a3:
-            previous_owners = st.number_input(
+            _optional_integer_text("form_owners", prefill.get("previous_owners"), 0)
+            previous_owners_text = st.text_input(
                 "Previous owners",
-                min_value=0,
-                max_value=15,
-                value=prefill.get("previous_owners", None),
-                step=1,
                 placeholder="Optional",
                 key="form_owners",
             )
@@ -221,7 +252,7 @@ def render() -> None:
                 4. Listing Details (Separated from Vehicle Features)
             </div>
             <div style="font-size:0.84rem;color:#718096;">
-                Asking price is evaluated against market evidence—never used as a vehicle specification input.
+                The asking price is compared with available price evidence.
             </div>
         </div>
         """,
@@ -252,7 +283,14 @@ def render() -> None:
 
     btn_submit, btn_clear, _ = st.columns([1.6, 1.1, 2.3])
     with btn_submit:
-        submit_clicked = st.button("Analyze this vehicle", key="submit_vehicle_btn", type="primary", use_container_width=True)
+        analyzing = st.session_state.get("cw_live_submission_status") == "running"
+        submit_clicked = st.button(
+            "Analyzing…" if analyzing else "Analyze this vehicle",
+            key="submit_vehicle_btn",
+            type="primary",
+            use_container_width=True,
+            disabled=analyzing,
+        )
     with btn_clear:
         if st.button("Cancel", key="cancel_form_btn", type="secondary", use_container_width=True):
             navigate_to("dashboard")
@@ -260,12 +298,18 @@ def render() -> None:
     if submit_clicked:
         # A new attempt invalidates the active live result immediately. Prior
         # analyses remain in the session history, but cannot appear as this result.
-        mark_analysis_submission_failed(st.session_state, "A new analysis has not completed yet.")
+        st.session_state["cw_active_live_analysis_id"] = None
+        st.session_state["cw_live_submission_error"] = None
         errors: list[str] = []
+        power_hp = _parse_optional_integer(power_hp_text, "Power", 30, 1500, errors)
+        displacement_cc = _parse_optional_integer(displacement_cc_text, "Engine capacity", 600, 8000, errors)
+        doors = _parse_optional_integer(doors_text, "Doors", 2, 6, errors)
+        seats = _parse_optional_integer(seats_text, "Seats", 2, 9, errors)
+        previous_owners = _parse_optional_integer(previous_owners_text, "Previous owners", 0, 15, errors)
         if not make or not str(make).strip():
             errors.append("Please select a vehicle make.")
-        if not model or not model.strip():
-            errors.append("Please enter a vehicle model.")
+        if not model:
+            errors.append("Please select a model family for this make.")
         if mileage_km is None or mileage_km < 0:
             errors.append("Please provide a valid non-negative mileage.")
         if reg_year is None or int(reg_year) <= 0:
@@ -273,7 +317,7 @@ def render() -> None:
         if asking_price is None or asking_price <= 0:
             errors.append("Please enter a seller asking price greater than 0.")
         if currency != "EUR":
-            errors.append("The integrated analysis currently supports EUR only.")
+            errors.append("This analysis currently accepts EUR only.")
 
         if errors:
             mark_analysis_submission_failed(st.session_state, " ".join(errors))
@@ -283,7 +327,8 @@ def render() -> None:
 
         payload = {
             "make": make,
-            "model": model.strip(),
+            "model": model,
+            "model_display": display_model(model),
             "year": int(reg_year),
             "mileage_km": int(mileage_km),
             "fuel": fuel,
@@ -302,12 +347,9 @@ def render() -> None:
             "currency": currency,
         }
         try:
-            with st.spinner("Loading CarWise and analyzing this vehicle…"):
-                submit_live_analysis(payload, state=st.session_state)
+            start_live_analysis_job(payload, state=st.session_state)
         except Exception as exc:
-            st.error(f"Vehicle analysis failed. No new result was saved. {exc}")
+            mark_analysis_submission_failed(st.session_state, str(exc))
+            st.error(f"This vehicle could not be analyzed. {exc}")
             return
-
-        st.session_state["cw_nav_origin"] = "workflow"
-        st.session_state["cw_current_page"] = "analysis_overview"
         st.rerun()

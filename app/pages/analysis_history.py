@@ -1,4 +1,4 @@
-"""Session-only history for successful live backend analyses."""
+"""History of completed vehicle analyses in this browser session."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from app.utils.navigation import navigate_to, open_analysis
 
 def render() -> None:
     records = get_live_analyses(st.session_state)
-    render_live_banner("History contains only successful analyses stored in this browser session.")
+    render_live_banner("History is kept in this browser session and is not saved to an account.")
     with st.container(border=True):
         c1, c2, c3 = st.columns([1.8, 1.2, 1.0], vertical_alignment="bottom")
         with c1:
@@ -41,15 +41,15 @@ def render() -> None:
     with k1:
         render_kpi_card("Matching Analyses", str(len(filtered)), f"Out of {len(records)} session analyses")
     with k2:
-        render_kpi_card("Under Asking Reference", str(sum(summarize_live_analysis(r)["deal_status"] == "underpriced" for r in filtered)), "Backend deal status only")
+        render_kpi_card("Favorable price assessments", str(sum(summarize_live_analysis(r)["deal_status"] == "underpriced" for r in filtered)), "Assessment label based on available references")
     with k3:
         render_kpi_card("Session Storage", "Temporary", "Not saved to a database")
     with st.container(border=True):
-        render_section_header("Successful Vehicle Analyses", "Open a live result across the analysis workflow.")
+        render_section_header("Completed vehicle analyses", "Open any saved analysis to review its results.")
         if filtered:
             render_analyses_action_table(filtered, on_open=lambda aid: open_analysis(aid, "analysis_overview"), key_prefix="live_history")
         else:
-            st.info("No completed live analyses match this search. Run a new analysis to populate this list.")
+            st.info("No completed analyses match this search. Start a new analysis to add one.")
 
 
 def _status(record: dict) -> str:

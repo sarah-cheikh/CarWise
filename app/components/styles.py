@@ -133,6 +133,14 @@ def inject_global_styles() -> None:
             background-color: #F0FDFA;
         }
 
+        .main div.stButton > button {
+            min-height: 2.65rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .main div.stButton > button:hover {
+            box-shadow: 0 2px 7px rgba(20, 38, 61, 0.09);
+        }
+
         /* Surface cards */
         .cw-card {
             background-color: var(--cw-white);
@@ -256,6 +264,21 @@ def inject_global_styles() -> None:
             background-color: var(--cw-white);
             border-color: var(--cw-border);
             border-radius: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .main .block-container {
+                padding: 1rem 0.85rem 2rem 0.85rem;
+            }
+            /* Leave Streamlit's own responsive column sizing intact. Custom
+               flex wrapping here misaligned controls and their click targets. */
+            .cw-hero {
+                padding: 1.25rem 1.1rem;
+            }
+            .cw-kpi-value {
+                font-size: 1.4rem;
+                overflow-wrap: anywhere;
+            }
         }
         </style>
         """,

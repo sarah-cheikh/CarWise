@@ -82,8 +82,38 @@ def _display(value: Any) -> str:
         values = list(value)
         if isinstance(value, set):
             values.sort(key=str)
+        values = [_reader_text(item) if isinstance(item, str) else item for item in values]
         return json.dumps(values, ensure_ascii=False, default=str, allow_nan=False)
+    if isinstance(value, str):
+        return _reader_text(value)
     return str(value)
+
+
+def _reader_text(value: str) -> str:
+    """Translate internal evidence keys when they appear in report content."""
+    replacements = {
+        "module1_module3_conflicting_signals": "The estimate and confirmed listings give different price signals",
+        "module1_prediction_interval": "estimated price range",
+        "module3_verified_comparables": "confirmed similar listings",
+        "module3_price_reference_ineligible": "not enough confirmed listings with valid prices",
+        "module1": "estimated price",
+        "module2": "market insights",
+        "module3": "similar listings",
+        "module4": "future value",
+        "module5": "deal assessment",
+        "module6": "negotiation guidance",
+        "fuel_std=": "Fuel: ",
+        "transmission_std=": "Transmission: ",
+        "body_type_std=": "Body type: ",
+        "seller_country=": "Seller country: ",
+        "price_band=": "Price range: ",
+    }
+    text = value
+    for source, target in replacements.items():
+        text = text.replace(source, target)
+    if text == value:
+        return value
+    return text.replace("_", " ")
 
 
 def _amount(value: Any, currency: str = "EUR") -> str:
@@ -96,6 +126,13 @@ def _amount(value: Any, currency: str = "EUR") -> str:
     if not math.isfinite(number):
         return "Not available"
     return f"{number:,.2f} {currency}" if not number.is_integer() else f"{number:,.0f} {currency}"
+
+
+def _is_number(value: Any) -> bool:
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
+        return False
 
 
 def _safe_url(value: Any) -> str | None:
@@ -132,7 +169,7 @@ class PDFReportService:
         image_result: Mapping[str, Any] | None = None,
         output_path: str | Path | None = None,
     ) -> bytes:
-        """Create a comprehensive report for Modules 1–6 (Module 6 is optional)."""
+        """Create a comprehensive report from available analysis and negotiation results."""
         analysis, vehicle = self._validate_inputs(analysis_snapshot, vehicle_features)
         session = _mapping(negotiation_session)
         story = self._start_report("Full CarWise Analysis Report", analysis, vehicle, image_result)
@@ -351,7 +388,7 @@ class PDFReportService:
             self._paragraph(story, "Representative model image unavailable; no image has been assumed.", "Small")
 
     def _add_seller_price(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "Seller asking price and Module 1 estimate")
+        self._section(story, "Seller asking price and estimated price")
         regression = _mapping(analysis.get("regression_result"))
         deal = _mapping(analysis.get("deal_intelligence_result"))
         ask = analysis.get("seller_asking_price_eur", deal.get("seller_asking_price_eur", _MISSING))
@@ -359,8 +396,7 @@ class PDFReportService:
         pairs = [
             ("Seller advertised asking price", _amount(ask)),
             ("Estimated advertised market price", _amount(regression.get("point_prediction_eur", _MISSING))),
-            ("Prediction type", regression.get("point_prediction_kind", _MISSING)),
-            ("90% prediction interval", self._interval(interval)),
+            ("Estimated price range (90% historical coverage)", self._interval(interval)),
         ]
         self._add_pairs(story, pairs)
 
@@ -368,7 +404,7 @@ class PDFReportService:
     def _interval(interval: Mapping[str, Any]) -> str:
         lower, upper = interval.get("lower", _MISSING), interval.get("upper", _MISSING)
         if lower is _MISSING or upper is _MISSING or _is_missing(lower) or _is_missing(upper):
-            return "Not available in Module 1 result"
+            return "Not available"
         return f"{_amount(lower)} - {_amount(upper)}"
 
     def _add_module1(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
@@ -379,24 +415,23 @@ class PDFReportService:
             return
         interval = _mapping(result.get("prediction_interval_90_eur"))
         self._add_pairs(story, [
-            ("Point prediction (advertised price)", _amount(result.get("point_prediction_eur", _MISSING))),
-            ("Prediction kind", result.get("point_prediction_kind", _MISSING)),
-            ("90% interval", self._interval(interval)),
+            ("Estimated advertised price", _amount(result.get("point_prediction_eur", _MISSING))),
+            ("Estimated price range", self._interval(interval)),
         ])
         self._paragraph(story, "An estimate of advertised listing prices is not a completed-sale price or a guarantee of value.", "Small")
 
     def _add_module2(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "2. Market Pattern Discovery")
+        self._section(story, "2. Market Insights")
         result = _mapping(analysis.get("market_patterns_result"))
         if not result:
             self._missing(story)
             return
-        self._add_pairs(story, [("Retrieval status", result.get("status", _MISSING))])
+        self._add_pairs(story, [("Availability", result.get("status", _MISSING))])
         groups = (
-            ("Global price patterns", "global_price_patterns"),
-            ("Within-brand price patterns", "within_brand_price_patterns"),
-            ("Global non-price patterns", "global_non_price_patterns"),
-            ("Within-brand non-price patterns", "within_brand_non_price_patterns"),
+            ("Price patterns across listings", "global_price_patterns"),
+            ("Price patterns for this make", "within_brand_price_patterns"),
+            ("Details often listed together", "global_non_price_patterns"),
+            ("Details often listed together for this make", "within_brand_non_price_patterns"),
         )
         any_patterns = False
         for heading, key in groups:
@@ -405,15 +440,15 @@ class PDFReportService:
                 continue
             any_patterns = True
             self._subsection(story, heading)
-            rows = [["Antecedents", "Co-occurs with", "Support", "Confidence", "Lift", "Scope"]]
+            rows = [["When listings include", "They also often include", "Share of listings", "Share with these details", "Compared with average", "Listing group"]]
             for item in patterns:
                 row = _mapping(item)
                 rows.append([
                     _display(row.get("antecedents", row.get("antecedents_str", "Not available"))),
                     _display(row.get("consequent", row.get("consequent_str", "Not available"))),
-                    _display(row.get("support", "Not available")),
-                    _display(row.get("confidence", "Not available")),
-                    _display(row.get("lift", "Not available")),
+                    f"{float(row['support']) * 100:.1f}%" if _is_number(row.get("support")) else "Not available",
+                    f"{float(row['confidence']) * 100:.0f}%" if _is_number(row.get("confidence")) else "Not available",
+                    f"{float(row['lift']):.2f}× as often" if _is_number(row.get("lift")) else "Not available",
                     _display(row.get("metric_scope", row.get("scope", "Not available"))),
                 ])
             self._table(story, rows, [47 * mm, 38 * mm, 20 * mm, 22 * mm, 15 * mm, 28 * mm])
@@ -422,22 +457,22 @@ class PDFReportService:
         self._paragraph(story, "Association describes co-occurrence and does not establish causation or an individual vehicle's price.", "Small")
 
     def _add_module3(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "3. Similar Vehicle Analysis")
+        self._section(story, "3. Similar Vehicles")
         result = _mapping(analysis.get("comparative_result"))
         if not result:
             self._missing(story)
             return
+        price_stats = _mapping(result.get("price_stats"))
         self._add_pairs(story, [
-            ("Comparison status", result.get("status", _MISSING)),
-            ("Evidence status code", result.get("status_code", _MISSING)),
-            ("Price-estimate eligible", result.get("price_estimate_eligible", _MISSING)),
-            ("Verified comparable price statistics", result.get("price_stats", _MISSING)),
+            ("Evidence status", result.get("status", _MISSING)),
+            ("Confirmed listings with valid prices", price_stats.get("n", "Not available")),
+            ("Middle half of confirmed listing prices", f"{_amount(price_stats['p25'])} - {_amount(price_stats['p75'])}" if _is_number(price_stats.get("p25")) and _is_number(price_stats.get("p75")) else "Not available"),
         ])
         self._add_comparables(story, result)
         self._paragraph(story, "Comparables are listings matched on recorded attributes; they are not necessarily identical vehicles or completed transactions.", "Small")
 
     def _add_comparables(self, story: list[Any], result: Mapping[str, Any]) -> None:
-        for label, key in (("Verified comparable listings", "verified_neighbors"), ("Exploratory listings", "exploratory_neighbors")):
+        for label, key in (("Confirmed similar listings", "verified_neighbors"), ("Other listings to review", "exploratory_neighbors")):
             rows = self._records(result.get(key))
             if not rows:
                 continue
@@ -446,9 +481,10 @@ class PDFReportService:
                 ("Vehicle", ("make_clean", "make", "model_clean", "model", "version")),
                 ("Year", ("reg_year", "year")),
                 ("Mileage", ("mileage_km",)),
-                ("Price (advertised)", ("price_eur", "asking_price_eur")),
-                ("Distance", ("distance",)),
-                ("Source", ("source_site",)),
+                ("Advertised price", ("price_eur", "asking_price_eur")),
+                ("Distance (lower is closer)", ("distance",)),
+                ("Details recorded", ("feature_coverage",)),
+                ("Technical details recorded", ("technical_coverage",)),
             ]
             keys = [label for label, fields in columns if any(any(field in row for field in fields) for row in rows)]
             fields_by_label = dict(columns)
@@ -461,13 +497,19 @@ class PDFReportService:
                     if label_key == "Vehicle" and value is not _MISSING and any(k in row for k in ("model_clean", "model")):
                         model = next((row[k] for k in ("model_clean", "model") if k in row), "")
                         value = f"{value} {model}".strip()
-                    elif label_key == "Price (advertised)" and value is not _MISSING:
+                    elif label_key == "Advertised price" and value is not _MISSING:
                         value = _amount(value)
+                    elif label_key in {"Details recorded", "Technical details recorded"} and _is_number(value):
+                        value = f"{float(value) * 100:.0f}%"
+                    elif label_key == "Distance (lower is closer)" and _is_number(value):
+                        value = f"{float(value):.3f}"
+                    elif label_key == "Mileage" and _is_number(value):
+                        value = f"{float(value):,.0f} km"
                     values.append("Not available" if value is _MISSING else _display(value))
                 table_rows.append(values)
             widths = [150 * mm / max(1, len(keys))] * len(keys)
-            if len(keys) == 6:
-                widths = [48 * mm, 17 * mm, 25 * mm, 34 * mm, 22 * mm, 24 * mm]
+            if len(keys) == 7:
+                widths = [44 * mm, 14 * mm, 22 * mm, 27 * mm, 22 * mm, 20 * mm, 21 * mm]
             self._table(story, table_rows, widths)
 
     @staticmethod
@@ -479,34 +521,44 @@ class PDFReportService:
         return []
 
     def _add_module4(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "4. Depreciation Forecasting")
+        self._section(story, "4. Future Value")
         result = _mapping(analysis.get("depreciation_result"))
         if not result:
             self._missing(story)
             return
-        self._render_mapping(story, result, max_depth=2, skip={"forecasts"})
+        self._render_mapping(story, result, max_depth=2, skip={"forecasts", "methodology"})
         forecasts = result.get("forecasts")
         if isinstance(forecasts, (list, tuple)) and forecasts:
             self._subsection(story, "Conditional advertised-price projections")
             fields = (
                 ("Horizon", "forecast_horizon_years"),
                 ("Status", "status"),
-                ("Projected age", "projected_vehicle_age_years"),
-                ("Projected mileage", "projected_mileage_km"),
+                ("Vehicle age", "projected_vehicle_age_years"),
+                ("Projected mileage (km)", "projected_mileage_km"),
                 ("Estimated future advertised price", "estimated_future_advertised_price_eur"),
                 ("Unsupported reasons", "unsupported_reasons"),
             )
             rows = [[label for label, _ in fields]]
             for raw in forecasts:
                 row = _mapping(raw)
-                rows.append([_display(row.get(key, _MISSING)) for _, key in fields])
+                values = []
+                for _, key in fields:
+                    value = row.get(key, _MISSING)
+                    if key == "estimated_future_advertised_price_eur" and _is_number(value):
+                        value = _amount(value)
+                    elif key == "projected_mileage_km" and _is_number(value):
+                        value = f"{float(value):,.0f} km"
+                    elif key == "unsupported_reasons" and isinstance(value, (list, tuple)):
+                        value = "; ".join(map(str, value)) if value else "None"
+                    values.append(_display(value))
+                rows.append(values)
             self._table(story, rows, [17 * mm, 22 * mm, 22 * mm, 24 * mm, 42 * mm, 43 * mm])
         elif forecasts is not None:
             self._paragraph(story, "No forecast rows were produced.", "Body")
         self._paragraph(story, "These are conditional cross-sectional projections, not observed depreciation of this individual vehicle or guaranteed future resale prices. No future interval is implied.", "Small")
 
     def _add_module5(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "5. Deal Intelligence")
+        self._section(story, "5. Deal Assessment")
         result = _mapping(analysis.get("deal_intelligence_result"))
         if result:
             self._render_mapping(story, result, max_depth=3)
@@ -514,9 +566,9 @@ class PDFReportService:
             self._missing(story)
 
     def _add_module6(self, story: list[Any], session: Mapping[str, Any]) -> None:
-        self._section(story, "6. Negotiation Intelligence")
+        self._section(story, "6. Negotiation Assistant")
         if not session:
-            self._paragraph(story, "No Module 6 negotiation session was supplied; no offer events or buyer constraints are inferred.", "Body")
+            self._paragraph(story, "No negotiation session was supplied; no offer events or buyer limits are inferred.", "Body")
             return
         self._add_pairs(story, [("Session status", session.get("status", _MISSING))])
         constraints = _mapping(session.get("buyer_constraints"))
@@ -541,7 +593,7 @@ class PDFReportService:
         entries = [dict(event) for event in history if isinstance(event, Mapping)]
         if all(isinstance(item.get("sequence"), (int, float, np.number)) for item in entries):
             entries.sort(key=lambda item: item["sequence"])
-        rows = [["Sequence", "Offer type", "Amount", "Budget status", "Comparable status", "Module 1 interval status"]]
+        rows = [["Offer", "Offer type", "Amount", "Budget check", "Comparable evidence", "Estimated range"]]
         for index, event in enumerate(entries, start=1):
             evaluation = _mapping(event.get("evaluation"))
             rows.append([
@@ -584,15 +636,15 @@ class PDFReportService:
             if isinstance(value, (list, tuple)):
                 limitations.extend(_display(item) for item in value if not _is_missing(item))
         if not _mapping(analysis.get("regression_result")):
-            limitations.append("Module 1 estimate or uncertainty interval was not supplied.")
+            limitations.append("Estimated price or range was not supplied.")
         if not _mapping(analysis.get("comparative_result")):
-            limitations.append("Module 3 comparable evidence was not supplied.")
+            limitations.append("Similar-vehicle evidence was not supplied.")
         if not _mapping(analysis.get("market_patterns_result")):
-            limitations.append("Module 2 market patterns were not supplied.")
+            limitations.append("Market insights were not supplied.")
         if not depreciation:
-            limitations.append("Module 4 future outlook was not supplied.")
+            limitations.append("Future-value scenarios were not supplied.")
         if not deal:
-            limitations.append("Module 5 deal assessment was not supplied.")
+            limitations.append("Deal assessment was not supplied.")
         if not limitations:
             self._paragraph(story, "No additional limitation strings were supplied by the analysis services. Core interpretation limits still apply: advertised prices are not transactions; association is not causation; conditional projections are not guarantees.", "Body")
             return
@@ -603,7 +655,7 @@ class PDFReportService:
         self._section(story, "Interpretation and limitations")
         self._add_limitations(story, analysis)
         if not session:
-            self._paragraph(story, "No negotiation session was supplied for this report; Module 6 details are omitted.", "Small")
+            self._paragraph(story, "No negotiation session was supplied for this report; offer details are omitted.", "Small")
 
     def _render_mapping(
         self,
@@ -714,7 +766,20 @@ class PDFReportService:
 
     @staticmethod
     def _label(key: Any) -> str:
-        return str(key).replace("_", " ").strip().capitalize()
+        label = str(key).replace("_", " ").strip()
+        for source, target in {
+            "module1": "estimated price",
+            "module2": "market insights",
+            "module3": "similar listings",
+            "module4": "future value",
+            "module5": "deal assessment",
+            "module6": "negotiation assistant",
+            "prediction interval": "estimated price range",
+            "verified neighbors": "confirmed similar listings",
+            "exploratory neighbors": "listings with unknown details",
+        }.items():
+            label = label.replace(source, target)
+        return label.capitalize()
 
     def _render(self, story: list[Any], subject: str, output_path: str | Path | None) -> bytes:
         from io import BytesIO

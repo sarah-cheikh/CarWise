@@ -7,7 +7,6 @@ import streamlit as st
 from app.components.data_tables import render_analyses_action_table
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.status_badges import render_live_banner
-from app.components.workflow_navigation import render_workflow_strip
 from app.utils.backend import get_live_analyses
 from app.utils.navigation import navigate_to, open_analysis
 
@@ -15,7 +14,7 @@ from app.utils.navigation import navigate_to, open_analysis
 def render() -> None:
     """Show only successful analyses created in the current browser session."""
     records = get_live_analyses(st.session_state)
-    render_live_banner("Dashboard totals and recent analyses come only from successful backend analyses in this session.")
+    render_live_banner("Your recent vehicle analyses are stored for this browser session only.")
     st.markdown(
         """
         <div class="cw-hero">
@@ -49,16 +48,12 @@ def render() -> None:
     with k1:
         render_kpi_card("Successful Analyses", str(len(records)), "Current browser session", accent=True)
     with k2:
-        render_kpi_card("Latest Deal Status", "—" if not records else _deal_label(records[0]), "From the selected latest backend result")
+        render_kpi_card("Latest deal assessment", "—" if not records else _deal_label(records[0]), "From your most recent analysis")
     with k3:
         render_kpi_card("History Storage", "Session only", "Cleared when this browser session is lost")
 
     with st.container(border=True):
-        render_section_header("Analysis Workflow", "Estimate → Patterns → Compare → Scenarios → Deal → Negotiate")
-        render_workflow_strip(show_descriptions=True, key_prefix="dash_wf")
-
-    with st.container(border=True):
-        render_section_header("Recent Analyses", "Only successful live backend runs are listed.")
+        render_section_header("Recent analyses", "Only completed vehicle analyses are listed.")
         if records:
             render_analyses_action_table(
                 records[:6],

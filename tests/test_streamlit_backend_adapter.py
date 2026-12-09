@@ -51,6 +51,17 @@ def test_ui_fields_are_mapped_and_price_fields_are_separate():
     assert prepared["display_vehicle"]["accident_history"] == "No accidents reported"
 
 
+def test_canonical_model_family_stays_internal_while_display_name_is_human_readable():
+    prepared = backend.prepare_vehicle_submission(
+        _ui_input(make="ford", model="focus", model_display="Focus")
+    )
+
+    assert prepared["vehicle_features"]["make"] == "ford"
+    assert prepared["vehicle_features"]["model"] == "focus"
+    assert prepared["display_vehicle"]["model"] == "Focus"
+    assert prepared["display_vehicle"]["model_family_key"] == "focus"
+
+
 @pytest.mark.parametrize("currency", ["CHF", "GBP", "PLN", "", "eurx"])
 def test_non_eur_currency_is_rejected(currency):
     with pytest.raises(ValueError, match="EUR"):

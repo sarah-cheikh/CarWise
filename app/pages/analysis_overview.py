@@ -8,13 +8,23 @@ import streamlit as st
 
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.status_badges import render_live_banner
-from app.components.workflow_navigation import render_workflow_strip
 from app.utils.backend import get_active_live_analysis, summarize_live_analysis
-from app.utils.formatting import format_currency, format_currency_range
+from app.utils.formatting import format_currency, format_currency_range, format_delta_currency
 
 
 def _label(value: Any) -> str:
-    return str(value or "unavailable").replace("_", " ").capitalize()
+    text = str(value or "unavailable").replace("_", " ")
+    for source, target in {
+        "module1": "estimated price",
+        "module2": "market insights",
+        "module3": "similar listing",
+        "module4": "future value",
+        "module5": "deal assessment",
+        "module6": "negotiation guidance",
+        "prediction interval": "estimated price range",
+    }.items():
+        text = text.replace(source, target)
+    return text.capitalize()
 
 
 def _price(value: Any) -> str:
@@ -29,14 +39,14 @@ def render() -> None:
         if st.session_state.get("cw_live_submission_status") == "failed" and error:
             st.error(f"The latest vehicle analysis failed. No new result is available. {error}")
         else:
-            st.info("No completed live vehicle analysis is selected. Submit a vehicle from New Analysis first.")
+            st.info("No completed vehicle analysis is selected. Start with New Analysis.")
         return
 
     summary = summarize_live_analysis(record)
     vehicle = record.get("display_vehicle") or {}
 
     render_live_banner(
-        "This page and the workflow pages use the saved result for the selected live backend analysis. Unsupported evidence is shown as unavailable."
+        "Every section below uses the same saved analysis. Evidence that is missing or not strong enough is shown as unavailable."
     )
     st.subheader(
         " ".join(str(value) for value in (vehicle.get("year"), vehicle.get("make"), vehicle.get("model")) if value)
@@ -49,48 +59,51 @@ def render() -> None:
     )
 
     with st.container(border=True):
-        render_section_header("Vehicle Price Evidence", "The seller's ask is separate from the model inputs.")
-        a, b, c = st.columns(3)
+        render_section_header("Price overview", "The estimate uses vehicle details. The seller's asking price is assessed separately.")
+        a, b, c, d = st.columns(4)
         with a:
-            render_kpi_card("Predicted Advertised Price", _price(summary["point_prediction_eur"]), "Module 1 point estimate", accent=True)
+            render_kpi_card("Estimated advertised price", _price(summary["point_prediction_eur"]), "A reference based on listed prices", accent=True)
         with b:
             interval_text = (
                 format_currency_range(summary["interval_lower_eur"], summary["interval_upper_eur"], "EUR")
                 if summary["interval_lower_eur"] is not None and summary["interval_upper_eur"] is not None
                 else "Unavailable"
             )
-            render_kpi_card("90% Prediction Interval", interval_text, "Historical marginal coverage; not an individual guarantee")
+            render_kpi_card("Estimated price range", interval_text, "90% historical coverage; not a guarantee for this car")
         with c:
             render_kpi_card("Seller Asking Price", _price(summary["asking_price_eur"]), "Provided separately by the buyer")
+        with d:
+            delta = format_delta_currency(summary["asking_price_eur"], summary["point_prediction_eur"], "EUR") if summary["asking_price_eur"] is not None and summary["point_prediction_eur"] is not None else "Unavailable"
+            render_kpi_card("Asking price vs. estimate", delta, "Difference relative to the estimate")
 
     with st.container(border=True):
-        render_section_header("Evidence Availability", "Unavailable evidence is not replaced with a mock value.")
+        render_section_header("Available evidence", "Missing evidence is shown as unavailable.")
         c1, c2, c3, c4 = st.columns(4)
         with c1:
             render_kpi_card(
-                "Comparable Evidence",
+                "Similar-listing evidence",
                 _label(summary["comparable_status"]),
-                f"{summary['verified_neighbor_count']} verified · {summary['exploratory_neighbor_count']} exploratory",
+                f"{summary['verified_neighbor_count']} confirmed · {summary['exploratory_neighbor_count']} with missing details",
             )
         with c2:
             median = summary["comparable_median_eur"] if summary["comparable_price_eligible"] else None
-            render_kpi_card("Comparable Price Reference", _price(median), "Verified neighbors only; withheld if ineligible")
+            render_kpi_card("Comparable price reference", _price(median), "Confirmed listings only; shown when eligible")
         with c3:
             render_kpi_card(
-                "Market Patterns",
+                "Market insights",
                 _label(summary["market_patterns_status"]),
                 f"{summary['market_pattern_count']} matched patterns" if summary["market_patterns_status"] == "matched" else "No matched pattern results",
             )
         with c4:
-            render_kpi_card("Depreciation Projection", _label(summary["depreciation_status"]), "Conditional advertised-price scenario")
+            render_kpi_card("Future value", _label(summary["depreciation_status"]), "Conditional advertised-price projection")
 
         if summary["comparable_status"] in {"insufficient", "limited", "error", "unavailable"}:
             st.info(
                 f"Comparable status: {summary['comparable_status_text']}. "
-                "The comparable price reference is not used unless the backend marks it eligible."
+                "A comparable-price reference is shown only when enough confirmed listings with valid prices are available."
             )
         if summary["market_patterns_status"] == "error":
-            st.warning("Market-pattern retrieval is unavailable for this analysis.")
+            st.warning("Market insights are unavailable for this analysis.")
         if summary["depreciation_status"] in {"unsupported_extrapolation", "unavailable", "partially_supported"}:
             st.info("Some or all future projections are unsupported for these input characteristics.")
 
@@ -100,28 +113,28 @@ def render() -> None:
         st.markdown(f"### {status}")
         signals = st.columns(2)
         with signals[0]:
-            st.write(f"**Model signal:** {_label(summary['deal_model_signal'])}")
+            st.write(f"**Estimated-price signal:** {_label(summary['deal_model_signal'])}")
         with signals[1]:
-            st.write(f"**Comparable signal:** {_label(summary['deal_comparable_signal'])}")
+            st.write(f"**Confirmed-listing signal:** {_label(summary['deal_comparable_signal'])}")
         if summary["deal_comparable_count"] >= 5 and summary["deal_comparable_p25_eur"] is not None and summary["deal_comparable_p75_eur"] is not None:
             st.write(
-                f"The comparable signal uses {summary['deal_comparable_count']} eligible verified priced listings; "
+                f"The similar-listing signal uses {summary['deal_comparable_count']} eligible confirmed listings with prices; "
                 f"their middle half is {format_currency_range(summary['deal_comparable_p25_eur'], summary['deal_comparable_p75_eur'], 'EUR')}."
             )
         else:
             st.caption("No eligible verified comparable-price range was used for the deal assessment.")
         basis = summary["deal_decision_basis"]
         if basis:
-            st.caption("Decision references: " + ", ".join(_label(item) for item in basis))
+            st.caption("Evidence considered: " + ", ".join(_label(item) for item in basis))
         reasons = summary["deal_reasons"]
         if reasons:
             st.info("Assessment notes: " + "; ".join(_label(item) for item in reasons))
 
     with st.container(border=True):
-        render_section_header("Price History", "Historical listing changes require dated observations for the same listing.")
-        st.info("Price-history analysis is unavailable: this checkout does not contain the configured D3 price-history source data. No historical trend is inferred from the current asking price.")
+        render_section_header("Price history", "A trend requires dated observations for the same listing.")
+        st.info("Price history is unavailable because dated listing records are not included in this analysis. No trend is inferred from today's asking price.")
 
-    if st.button("Prepare analysis PDF", key=f"analysis_pdf_{record['id']}"):
+    if st.button("Create analysis report", key=f"analysis_pdf_{record['id']}"):
         try:
             from src.services.pdf_report_service import PDFReportService
 
@@ -129,11 +142,9 @@ def render() -> None:
                 record["backend_result"], record.get("vehicle_features", {}),
             )
             st.download_button(
-                "Download analysis PDF", data=report_bytes,
+                "Download report (PDF)", data=report_bytes,
                 file_name=f"carwise-analysis-{record['id']}.pdf", mime="application/pdf",
                 key=f"analysis_pdf_download_{record['id']}",
             )
-        except Exception as exc:
-            st.error(f"The report could not be generated: {exc}")
-
-    render_workflow_strip(show_descriptions=False, key_prefix="overview_wf")
+        except Exception:
+            st.error("The report could not be created. Please try again.")
