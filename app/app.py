@@ -1,8 +1,7 @@
-"""CarWise standalone Streamlit frontend application entrypoint.
+"""CarWise Streamlit application entrypoint.
 
-This prototype demonstrates all six CarWise conceptual modules using static
-mock data and session state only. No ML models, datasets, or backend services
-are imported or invoked.
+Vehicle analyses and workflow pages use the live backend where results are
+available; unsupported evidence is shown as unavailable rather than mocked.
 """
 
 from __future__ import annotations

@@ -5,16 +5,17 @@ from __future__ import annotations
 import streamlit as st
 
 from app.components.metric_cards import render_section_header
-from app.components.status_badges import render_demo_banner
+from app.components.status_badges import render_live_banner
 from app.data.mock_data import FORM_OPTIONS
-from app.utils.navigation import navigate_to, submit_new_vehicle_analysis
+from app.utils.backend import mark_analysis_submission_failed, submit_live_analysis
+from app.utils.navigation import navigate_to
 
 
 def render() -> None:
     """Render the New Vehicle Analysis input form."""
-    render_demo_banner(
-        "Demo Input Form — Submitting this form saves your vehicle details to session state "
-        "and loads a predefined mock analysis without calling any live ML service."
+    render_live_banner(
+        "This workflow calls the saved CarWise model and comparable-listing backend. "
+        "The selected live result is shared across the workflow; unsupported evidence remains unavailable."
     )
 
     prefill = st.session_state.get("cw_form_prefill", {})
@@ -239,12 +240,11 @@ def render() -> None:
                 key="form_asking_price",
             )
         with l2:
-            currencies = FORM_OPTIONS["currencies"]
-            cur_default = prefill.get("currency", currencies[0])
+            currencies = ["EUR"]
             currency = st.selectbox(
-                "Currency *",
+                "Currency * (currently supported)",
                 options=currencies,
-                index=currencies.index(cur_default) if cur_default in currencies else 0,
+                index=0,
                 key="form_currency",
             )
 
@@ -258,15 +258,25 @@ def render() -> None:
             navigate_to("dashboard")
 
     if submit_clicked:
+        # A new attempt invalidates the active live result immediately. Prior
+        # analyses remain in the session history, but cannot appear as this result.
+        mark_analysis_submission_failed(st.session_state, "A new analysis has not completed yet.")
         errors: list[str] = []
+        if not make or not str(make).strip():
+            errors.append("Please select a vehicle make.")
         if not model or not model.strip():
             errors.append("Please enter a vehicle model.")
         if mileage_km is None or mileage_km < 0:
             errors.append("Please provide a valid non-negative mileage.")
+        if reg_year is None or int(reg_year) <= 0:
+            errors.append("Please provide a valid registration year.")
         if asking_price is None or asking_price <= 0:
             errors.append("Please enter a seller asking price greater than 0.")
+        if currency != "EUR":
+            errors.append("The integrated analysis currently supports EUR only.")
 
         if errors:
+            mark_analysis_submission_failed(st.session_state, " ".join(errors))
             for err in errors:
                 st.error(err)
             return
@@ -291,6 +301,13 @@ def render() -> None:
             "asking_price": int(asking_price),
             "currency": currency,
         }
+        try:
+            with st.spinner("Loading CarWise and analyzing this vehicle…"):
+                submit_live_analysis(payload, state=st.session_state)
+        except Exception as exc:
+            st.error(f"Vehicle analysis failed. No new result was saved. {exc}")
+            return
+
         st.session_state["cw_nav_origin"] = "workflow"
-        submit_new_vehicle_analysis(payload)
+        st.session_state["cw_current_page"] = "analysis_overview"
         st.rerun()

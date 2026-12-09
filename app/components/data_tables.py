@@ -10,6 +10,7 @@ import streamlit as st
 
 from app.components.status_badges import render_badge_html
 from app.utils.formatting import format_currency, format_mileage, format_percent
+from app.utils.backend import summarize_live_analysis
 
 
 def render_analyses_action_table(
@@ -17,7 +18,7 @@ def render_analyses_action_table(
     on_open: Callable[[str], None],
     key_prefix: str = "tbl",
 ) -> None:
-    """Render an interactive vehicle analyses table with Deal Status badges and Open buttons."""
+    """Render successful live analyses with values from their backend result."""
     if not records:
         st.info("No matching vehicle analyses found.")
         return
@@ -34,12 +35,15 @@ def render_analyses_action_table(
         )
 
     for idx, item in enumerate(records):
-        v = item["vehicle"]
-        est = item["price_estimation"]["estimated_price"]
-        verdict = item["deal_intelligence"]["verdict"]
-        currency = v.get("currency", "EUR")
-        vehicle_label = f"{v['year']} {v['make']} {v['model']}"
-        sub_label = f"{format_mileage(v.get('mileage_km'))} · {v.get('fuel', '—')} · {v.get('country', '—')}"
+        v = item.get("display_vehicle", {})
+        summary = summarize_live_analysis(item)
+        estimate = summary["point_prediction_eur"]
+        asking = summary["asking_price_eur"]
+        verdict = str(summary["deal_status"]).replace("_", " ").title()
+        vehicle_label = " ".join(str(x) for x in (v.get("year"), v.get("make"), v.get("model")) if x)
+        sub_label = f"{format_mileage(v.get('mileage_km'))} · {v.get('fuel') or 'Fuel not specified'} · {v.get('country') or 'Country not specified'}"
+        created_at = str(item.get("created_at", ""))
+        display_date = created_at[:10] if created_at else "—"
 
         row_cols = st.columns([2.5, 1.15, 1.15, 1.4, 1.0, 0.8], vertical_alignment="center")
         with row_cols[0]:
@@ -50,19 +54,19 @@ def render_analyses_action_table(
             )
         with row_cols[1]:
             st.markdown(
-                f'<span style="font-weight:600;color:#172B4D;">{html.escape(format_currency(v["asking_price"], currency))}</span>',
+                f'<span style="font-weight:600;color:#172B4D;">{html.escape(format_currency(asking, "EUR"))}</span>',
                 unsafe_allow_html=True,
             )
         with row_cols[2]:
             st.markdown(
-                f'<span style="color:#475569;font-weight:500;">{html.escape(format_currency(est, currency))}</span>',
+                f'<span style="color:#475569;font-weight:500;">{html.escape(format_currency(estimate, "EUR"))}</span>',
                 unsafe_allow_html=True,
             )
         with row_cols[3]:
             st.markdown(render_badge_html(verdict), unsafe_allow_html=True)
         with row_cols[4]:
             st.markdown(
-                f'<span style="font-size:0.84rem;color:#718096;">{html.escape(item.get("analysis_date", "—"))}</span>',
+                f'<span style="font-size:0.84rem;color:#718096;">{html.escape(display_date)}</span>',
                 unsafe_allow_html=True,
             )
         with row_cols[5]:
@@ -76,25 +80,34 @@ def render_analyses_action_table(
 
 
 def render_association_rules_table(rules: list[dict[str, Any]]) -> None:
-    """Render ranked association rules cleanly."""
+    """Render only the rule fields returned by MarketPatternsService."""
     if not rules:
         st.info("No association rules match the selected filter thresholds.")
         return
 
-    df = pd.DataFrame(
-        [
-            {
-                "Rule": r["rule_id"],
-                "Antecedent (If observed)": r["antecedent"],
-                "Consequent (Co-occurs with)": r["consequent"],
-                "Support": f"{r['support'] * 100:.1f}%",
-                "Confidence": f"{r['confidence'] * 100:.0f}%",
-                "Lift": round(r["lift"], 2),
-                "Category": r["category"],
-            }
-            for r in rules
-        ]
-    )
+    rows = []
+    for index, rule in enumerate(rules, start=1):
+        antecedents = rule.get("antecedents", rule.get("antecedent", ()))
+        if isinstance(antecedents, (list, tuple)):
+            antecedent_text = " AND ".join(str(value) for value in antecedents)
+        else:
+            antecedent_text = str(antecedents)
+        try:
+            support = float(rule["support"])
+            confidence = float(rule["confidence"])
+            lift = float(rule["lift"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        rows.append({
+            "Matched rule": f"Pattern {index}",
+            "Antecedent (If observed)": antecedent_text,
+            "Consequent (Co-occurs with)": rule.get("consequent", "Unavailable"),
+            "Support": f"{support * 100:.1f}%",
+            "Confidence": f"{confidence * 100:.0f}%",
+            "Lift": round(lift, 2),
+            "Scope": rule.get("metric_scope", "Unavailable"),
+        })
+    df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True, hide_index=True)
 
 

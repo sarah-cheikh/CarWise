@@ -45,3 +45,12 @@ def render_demo_banner(custom_text: str | None = None) -> None:
         f'<div class="cw-demo-banner"><strong>Demo Data:</strong> {text}</div>',
         unsafe_allow_html=True,
     )
+
+
+def render_live_banner(custom_text: str) -> None:
+    """Display a clearly labeled live-backend indicator using the shared banner style."""
+    text = html.escape(custom_text)
+    st.markdown(
+        f'<div class="cw-demo-banner"><strong>Live Backend:</strong> {text}</div>',
+        unsafe_allow_html=True,
+    )

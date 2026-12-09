@@ -1,152 +1,59 @@
-"""Page 6 — Similar Vehicle Analysis (Module 3)."""
+"""Live Module 3 verified and exploratory listing evidence."""
 
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 
-from app.components.charts import build_comparables_distribution_chart
-from app.components.data_tables import render_comparables_table
 from app.components.metric_cards import render_kpi_card, render_section_header
-from app.components.status_badges import render_demo_banner
-from app.components.vehicle_card import render_comparable_vehicle_cards
+from app.components.status_badges import render_live_banner
 from app.components.workflow_navigation import render_workflow_strip
-from app.utils.formatting import format_currency, format_currency_range
-from app.utils.navigation import get_active_analysis
+from app.utils.backend import get_active_live_analysis
+from app.utils.formatting import format_currency
 
 
 def render() -> None:
-    """Render Module 3 — Similar Vehicle Analysis."""
-    analysis = get_active_analysis()
-    v = analysis["vehicle"]
-    pe = analysis["price_estimation"]
-    sim = analysis["similar_vehicles"]
-    currency = v.get("currency", "EUR")
-
-    render_demo_banner(
-        "Module 3 Demo Data — Comparable listings, similarity scores, and tier classifications "
-        "are static mock records illustrating verified vs. exploratory matching."
-    )
-    render_workflow_strip(show_descriptions=False, key_prefix="m3_wf")
-    st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
-
-    # Interactive controls including insufficient-evidence state preview
-    ctrl1, ctrl2, ctrl3 = st.columns([1.4, 1.3, 1.3], vertical_alignment="center")
-    with ctrl1:
-        view_mode = st.radio(
-            "Display layout",
-            options=["Vehicle Cards", "Compact Table"],
-            horizontal=True,
-            key="sim_view_mode",
-        )
-    with ctrl2:
-        min_sim = st.slider(
-            "Minimum similarity (%)",
-            min_value=70,
-            max_value=95,
-            value=75,
-            step=5,
-            key="sim_min_score",
-        )
-    with ctrl3:
-        simulate_insufficient = st.toggle(
-            "Preview insufficient-evidence state",
-            value=bool(sim.get("insufficient_evidence", False)),
-            key=f"sim_insuff_{analysis['id']}",
-        )
-
-    if simulate_insufficient:
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            render_kpi_card("Verified Comparables", "2 matches", "Below 5-listing threshold", badge="Insufficient evidence")
-        with c2:
-            render_kpi_card("Comparable Median", "Withheld", "Insufficient verified sample size")
-        with c3:
-            render_kpi_card("Exploratory Context", f"{len(sim['exploratory_listings'])} matches", "Relaxed attribute criteria only")
-
-        with st.container(border=True):
-            st.warning(
-                "**Insufficient Verified Comparable Evidence** — Fewer than 5 strictly attribute-compatible "
-                "listings exist for this configuration. CarWise withholds a comparable median benchmark "
-                "rather than anchoring on sparse or mismatched listings."
-            )
-            st.markdown(
-                "You can still inspect **exploratory matches** (broader year, trim, or peer-model tolerances) "
-                "below as directional context only."
-            )
-            exploratory_only = sim["exploratory_listings"]
-            if view_mode == "Vehicle Cards":
-                render_comparable_vehicle_cards(exploratory_only, currency=currency)
-            else:
-                render_comparables_table(exploratory_only, currency=currency)
+    record = get_active_live_analysis(st.session_state)
+    if record is None:
+        st.info("Select or create a live vehicle analysis to view comparable listings.")
         return
+    result = record.get("backend_result", {})
+    comparison = result.get("comparative_result", {}) if isinstance(result, dict) else {}
+    verified = _frame(comparison.get("verified_neighbors"))
+    exploratory = _frame(comparison.get("exploratory_neighbors"))
+    evidence = comparison.get("evidence") if isinstance(comparison.get("evidence"), dict) else {}
+    stats = comparison.get("price_stats") if isinstance(comparison.get("price_stats"), dict) else {}
 
-    # Standard evidence view
-    verified = [r for r in sim["verified_listings"] if r["similarity"] * 100 >= min_sim]
-    exploratory = [r for r in sim["exploratory_listings"] if r["similarity"] * 100 >= min_sim]
+    render_live_banner("Verified neighbors and exploratory listings are separate. Unknown technical fields are not confirmations; exploratory rows never support the comparable-price reference.")
+    render_workflow_strip(show_descriptions=False, key_prefix="live_m3")
+    a, b, c = st.columns(3)
+    with a:
+        render_kpi_card("Verified Returned", str(len(verified)), "Backend strict criteria")
+    with b:
+        render_kpi_card("Exploratory Returned", str(len(exploratory)), "Relaxed candidates; context only")
+    with c:
+        render_kpi_card("Comparable Price Reference", format_currency(stats.get("median"), "EUR") if comparison.get("price_estimate_eligible") else "Withheld", "Verified priced neighbors only")
 
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        render_kpi_card(
-            "Verified Comparables",
-            f"{sim['verified_count']} listings",
-            "Strictly attribute-compatible matches",
-            badge="Verified",
-            accent=True,
-        )
-    with k2:
-        med_str = format_currency(sim["comparable_median"], currency) if sim["comparable_median"] else "—"
-        render_kpi_card(
-            "Comparable Median",
-            med_str,
-            "Median asking price of verified matches",
-        )
-    with k3:
-        render_kpi_card(
-            "Comparable Price Range",
-            format_currency_range(sim["comparable_min"], sim["comparable_max"], currency),
-            "Min–max verified comparable spread",
-        )
-    with k4:
-        render_kpi_card(
-            "Exploratory Matches",
-            f"{sim['exploratory_count']} listings",
-            "Relaxed trim / year / peer tolerance",
-            badge="Exploratory",
-        )
+    st.caption(f"Evidence status: {comparison.get('status', 'unavailable')} · {evidence.get('verified_returned', len(verified))} verified returned · {evidence.get('exploratory_returned', len(exploratory))} exploratory returned")
+    if comparison.get("reasons"):
+        st.info("Evidence notes: " + "; ".join(map(str, comparison["reasons"])))
+    threshold = st.slider("Maximum normalized distance", 0.0, 1.0, 1.0, 0.05, key=f"live_m3_dist_{record['id']}")
+    for label, frame in (("Verified listings", verified), ("Exploratory listings", exploratory)):
+        shown = frame
+        if "distance" in shown.columns:
+            shown = shown[pd.to_numeric(shown["distance"], errors="coerce") <= threshold]
+        with st.container(border=True):
+            render_section_header(label, "Lower normalized distance means closer within the backend's distance definition; it is not a calibrated match percentage.")
+            if shown.empty:
+                st.info("No listings in this category meet the selected distance filter.")
+            else:
+                st.dataframe(shown, use_container_width=True, hide_index=True)
+    st.caption("No similarity percentage is displayed: distance and feature coverage are not calibrated probabilities or percentages of equivalence.")
 
-    # Price distribution chart
-    with st.container(border=True):
-        render_section_header(
-            "Comparable Price Distribution (Verified vs. Exploratory)",
-            "Verified matches share exact make, model, fuel, and transmission; exploratory matches broaden tolerances",
-        )
-        st.plotly_chart(
-            build_comparables_distribution_chart(
-                verified=verified,
-                exploratory=exploratory,
-                asking_price=pe["asking_price"],
-                estimated_price=pe["estimated_price"],
-                currency=currency,
-            ),
-            use_container_width=True,
-        )
 
-    # Separate tabs for Verified vs. Exploratory matches
-    tab_ver, tab_exp = st.tabs([
-        f"Verified Comparables ({len(verified)} shown)",
-        f"Exploratory Matches ({len(exploratory)} shown)",
-    ])
-
-    with tab_ver:
-        st.caption("Listings matching core observable attributes (make, model, fuel, transmission, year window).")
-        if view_mode == "Vehicle Cards":
-            render_comparable_vehicle_cards(verified, currency=currency)
-        else:
-            render_comparables_table(verified, currency=currency)
-
-    with tab_exp:
-        st.caption("Relaxed-criteria listings (adjacent trims, years, or cross-brand peers) shown separately from verified benchmarks.")
-        if view_mode == "Vehicle Cards":
-            render_comparable_vehicle_cards(exploratory, currency=currency)
-        else:
-            render_comparables_table(exploratory, currency=currency)
+def _frame(value) -> pd.DataFrame:
+    if isinstance(value, pd.DataFrame):
+        return value.copy()
+    if isinstance(value, (list, tuple)):
+        return pd.DataFrame(value)
+    return pd.DataFrame()

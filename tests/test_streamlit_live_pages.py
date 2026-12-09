@@ -1,0 +1,150 @@
+"""Render-level checks for live Streamlit pages without loading model assets."""
+
+from __future__ import annotations
+
+from io import BytesIO
+from types import SimpleNamespace
+
+import pandas as pd
+
+from app.pages import (
+    analysis_history,
+    analysis_overview,
+    dashboard,
+    deal_intelligence,
+    depreciation_forecast,
+    market_patterns,
+    negotiation,
+    price_estimation,
+    similar_vehicles,
+)
+
+
+class FakeStreamlit:
+    def __init__(self, state=None):
+        self.session_state = state or {}
+        self.messages = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def __getattr__(self, name):
+        if name in {"container", "expander", "form", "tabs", "sidebar"}:
+            return lambda *args, **kwargs: _Context(self)
+        if name == "columns":
+            return lambda spec, **kwargs: [self] * (spec if isinstance(spec, int) else len(spec))
+        if name in {"button", "form_submit_button", "toggle"}:
+            return lambda *args, **kwargs: False
+        if name in {"selectbox", "radio"}:
+            return lambda *args, **kwargs: (kwargs.get("options") or (args[1] if len(args) > 1 else [None]))[kwargs.get("index", 0)]
+        if name == "slider":
+            return lambda *args, **kwargs: kwargs.get("value", args[3] if len(args) > 3 else kwargs.get("min_value", 0))
+        if name == "number_input":
+            return lambda *args, **kwargs: kwargs.get("value", args[3] if len(args) > 3 else kwargs.get("min_value", 0))
+        if name in {"text_input", "text_area"}:
+            return lambda *args, **kwargs: kwargs.get("value", "")
+        if name == "download_button":
+            return lambda *args, **kwargs: False
+        if name in {"dataframe", "plotly_chart", "metric", "subheader", "header", "title", "json", "write", "markdown", "caption", "info", "warning", "error", "success", "divider", "set_page_config"}:
+            return lambda *args, **kwargs: self.messages.append((name, args, kwargs))
+        raise AttributeError(name)
+
+
+class _Context:
+    def __init__(self, fake):
+        self.fake = fake
+
+    def __enter__(self):
+        return self.fake
+
+    def __exit__(self, *args):
+        return False
+
+
+def live_record():
+    return {
+        "id": "live_test", "created_at": "2026-12-09T10:00:00+00:00",
+        "display_vehicle": {"make": "Tesla", "model": "Model S", "year": 2021, "mileage_km": 30000, "fuel": "electric", "country": "Germany"},
+        "vehicle_features": {"make": "Tesla", "model": "Model S", "reg_year": 2021, "mileage_km": 30000, "fuel": "electric", "transmission": "automatic", "power_hp": None, "body_type": "sedan", "seller_country": "Germany"},
+        "seller_asking_price_eur": 50000,
+        "backend_result": {
+            "regression_result": {"point_prediction_eur": 47000, "prediction_interval_90_eur": {"lower": 40000, "upper": 56000}},
+            "comparative_result": {"status": "insufficient evidence", "status_code": "insufficient", "price_estimate_eligible": False, "verified_neighbors": pd.DataFrame(), "exploratory_neighbors": pd.DataFrame(), "price_stats": None, "evidence": {}, "reasons": ["not_enough_verified_neighbors"]},
+            "market_patterns_result": {"status": "no_match", "global_price_patterns": [], "global_non_price_patterns": [], "within_brand_price_patterns": [], "within_brand_non_price_patterns": [], "matched_attributes": []},
+            "depreciation_result": {"status": "available", "methodology": "cross_sectional_conditional_projection", "current_estimated_advertised_price_eur": 47000, "assumptions": {"annual_mileage_km": 15000}, "forecasts": [], "limitations": ["No future interval"]},
+            "deal_intelligence_result": {"status": "insufficient_evidence", "current_deal_assessment": {"status": "insufficient_evidence", "model_comparison": {"available": True, "point_prediction_eur": 47000, "signal": "within", "prediction_interval_90_eur": {"lower": 40000, "upper": 56000}}, "comparable_comparison": {"available": False, "signal": "unavailable", "price_stats": None}, "decision_basis": ["module1_prediction_interval"], "reasons": ["module3_price_reference_ineligible"]}, "future_ownership_outlook": {"status": "available", "forecasts": [], "limitations": ["No future interval"]}, "seller_asking_price_eur": 50000},
+            "seller_asking_price_eur": 50000,
+        },
+    }
+
+
+def attach(monkeypatch, module, record=None):
+    fake = FakeStreamlit({"cw_live_analyses": {"live_test": record or live_record()}, "cw_active_live_analysis_id": "live_test"})
+    monkeypatch.setattr(module, "st", fake)
+    from app.components import data_tables, metric_cards, status_badges, workflow_navigation
+    for component in (data_tables, metric_cards, status_badges, workflow_navigation):
+        monkeypatch.setattr(component, "st", fake)
+    if hasattr(module, "get_active_live_analysis"):
+        monkeypatch.setattr(module, "get_active_live_analysis", lambda state: record or live_record())
+    return fake
+
+
+def test_all_live_analysis_pages_render_without_mock_data(monkeypatch):
+    page_modules = [analysis_overview, price_estimation, market_patterns, similar_vehicles, deal_intelligence, negotiation]
+    for module in page_modules:
+        fake = attach(monkeypatch, module)
+        module.render()
+        assert fake.messages, module.__name__
+        assert not any("Demo Data" in str(args) for _, args, _ in fake.messages)
+
+
+def test_depreciation_page_calls_existing_forecast_service_only(monkeypatch):
+    fake = attach(monkeypatch, depreciation_forecast)
+    calls = []
+    forecast = {"status": "partially_supported", "forecasts": [{"forecast_horizon_years": 1, "projected_vehicle_age_years": 6, "projected_mileage_km": 45000, "status": "estimated", "estimated_future_advertised_price_eur": 43000, "estimated_value_change_eur": -4000, "unsupported_reasons": []}], "limitations": ["Conditional scenario"]}
+    service = SimpleNamespace(depreciation_forecasting_service=SimpleNamespace(forecast=lambda *args, **kwargs: calls.append((args, kwargs)) or forecast))
+    monkeypatch.setattr(depreciation_forecast, "get_carwise_service", lambda: service)
+    fake.slider = lambda *args, **kwargs: 2
+    fake.number_input = lambda *args, **kwargs: 22000
+    depreciation_forecast.render()
+    assert len(calls) == 1
+    assert calls[0][1]["horizons"] == (1, 2)
+    assert calls[0][1]["annual_mileage_km"] == 22000
+    assert not any("evaluate_vehicle" in str(item) for item in calls)
+
+
+def test_dashboard_and_history_use_only_live_session_records(monkeypatch):
+    record = live_record()
+    state = {"cw_live_analyses": {"live_test": record}, "cw_active_live_analysis_id": "live_test"}
+    for module in (dashboard, analysis_history):
+        fake = FakeStreamlit(state)
+        monkeypatch.setattr(module, "st", fake)
+        from app.components import data_tables, metric_cards, status_badges, workflow_navigation
+        for component in (data_tables, metric_cards, status_badges, workflow_navigation):
+            monkeypatch.setattr(component, "st", fake)
+        module.render()
+        assert any("Tesla" in str(args) or "Tesla" in str(kwargs) for _, args, kwargs in fake.messages)
+
+
+def test_deal_page_handles_missing_asking_price(monkeypatch):
+    record = live_record()
+    record["seller_asking_price_eur"] = None
+    record["backend_result"]["seller_asking_price_eur"] = None
+    fake = attach(monkeypatch, deal_intelligence, record)
+    deal_intelligence.render()
+    assert any("unavailable" in str(args).casefold() for _, args, _ in fake.messages)
+
+
+def test_pdf_generated_from_live_record_contains_vehicle_and_analysis_values():
+    from pypdf import PdfReader
+    from src.services.pdf_report_service import PDFReportService
+
+    record = live_record()
+    pdf = PDFReportService().generate_full_analysis_report(record["backend_result"], record["vehicle_features"])
+    text = " ".join(page.extract_text() or "" for page in PdfReader(BytesIO(pdf)).pages)
+    assert "Tesla" in text and "Model S" in text
+    assert "47,000" in text
+    assert "50,000" in text

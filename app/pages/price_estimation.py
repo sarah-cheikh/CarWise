@@ -1,140 +1,67 @@
-"""Page 4 — Price Estimation (Module 1)."""
+"""Page 4 — Live Module 1 advertised-price estimate."""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from app.components.charts import (
-    build_actual_vs_predicted_chart,
-    build_price_comparison_chart,
-    build_price_distribution_chart,
-    build_residual_chart,
-)
 from app.components.metric_cards import render_info_card, render_kpi_card, render_section_header
-from app.components.status_badges import render_demo_banner
+from app.components.status_badges import render_live_banner
 from app.components.workflow_navigation import render_workflow_strip
-from app.data.mock_data import ACTUAL_VS_PREDICTED_DEMO
-from app.utils.formatting import (
-    format_currency,
-    format_currency_range,
-    format_delta_currency,
-)
-from app.utils.navigation import get_active_analysis
+from app.utils.backend import get_active_live_analysis, summarize_live_analysis
+from app.utils.formatting import format_currency, format_currency_range, format_delta_currency
 
 
 def render() -> None:
-    """Render Module 1 — Price Estimation."""
-    analysis = get_active_analysis()
-    v = analysis["vehicle"]
-    pe = analysis["price_estimation"]
-    sim = analysis["similar_vehicles"]
-    currency = v.get("currency", "EUR")
+    """Render only the actual Module 1 result stored for the active live analysis."""
+    record = get_active_live_analysis(st.session_state)
+    if record is None:
+        error = st.session_state.get("cw_live_submission_error")
+        if st.session_state.get("cw_live_submission_status") == "failed" and error:
+            st.error(f"The latest vehicle analysis failed. No new estimate is available. {error}")
+        else:
+            st.info("No completed live vehicle analysis is selected. Submit a vehicle from New Analysis first.")
+        return
 
-    render_demo_banner(
-        "Module 1 Demo Data — Price estimates, intervals, and benchmark scatter charts use static "
-        "illustrative mock data and do not come from a live model evaluation."
-    )
+    summary = summarize_live_analysis(record)
+    vehicle = record.get("display_vehicle") or {}
+    render_live_banner("Module 1 output. The seller asking price is compared separately and is not a model feature.")
     render_workflow_strip(show_descriptions=False, key_prefix="m1_wf")
-    st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
 
-    # Top Metrics
+    render_section_header(
+        "Advertised-Price Estimate",
+        f"{vehicle.get('year', 'Year unavailable')} {vehicle.get('make', '')} {vehicle.get('model', '')}".strip(),
+    )
+    estimate = summary["point_prediction_eur"]
+    lower = summary["interval_lower_eur"]
+    upper = summary["interval_upper_eur"]
+    ask = summary["asking_price_eur"]
+
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card(
-            "Estimated Advertised Price",
-            format_currency(pe["estimated_price"], currency),
-            f"{v['year']} {v['make']} {v['model']}",
-            accent=True,
-        )
+        render_kpi_card("Predicted Advertised Price", format_currency(estimate, "EUR") if estimate is not None else "Unavailable", "Module 1 point estimate", accent=True)
     with c2:
-        render_kpi_card(
-            "90% Prediction Interval",
-            format_currency_range(pe["interval_low"], pe["interval_high"], currency),
-            f"Width: {format_currency(pe['interval_high'] - pe['interval_low'], currency)}",
-        )
+        interval = format_currency_range(lower, upper, "EUR") if lower is not None and upper is not None else "Unavailable"
+        render_kpi_card("90% Prediction Interval", interval, "Historical marginal coverage interval")
     with c3:
-        render_kpi_card(
-            "Seller Asking Price",
-            format_currency(pe["asking_price"], currency),
-            "Listing target price",
-        )
+        render_kpi_card("Seller Asking Price", format_currency(ask, "EUR") if ask is not None else "Unavailable", "Buyer-provided listing price")
     with c4:
-        render_kpi_card(
-            "Asking vs. Estimate",
-            format_delta_currency(pe["asking_price"], pe["estimated_price"], currency),
-            "Negative = below estimated market price",
-            badge=analysis["deal_intelligence"]["verdict"],
-        )
+        delta = format_delta_currency(ask, estimate, "EUR") if ask is not None and estimate is not None else "Unavailable"
+        render_kpi_card("Asking vs. Estimate", delta, "Asking price minus estimated advertised price")
 
-    # Price Comparison & Segment Distribution
     with st.container(border=True):
-        render_section_header(
-            "Asking Price vs. Estimated Range",
-            "Position of the seller's asking price relative to the illustrative point estimate and 90% interval",
+        render_section_header("How to interpret this estimate", "This is a model reference for advertised listing prices.")
+        render_info_card(
+            "The interval is not a guarantee",
+            "The interval reflects nominal marginal coverage calibrated from historical listings. "
+            "The historical coverage is a population-level measure, not a guarantee that this individual "
+            "vehicle's advertised price falls inside the interval.",
+            muted=True,
         )
-        st.plotly_chart(
-            build_price_comparison_chart(
-                asking_price=pe["asking_price"],
-                estimated_price=pe["estimated_price"],
-                interval_low=pe["interval_low"],
-                interval_high=pe["interval_high"],
-                comparable_median=sim.get("comparable_median"),
-                currency=currency,
-            ),
-            use_container_width=True,
+        render_info_card(
+            "Advertised price, not transaction price",
+            "The model was trained on advertised asking prices. It does not estimate the final amount paid "
+            "after negotiation or predict what a seller will accept.",
+            muted=True,
         )
 
-    col_dist, col_exp = st.columns([1.8, 1.0])
-    with col_dist:
-        with st.container(border=True):
-            render_section_header(
-                "Market Segment Price Distribution (Mock Data)",
-                "Illustrative advertised price distribution for comparable specifications",
-            )
-            st.plotly_chart(
-                build_price_distribution_chart(
-                    segment_prices=pe["segment_prices"],
-                    asking_price=pe["asking_price"],
-                    estimated_price=pe["estimated_price"],
-                    interval_low=pe["interval_low"],
-                    interval_high=pe["interval_high"],
-                    currency=currency,
-                ),
-                use_container_width=True,
-            )
-
-    with col_exp:
-        with st.container(border=True):
-            render_section_header(
-                "What the Prediction Interval Means",
-                "Understanding conformal uncertainty bounds",
-            )
-            render_info_card(
-                "Advertised Price Spread, Not Transaction Price",
-                pe["interval_explanation"],
-                muted=True,
-            )
-            render_info_card(
-                "Why Intervals Widen or Narrow",
-                "Intervals reflect observed listing dispersion across trim levels, equipment packages, "
-                "seller type, and condition notes not captured in core structured attributes.",
-                muted=True,
-            )
-
-    # Illustrative Historical Benchmark Charts
-    with st.container(border=True):
-        render_section_header(
-            "Illustrative Historical Benchmark Examples (Static Demo Data)",
-            "These charts depict illustrative historical reference examples—not an evaluation of a live model in this prototype.",
-        )
-        ch1, ch2 = st.columns(2)
-        with ch1:
-            st.plotly_chart(
-                build_actual_vs_predicted_chart(ACTUAL_VS_PREDICTED_DEMO, currency="EUR"),
-                use_container_width=True,
-            )
-        with ch2:
-            st.plotly_chart(
-                build_residual_chart(ACTUAL_VS_PREDICTED_DEMO, currency="EUR"),
-                use_container_width=True,
-            )
+    render_workflow_strip(show_descriptions=False, key_prefix="m1_wf_bottom")

@@ -13,6 +13,7 @@ from app.utils.navigation import (
     get_current_page,
     navigate_to,
 )
+from app.utils.backend import summarize_live_analysis
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo" / "carwise_logo.svg"
 
@@ -52,7 +53,8 @@ def render_sidebar() -> None:
     """Render the persistent CarWise sidebar navigation."""
     current_page = get_current_page()
     active = get_active_analysis()
-    vehicle = active["vehicle"]
+    vehicle = active.get("display_vehicle", {}) if active else {}
+    summary = summarize_live_analysis(active) if active else {}
 
     with st.sidebar:
         _render_brand_block()
@@ -85,10 +87,17 @@ def render_sidebar() -> None:
             unsafe_allow_html=True,
         )
 
-        # Compact active vehicle context card with Overview shortcut
-        vehicle_title = f"{vehicle['year']} {vehicle['make']} {vehicle['model']}"
-        asking_str = format_currency(vehicle["asking_price"], vehicle.get("currency", "EUR"))
-        verdict = active["deal_intelligence"]["verdict"]
+        # Compact active vehicle context card. No sample listing is substituted
+        # when the session has no successful live analysis.
+        if active:
+            vehicle_title = " ".join(str(x) for x in (vehicle.get("year"), vehicle.get("make"), vehicle.get("model")) if x)
+            asking = active.get("seller_asking_price_eur")
+            asking_str = format_currency(asking, "EUR") if asking is not None else "Not provided"
+            verdict = str(summary.get("deal_status", "unavailable")).replace("_", " ").title()
+            context_text = f"Asking: {asking_str} · {verdict}"
+        else:
+            vehicle_title = "No live analysis selected"
+            context_text = "Run an analysis to view vehicle context."
         st.markdown(
             f"""
             <div style="background:#203A56;border:1px solid #2C4A6B;border-radius:9px;padding:0.65rem 0.75rem;margin-bottom:0.55rem;">
@@ -99,7 +108,7 @@ def render_sidebar() -> None:
                     {html.escape(vehicle_title)}
                 </div>
                 <div style="font-size:0.76rem;color:#CBD5E1;margin-top:0.2rem;">
-                    Asking: {html.escape(asking_str)} · {html.escape(verdict)}
+                    {html.escape(context_text)}
                 </div>
             </div>
             """,
@@ -110,6 +119,7 @@ def render_sidebar() -> None:
             "◎  Analysis Overview",
             key="wf_overview",
             type="primary" if current_page == "analysis_overview" else "secondary",
+            disabled=active is None,
             use_container_width=True,
         ):
             st.session_state["cw_nav_origin"] = "workflow"
@@ -140,8 +150,8 @@ def render_sidebar() -> None:
         st.markdown(
             """
             <div style="margin-top:1.4rem;padding-top:0.75rem;border-top:1px solid #2C4A6B;font-size:0.73rem;color:#94A3B8;line-height:1.4;">
-                Prototype Mode · Mock Data Only<br/>
-                <span style="color:#64748B;">Standalone UI · No live ML calls</span>
+                Live results · Current browser session<br/>
+                <span style="color:#64748B;">History is not saved to a database</span>
             </div>
             """,
             unsafe_allow_html=True,
