@@ -1,93 +1,110 @@
 # CarWise
 
-CarWise is a used-car **advertised-price** decision-support project. It combines current price estimation, descriptive market patterns, comparable listings, conditional future-price projections, deal assessment, and negotiation support. Outputs are not transaction valuations or guarantees.
+CarWise is a used-car advertised-listing decision-support application. It brings together supervised asking-price estimation, descriptive market-pattern discovery, comparable listings, conditional price scenarios, deal evidence, and negotiation preparation. It helps users inspect the evidence behind a listing; it does not estimate a verified transaction price or guarantee an outcome.
 
-## Six-module workflow
+## Application experiences
 
-**Estimate → Discover → Compare → Forecast → Decide → Negotiate**
+The Streamlit sidebar has four main experiences, in this order:
 
-1. **Price estimation** — HistGradientBoosting model and current-price conformal interval.
-2. **Market pattern discovery** — saved FP-Growth itemsets and association rules; co-occurrence is not causation.
-3. **Similar vehicle analysis** — recorded-attribute compatible comparables with verified/exploratory separation.
-4. **Conditional price scenarios** — cross-sectional advertised-price projections under explicit age/mileage assumptions; not observed individual depreciation or a validated future-price forecast.
-5. **Deal intelligence** — current asking-price comparison against model and comparable-listing evidence, plus a separate future ownership scenario.
-6. **Negotiation intelligence** — buyer constraints, offer history, explanations, and reusable sessions over the existing analysis snapshot.
+1. **Market Insights** — explore saved FP-Growth association rules, including support, confidence, and lift, and inspect vehicle-specific market patterns. These are descriptive co-occurrences, not causal relationships.
+2. **Vehicle Evaluation** — evaluate a vehicle with or without a seller asking price. The workflow brings together M1 price estimation, M2 contextual patterns, M3 similar listings, M4 conditional scenarios, and M5 deal assessment when a valid asking price is supplied. M8 may return an optional experimental unusualness score.
+3. **Negotiation Assistant** — prepare and review offers using an analysis with a valid EUR seller asking price and available M1/M3 evidence. Session state is scoped to the current browser session.
+4. **Price Scenarios** — explore conditional advertised-price scenarios under selected ownership-duration and annual-mileage assumptions.
 
-The Streamlit application is in `app/`; the reusable analysis and reporting services are in `src/services/`. Data preparation and module notebooks are retained under `notebooks/`. See [architecture](docs/architecture.md), [implementation notes](docs/IMPLEMENTATION_NOTES.md), and [backend reports and images](docs/backend_reports_and_images.md).
+## Modules and academic positioning
 
-## M7 — Price Dynamics Research (Experimental)
+| Module | Method and role | Boundary |
+|---|---|---|
+| **M1** | Supervised HistGradientBoosting advertised-price estimation with a saved conformal interval | Estimates advertised listing prices, not transaction prices; intervals are not individual guarantees. |
+| **M2** | FP-Growth association-pattern discovery; the project's principal unsupervised contribution | Rules describe co-occurrence and do not establish causation or an individual vehicle's price. |
+| **M3** | Similar vehicle listing retrieval and descriptive comparable evidence | Similarity is not a probability; price summaries require eligible evidence and compatible price provenance. |
+| **M4** | Conditional price scenarios using projected age and mileage | Cross-sectional scenarios, not observed individual depreciation or validated future-price predictions. |
+| **M5** | Evidence-based deal assessment using available M1/M3 evidence | Requires a valid seller asking price; no observed deal-outcome validation. |
+| **M6** | Negotiation assistance, offer-event tracking, and suggested language | Full sessions require a valid seller asking price. Seller response, acceptance, and negotiation savings have not been validated. |
+| **M8** | Experimental Isolation Forest vehicle and listing-context unusualness score (Configuration A, including seller country) | Optional, score-only, excludes advertised price, and has no serving threshold or flag. A higher score means greater unusualness relative to the training reference; it is not a probability or evidence of fraud, overpricing, incorrect details, or a mechanical problem. |
 
-M7 is an exploratory research extension, not a seventh implemented CareWise application module.
+M2 is the principal unsupervised contribution. M8 is an additional experimental unsupervised component. M1 is complementary supervised estimation; M3–M6 support decision intelligence. M7 price-dynamics work is exploratory research and is not part of the application workflow.
 
-We investigated whether European used-car listing data could support the analysis of changes in advertised asking prices over time, including descriptive price-reduction analysis and potential future predictive modeling.
+## Architecture and technologies
 
-The research examined the D3 KTHESAT dataset, whose available price-history fields do not provide reliable dated, repeated observations for individual listings. We also examined a small Karoto sample of 18 German Peugeot 208 listing histories containing 35 dated price events.
+The application is built with Python and Streamlit. UI pages in `app/` use adapters in `app/utils/` to call services in `src/services/`. Shared feature construction, normalization, model evaluation, association-rule mining, and similarity retrieval live under `src/`. The saved M1 model and M8 inference artifact are loaded from `models/`; M2 serving reads a pinned set of saved rule tables rather than mining rules during a user request. Streamlit session state holds evaluation and negotiation workflow state; there is no durable application database.
 
-The Karoto sample was small, selected from active listings, and outcome-stratified. It is therefore not representative of the wider market and cannot establish the general frequency of price reductions. The D3 dataset also lacks the longitudinal evidence required to establish when individual price changes occurred.
+## Setup
 
-Consequently, the available evidence is insufficient for reliable predictive modeling or broader market conclusions. M7 remains experimental and separate from CareWise's six implemented modules, M1–M6. Its results constitute feasibility research, not a validated price-dynamics model.
+Use **Python 3.11.18** for the serialized model artifacts. The compatible M8 artifact was prepared and validated with the exact dependency versions in `requirements-carwise-constraints.txt`. The general `requirements.txt` retains broad project dependency ranges; install using the constraints file so artifact-related packages match the validated environment.
 
-## Current data and evaluation boundaries
-
-The checkout uses D2 files under `data/`; D1 and D3 are not present. The target is asking price, not completed sale price. Processed D2 (`data/processed/d2_cleaned.parquet`) is the Module 1 pipeline source. Its 2,003,635 rows, 83 feed-error flags, and filtered seed-42 grouped split (1,402,648 / 300,241 / 300,663) reproduce the saved artifact. The separate raw file currently has 2,003,645 rows and 89 flags.
-
-The historical test partition was reused for candidate and ablation comparisons; report its metrics as historical, not independent final performance. `scripts/evaluate_frozen_primary_resplit.py` evaluates one frozen configuration on a new deterministic grouped split and labels it a **post-selection sensitivity analysis**, not a pristine or external holdout. Existing metrics are preserved.
-
-The Module 4 projection uses cross-sectional price relationships because the data does not provide reliable timestamped repeated prices linked to persistent vehicle identity. It has no future confidence interval and does not model inflation or market shocks. Module 5 keeps the current verdict separate from future outlook; Module 6 does not turn projected future loss into an automatic present-day discount.
-
-## Setup and run the Streamlit app
-
-Use Python 3.11 from the repository root (`python --version` should report 3.11.x). On Windows PowerShell, create and activate an isolated environment, then install the declared dependencies:
+Windows PowerShell, from the repository root:
 
 ```powershell
-python -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c requirements-carwise-constraints.txt
+git lfs install
+git lfs pull
+```
+
+The constraints capture the versions recorded when the compatible M8 artifact was built. They do not make arbitrary Python versions compatible: use Python 3.11.18. Revalidate serialized model loading before changing these constraints or the Python runtime. The application can run without the optional M8 artifact, but it will show M8 as unavailable.
+
+## Runtime artifacts
+
+The application expects these repository files:
+
+- `models/hgbr_primary.joblib` — fitted M1 bundle.
+- `data/processed/similarity_pool.parquet` — M3 retrieval pool and related vehicle context.
+- `reports/experiments/module2-market-patterns-dev-v2-20261208T155000Z/tables/` — saved M2 rule and itemset tables.
+- `reports/experiments/module2-market-patterns-dev-v2-20261208T155000Z/preparation_audit.json` — M2 preparation metadata.
+- `models/module8_configuration_a_v1_carwise_sklearn_1_9_1.joblib` — optional compatible M8 Configuration A artifact. The older `module8_configuration_a_v1.joblib` is not the application runtime artifact.
+
+Large approved parquet files are stored with Git LFS. After cloning, run `git lfs pull`; Git LFS pointer text is not usable data. Other data files support training, evaluation, or exploratory research and are not needed for the ordinary app workflow. Locally available D1 and D3 research files vary by checkout and are not application runtime inputs; their presence does not imply that they are tracked or redistributed with the project.
+
+## Run CareWise
+
+```powershell
 python -m streamlit run app/app.py
 ```
 
-For another operating system, activate `.venv` using that platform's command and run the same `pip install` and Streamlit commands.
+Optional representative-image metadata uses the CarImages service. Set `CARIMAGES_API_KEY` in the process environment or in a local `.env` file (copy `.env.example`; never commit a real credential). The app loads `.env` when `python-dotenv` is installed. Optional cache settings are `CARIMAGES_CACHE_TTL_SECONDS` (default 3,600) and `CARIMAGES_CACHE_DIR`. Image lookup is not required for analysis.
 
-The live analysis workflow requires these repository artifacts:
+Vehicle Evaluation accepts vehicle characteristics without an asking price. M5 and the full M6 negotiation workflow require a valid EUR asking price. Currency provenance is unresolved; seller country alone does not establish price compatibility. If compatible market/currency evidence is unavailable, price-based comparable, deal, or negotiation evidence must be treated as insufficient rather than inferred through an undocumented conversion.
 
-- `models/hgbr_primary.joblib` — saved Module 1 model bundle.
-- `data/processed/similarity_pool.parquet` — Module 3 retrieval pool.
-- `reports/experiments/module2-market-patterns-dev-v2-20261208T155000Z/tables/` and `preparation_audit.json` — saved Module 2 pattern tables and metadata.
+## Tests
 
-Parquet files use Git LFS. After cloning, install Git LFS and run `git lfs pull`; a small text pointer is not the dataset. The processed D2 source file is used by research and evaluation workflows and is not loaded by the live Streamlit analysis service.
-
-The application keeps successful analyses in the current Streamlit session; it does not persist them to a database. PDF downloads are generated by `PDFReportService` from the saved result. `VehicleImageService` is available as a backend service but is not required for the main analysis workflow.
-
-Run the complete test suite after installing requirements:
+Run focused tests or the full discovered suite from the repository root:
 
 ```powershell
+python -m pytest tests/test_module8_inference_artifact.py tests/test_module8_optional_integration.py
 python -m pytest
 ```
 
-`mlxtend` is required for fresh Module 2 FP-Growth mining. Serving reads the committed Module 2 tables; that does not replace the dependency when running mining code or its tests.
+The first command focuses on M8 artifact input behavior and optional backend integration. A focused pass is not evidence that the full project suite passes. Some research tests require optional datasets or environment-specific tools; report skips and missing dependencies with exact counts.
 
-## Environment variables
+## Data provenance and scientific limitations
 
-The core price analysis, comparable retrieval, market patterns, deal assessment, depreciation scenarios, negotiation workflow, and PDF export need no API key. Optional reference-image metadata uses CarsXE:
+CareWise works with advertised listing prices. The principal D2 AutoScout24 working data is a listing dataset; advertised prices are not verified sale prices. Dataset lineage, preprocessing decisions, frozen experiment populations, and limitations are documented in `data/README.md`, `docs/`, and the experiment metadata. D1/D3/M7 research inputs are separate from the application runtime; local copies may be ignored or untracked and should not be assumed available from a clean clone.
 
-- `CARSXE_API_KEY` — optional CarsXE credential.
-- `CARSXE_CACHE_TTL_SECONDS` — successful metadata cache duration; defaults to 86,400 seconds.
-- `CARSXE_CACHE_DIR` — optional local cache directory.
+Additional boundaries:
 
-See `.env.example`. The service reads process environment variables and does not load `.env` files or `st.secrets` itself. Set the values in the shell or deployment process environment. If using Streamlit secrets, deployment configuration must expose them as environment variables. Never commit real credentials.
+- M1's estimate and interval do not establish a transaction value or guarantee coverage for an individual vehicle.
+- M2 association rules are descriptive and do not show cause and effect.
+- M3 vehicle similarity and price-comparison eligibility are separate. Price quartiles/comparisons require verified compatible price and market provenance; the project has not established currency conversion provenance.
+- M4 scenarios are conditional cross-sectional estimates, not future resale predictions.
+- M5 has no observed deal-outcome validation. M6 has no observed seller-response, acceptance, or savings validation; suggested offers are not proven optimal or likely to be accepted.
+- M8 has no ground-truth anomaly labels and no approved threshold. Its score is not an anomaly probability, fraud detector, or overpricing assessment.
+- The project does not establish causal effects, actual savings, or negotiation outcomes.
 
-## Current application boundaries and limitations
+## Screenshots
 
-`CarWiseService` loads the saved Module 1 model, Module 3 similarity pool, and saved Module 2 patterns. `NegotiationSessionManager` consumes the analysis snapshot for Module 6. Asking price is passed separately from model features. The current Streamlit form does not pass a listing-group ID to exclude an exact source listing from retrieval; when a submitted vehicle is itself in the pool, it can appear among its own comparables. Country names supplied by the form also do not match the pool's ISO country codes, reducing similarity feature coverage. Comparable-price statistics are produced from verified neighbors, but they have not received independent external verification. These limitations must be disclosed and should not be hidden by the UI.
+Final presentation screenshots have not yet been added. Suggested captures:
 
-The model estimates advertised listing prices, not transaction prices. Its 90% interval describes historical marginal coverage and is not an individual guarantee. Module 4 scenarios are conditional cross-sectional projections, not observed depreciation or validated future prices. Market patterns show associations, not causal effects. The negotiation service does not estimate seller reservation prices or acceptance probabilities.
+- `[Placeholder: Market Insights rule exploration]`
+- `[Placeholder: Vehicle Evaluation overview]`
+- `[Placeholder: Negotiation Assistant session]`
+- `[Placeholder: Price Scenarios controls and chart]`
 
-## Reports and figures
+## Further documentation
 
-Report-ready PNG figures use the shared helper in `src/visualization/report_style.py` and 300 DPI exports under:
-
-- `reports/figures/data_preparation/`
-- `reports/figures/module_01/` through `module_06/`
-
-Notebook outputs are exploratory/report artifacts. Review their data lineage and caveats before presenting them as independent validation.
+- [Current architecture](docs/architecture.md)
+- [Implementation notes](docs/IMPLEMENTATION_NOTES.md)
+- [Backend reports and vehicle images](docs/backend_reports_and_images.md)
+- [Data notes](data/README.md)

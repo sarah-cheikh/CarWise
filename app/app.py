@@ -19,7 +19,7 @@ sys.path[:] = [
 ]
 sys.path.insert(0, REPO_ROOT_TEXT)
 
-# Streamlit does not read .env by itself: load it so CARSXE_API_KEY is available.
+# Load optional local environment settings when python-dotenv is installed.
 try:
     from dotenv import load_dotenv
 

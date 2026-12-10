@@ -10,9 +10,9 @@ The backend-only `VehicleImageService` and `PDFReportService` do not import Stre
 - `NegotiationSessionManager.create_session()` supplies a session with `buyer_constraints`, `negotiation_report`, `latest_offer_evaluation`, `latest_explanation`, and ordered `offer_history` (Module 6).
 - Vehicle identity/specifications are passed as the same feature mapping used for the CarWise evaluation.
 
-## CarsXE configuration and use
+## CarImages configuration and use
 
-Copy `.env.example` to a local `.env` and set `CARSXE_API_KEY`, or configure that environment variable through the deployment environment/secret manager. The service reads the process environment; it does not parse `.env` files itself. Never place a real key in source control. `CARSXE_CACHE_TTL_SECONDS` controls successful metadata cache duration (default: 86,400 seconds; `0` disables caching). `CARSXE_CACHE_DIR` optionally selects the cache directory; otherwise metadata is cached below the current user's cache directory. Cache files contain no credential and are ignored by Git when stored in a repository `.cache/` directory.
+The implemented provider is CarImages (`carimagesapi.com`), not CarsXE. Copy `.env.example` to a local `.env` and set `CARIMAGES_API_KEY`, or configure that variable through the deployment environment/secret manager. `app/app.py` attempts to load `.env` through `python-dotenv` when available; the service itself reads process environment variables. For deployment, setting environment variables directly is the reliable option. Never place a real key in source control. `CARIMAGES_CACHE_TTL_SECONDS` controls successful metadata cache duration (default: 3,600 seconds; `0` disables caching). `CARIMAGES_CACHE_DIR` optionally selects the cache directory; otherwise metadata is cached below the current user's cache directory. Cache files contain no credential and are ignored by Git when stored in a repository `.cache/` directory.
 
 ```python
 from src.services.vehicle_image_service import VehicleImageService
@@ -23,9 +23,9 @@ image_result = VehicleImageService().get_reference_image(vehicle)
 
 The result is a dictionary with `image_url`, `thumbnail_url`, `source_url`/`context_url`, `provider`, `classification`, normalized `vehicle` identity, `retrieval_status`, `failure_reason`, `source_metadata`, and retrieval time. CarsXE images always use classification `reference`. Missing keys, missing vehicle identity, empty responses, and request failures return a predictable placeholder result without exposing the API key. HTTP failures are not cached. Cache entries are keyed by make, model, year, and trim, expire after the configured duration, and are discarded if expired or malformed.
 
-The CarsXE endpoint accepts the API key as the `key` query parameter and returns image `link`, `thumbnailLink`, and `contextLink` fields. The service requests a front, large exterior image when the supplied attributes support those filters, and chooses the largest usable result. See the [CarsXE Vehicle Images API](https://docs.carsxe.com/api-reference/images/vehicle-images).
+CarImages returns a redirect to a temporary image URL; the service resolves reference-image metadata and does not download image bytes. The service does not currently call the CarsXE API.
 
-**Reference images are not photographs of the assessed listing vehicle.** The service returns links and source metadata only; it does not download, embed, or redistribute images. The PDF includes an explicit representative-image label and source links when metadata is supplied. CarsXE's license filter does not itself grant reuse rights: verify the original source's license and attribution requirements before using or redistributing an image.
+**Reference images are not photographs of the assessed listing vehicle.** The service returns links and source metadata only; it does not download, embed, or redistribute images. The PDF includes an explicit representative-image label and source links when metadata is supplied. Verify applicable image rights before use or redistribution.
 
 ## PDF report generation
 

@@ -3,15 +3,15 @@
 **Review date:** 6 December 2026  
 **Scope at that date:** Module 2 Market Patterns, then-numbered Module 4 Deal Intelligence, and their service-layer integration. The report body is retained as a historical record; see the dated architecture update and status addendum below for current numbering and implementation.
 
-> **Architecture update (8 December 2026):** The report body below records the implementation state and numbering used on 6 December. The current six-module architecture is M1 Price Estimation, M2 Market Pattern Discovery, M3 Similar Vehicle Analysis, M4 conditional cross-sectional advertised-price scenarios, M5 Deal Intelligence, and M6 Negotiation Intelligence. The historical M4 references in the body refer to what is now M5. Current service boundaries and limits are summarized in `docs/CARWISE_CONTEXT.md` and `docs/architecture.md`.
+> **Architecture update (10 December 2026):** The report body below records the implementation state and numbering used on 6 December. Current application experiences and runtime boundaries are documented in `docs/architecture.md` and `README.md`. The current module roles are M1 price estimation, M2 FP-Growth market patterns (the principal unsupervised contribution), M3 similar listings, M4 conditional price scenarios, M5 deal assessment, M6 negotiation assistance, and optional experimental M8 score-only unusualness. The historical M4 references in the body refer to what is now M5.
 
-## Current six-module status addendum (8 December 2026)
+## Historical M1–M6 status addendum (8 December 2026)
 
 - **M4:** `DepreciationForecastingService` reuses the saved M1 model under projected age/mileage assumptions. Treat its output as a conditional cross-sectional advertised-price scenario. Available data do not support observed same-vehicle depreciation, a validated future-price forecast, or guaranteed resale value. No future interval is supplied.
 - **M5:** `DealIntelligenceService` compares the seller's advertised ask with the M1 advertised-price interval and eligible M3 verified-comparable advertised-price statistics. It preserves disagreement as insufficient evidence. M2 associations are context only. M4 scenarios remain separate from the current asking-price comparison.
 - **M6:** `NegotiationIntelligenceService`, `NegotiationExplanationService`, and `NegotiationSessionManager` carry the saved analysis into offer comparisons, buyer constraints, explanations, and session history. They do not predict seller acceptance, reservation prices, completed transaction prices, or negotiation outcomes.
-- **Validation boundary:** service tests cover input validation, evidence gating, disagreement, offer state, and explanation behavior. They do not validate buyer utility or predict price/negotiation outcomes. Current UI under `app/` is a mock-data prototype and is not connected to these backend services.
-- **Anomaly research:** `reports/experiments/CAREWISE_STAGE_2E_ANOMALY_FEASIBILITY.md` records a review-only feasibility decision. No detector is implemented; no records are changed or removed.
+- **Validation boundary at the time:** service tests covered input validation, evidence gating, disagreement, offer state, and explanation behavior. They did not validate buyer utility or predict price/negotiation outcomes. The former mock-only UI statement is historical and no longer describes the current app.
+- **Later M8 status:** Configuration A is an optional experimental score-only stage. It uses a fitted compatible artifact, excludes advertised price, applies no serving threshold, and does not produce a flag. See the current architecture document and M8 experiment metadata for implementation evidence.
 
 ## 1. Module 2 — Market Patterns
 

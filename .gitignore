@@ -33,8 +33,12 @@ htmlcov/
 data/raw/*
 data/interim/*
 data/processed/*
-!data/raw/*.parquet
-!data/processed/*.parquet
+# Exact approved D2 source/runtime artifacts only. Keep these exceptions narrow
+# so unrelated local or research datasets are not accidentally staged.
+!data/raw/train-00000-of-00001 (1).parquet
+!data/processed/d2_cleaned.parquet
+!data/processed/module2_transactions.parquet
+!data/processed/similarity_pool.parquet
 !data/README.md
 
 # Trained models

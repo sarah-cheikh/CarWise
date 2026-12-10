@@ -1,6 +1,8 @@
 # CarWise Project Context
 
-Last updated: 8 December 2026
+Last updated: 10 December 2026
+
+> **Current application note:** The application now has four experiences: Market Insights, Vehicle Evaluation, Negotiation Assistant, and Price Scenarios. The historical module descriptions below record the development context; for current routing and runtime integration, use [the current architecture](architecture.md). M2 FP-Growth is the principal unsupervised contribution. M8 is an optional experimental score-only stage, not a seventh app experience.
 
 ## 1. Project purpose and scope
 
@@ -25,7 +27,7 @@ Association rules are descriptive, not causal. Similarity statistics describe re
 
 ## 2. Agreed architecture
 
-The service architecture contains six analytical modules:
+The analytical modules include M1–M6 plus the optional experimental M8 stage:
 
 | Module | Name | Responsibility | Current status |
 |---|---|---|---|
@@ -35,6 +37,7 @@ The service architecture contains six analytical modules:
 | 4 | Depreciation Forecasting | Conditional cross-sectional advertised-price scenarios from projected age and mileage | Implemented; not longitudinal depreciation or validated future-price prediction |
 | 5 | Deal Intelligence | Compare today's asking price with M1/M3 evidence; carry M4 separately as ownership context | Implemented in the service layer; user-facing validation remains limited |
 | 6 | Negotiation Intelligence | Buyer constraints, offer comparisons, explanations, and session history | Implemented in the service layer; does not predict acceptance or negotiation outcomes |
+| 8 | Isolation Forest unusualness | Vehicle and listing-context unusualness score using Configuration A, including seller country and excluding advertised price | Optional experimental inference; score only, no approved threshold or serving flag |
 
 Modules 5 and 6 are separate services in the analysis workflow, not additional trained ML models. They reuse M1–M4 evidence and must not claim to know a completed transaction price or seller response.
 
@@ -81,7 +84,7 @@ Coverage is marginal, not guaranteed for every subgroup. Some segments, includin
 
 Do not retrain or recalibrate the model just to integrate it. First use the saved artifact and verify the application inference path.
 
-There is currently no stable application inference wrapper. A wrapper should be implemented in the service/application layer, not by unnecessarily rewriting the training pipeline.
+The current application loads the saved M1 bundle through its backend adapter. M8 uses a separately serialized, runtime-compatible artifact through `src/evaluation/module8_inference_artifact.py`; this score-only result is optional and does not determine core evaluation status.
 
 ## 4. Module 2: Market Intelligence
 
@@ -223,7 +226,7 @@ Keep responsibilities separate:
 
 ### Current integration status
 
-The backend services are implemented. The standalone Streamlit prototype under `app/` uses mock data and is not connected to the backend service workflow. A production frontend and deployment workflow remain outstanding.
+The Streamlit application under `app/` is connected to backend analysis services. It supports four main experiences and session-scoped evaluations. This is a project application rather than a production deployment: evaluation history is not durable across browser sessions or application restarts, and several modules retain the validation limitations documented above.
 
 A possible service structure is:
 

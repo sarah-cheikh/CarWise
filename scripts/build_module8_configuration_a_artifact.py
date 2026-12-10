@@ -198,7 +198,7 @@ def build_artifact(root: str | Path = PROJECT_ROOT, artifact_path: str | Path | 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output_dir = Path(output_dir) if output_dir else root / "reports" / "experiments" / f"module8-inference-artifact-{stamp}"
     output_dir.mkdir(parents=True, exist_ok=False)
-    artifact_path = Path(artifact_path) if artifact_path else root / "models" / "module8_configuration_a_v1.joblib"
+    artifact_path = Path(artifact_path) if artifact_path else root / "models" / "module8_configuration_a_v1_carwise_sklearn_1_9_1.joblib"
     if artifact_path.exists():
         raise FileExistsError(f"refusing to overwrite existing artifact: {artifact_path}")
     joblib.dump(artifact, artifact_path, compress=3)
