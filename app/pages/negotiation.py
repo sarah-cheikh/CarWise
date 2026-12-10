@@ -19,20 +19,30 @@ from app.utils.formatting import (
     format_delta_currency,
     format_status_label,
 )
+from app.utils.navigation import navigate_to, start_analysis_with_asking_price
 from src.services.negotiation_session_manager import NegotiationSessionManager
 
 
 def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
-        st.info("Select or create a vehicle analysis before preparing offers.")
+        st.info("Negotiation Assistant uses a selected vehicle analysis. Start a new analysis or reopen one from Session History.")
+        c1, c2 = st.columns(2)
+        with c1:
+            if st.button("New Vehicle Analysis", key="negotiation_start", type="primary", use_container_width=True):
+                navigate_to("new_analysis")
+        with c2:
+            if st.button("Open Session History", key="negotiation_history", use_container_width=True):
+                navigate_to("analysis_history")
         return
     if render_module_state_notice(record, "negotiation"):
         return
 
     asking = record.get("seller_asking_price_eur")
     if not isinstance(asking, (int, float)) or not math.isfinite(float(asking)) or asking <= 0:
-        st.warning("Negotiation is unavailable because this analysis has no valid EUR asking price.")
+        st.warning("Negotiation requires a valid EUR asking price to compare offers with this listing. Add a price and submit a new analysis using the same vehicle details.")
+        if st.button("Add asking price to this vehicle", key=f"neg_add_asking_{record['id']}", type="primary"):
+            start_analysis_with_asking_price(record)
         return
 
     manager = st.session_state.get("cw_negotiation_manager")
@@ -118,7 +128,7 @@ def render() -> None:
 
     st.caption(
         "All guidance uses this vehicle's saved analysis and your personal limits. "
-        "CarWise never predicts seller acceptance probability or hidden reservation prices."
+        "CareWise never predicts seller acceptance probability or hidden reservation prices."
     )
 
     # 1. Reference Anchors (only when backend strategy_eligible is True)
@@ -414,7 +424,7 @@ def render() -> None:
                     st.download_button(
                         "Download Negotiation Report (PDF)",
                         data=neg_pdf,
-                        file_name=f"carwise-negotiation-{record['id']}.pdf",
+                        file_name=f"carewise-negotiation-{record['id']}.pdf",
                         mime="application/pdf",
                         key=f"neg_pdf_dl_{record['id']}",
                     )
@@ -429,9 +439,9 @@ def _humanize(value) -> str:
     text = raw.replace("_", " ")
     for source, target in {
         "module1": "estimated price",
-        "module2": "market insights",
+        "module2": "vehicle market matches",
         "module3": "confirmed listing evidence",
-        "module4": "future value",
+        "module4": "price scenarios",
         "module5": "deal assessment",
         "module6": "negotiation guidance",
         "verified neighbors": "confirmed similar listings",

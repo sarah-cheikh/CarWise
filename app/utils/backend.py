@@ -43,7 +43,7 @@ def get_carwise_service() -> CarWiseService:
     except Exception as exc:
         LOGGER.exception("Could not initialize the CarWise analysis backend")
         raise BackendInitializationError(
-            "CarWise could not load its model and similarity data. Confirm that the "
+            "CareWise could not load its model and similarity data. Confirm that the "
             "saved model and similarity_pool.parquet are present and readable, then restart the app."
         ) from exc
 
@@ -635,9 +635,9 @@ def _render_running_analysis_status() -> None:
     if statuses:
         st.caption("Analysis progress")
         labels = {
-            "price_estimation": "Price estimate", "similar_vehicles": "Comparable listings",
-            "market_patterns": "Market insights", "depreciation_forecast": "Future value",
-            "deal_intelligence": "Deal assessment", "negotiation": "Negotiation workspace",
+            "price_estimation": "Price Estimation", "similar_vehicles": "Similar Vehicles",
+            "market_patterns": "Vehicle Market Matches", "depreciation_forecast": "Price Scenarios",
+            "deal_intelligence": "Deal Assessment", "negotiation": "Negotiation Assistant",
         }
         cols = st.columns(len(labels))
         for col, (key, label) in zip(cols, labels.items()):
@@ -652,7 +652,7 @@ def render_analysis_job_status() -> None:
     status = st.session_state.get("cw_live_submission_status", "idle")
     if status == "running":
         _render_running_analysis_status()
-    elif status == "failed" and st.session_state.get("cw_current_page") in {"new_analysis", "price_estimation"}:
+    elif status == "failed" and st.session_state.get("cw_current_page") in {"new_analysis", "analysis_overview", "price_estimation"}:
         error = st.session_state.get("cw_live_submission_error")
         st.error(f"Analysis failed. {error}" if error else "Analysis failed. Please review the vehicle details and try again.")
 
@@ -671,9 +671,9 @@ def render_module_state_notice(record: Mapping[str, Any], stage: str) -> bool:
     """Render a truthful module state; return True when no result is ready to render."""
     status = (record.get("module_status") or {}).get(stage)
     labels = {
-        "price_estimation": "Price estimate", "similar_vehicles": "Comparable listings",
-        "market_patterns": "Market insights", "depreciation_forecast": "Future value",
-        "deal_intelligence": "Deal assessment", "negotiation": "Negotiation workspace",
+        "price_estimation": "Price Estimation", "similar_vehicles": "Similar Vehicles",
+        "market_patterns": "Vehicle Market Matches", "depreciation_forecast": "Price Scenarios",
+        "deal_intelligence": "Deal Assessment", "negotiation": "Negotiation Assistant",
     }
     label = labels.get(stage, "Analysis")
     error = (record.get("module_errors") or {}).get(stage)
@@ -725,20 +725,17 @@ def get_optional_reference_image(record: Mapping[str, Any]) -> dict[str, Any] | 
     """Fetch CarImages reference image metadata only when CARIMAGES_API_KEY is configured."""
     if not os.getenv("CARIMAGES_API_KEY", "").strip():
         return None
-    analysis_id = str(record.get("id", ""))
-    cache = st.session_state.setdefault("cw_reference_images", {})
-    if analysis_id in cache:
-        return cache[analysis_id]
     try:
         from src.services.vehicle_image_service import VehicleImageService
 
         vehicle_features = record.get("vehicle_features") or {}
+        # VehicleImageService owns an expiry-aware disk cache. Avoid a second
+        # session cache here: CarImages URLs are signed and expire, so retaining
+        # one in browser session state can leave a stale image URL on the page.
         result = VehicleImageService(timeout_seconds=8.0).get_reference_image(vehicle_features)
-        cache[analysis_id] = result
         return result
     except Exception:
         LOGGER.debug("Optional CarImages reference image retrieval failed", exc_info=True)
-        cache[analysis_id] = None
         return None
 
 

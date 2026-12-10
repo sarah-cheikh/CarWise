@@ -7,16 +7,16 @@ from typing import Any
 from app.utils.constants import REASON_LABELS
 
 _ORDERED_REPLACEMENTS: tuple[tuple[str, str], ...] = (
-    ("module1 prediction interval", "the likely price range from the price model"),
+    ("module1 prediction interval", "the model's historical prediction interval"),
     ("module1 point prediction", "the estimated price from the price model"),
     ("module3 price stats", "prices of similar cars"),
     ("module1", "the price model"),
-    ("module2", "market insights"),
+    ("module2", "vehicle market matches"),
     ("module3", "similar cars"),
-    ("module4", "future value"),
-    ("module5", "the deal check"),
+    ("module4", "price scenarios"),
+    ("module5", "deal assessment"),
     ("module6", "negotiation"),
-    ("prediction interval", "likely price range"),
+    ("prediction interval", "model prediction interval"),
     ("price reference ineligible", "price reference unavailable"),
     ("comparables", "similar cars"),
     ("comparable", "similar car"),
@@ -63,30 +63,30 @@ def verdict_summary(summary: dict[str, Any]) -> dict[str, str]:
         return {
             "tone": "warning",
             "title": "Mixed signals",
-            "message": "Our price model and the similar cars on the market do not fully agree, so treat this price with care." + gap,
+            "message": "The model estimate and eligible comparable listings point in different directions. Review both references before drawing a conclusion." + gap,
         }
     if status == "underpriced":
         return {
             "tone": "success",
-            "title": "Priced below the usual range",
-            "message": "This car is cheaper than similar listings. Check its history and condition before getting too excited." + gap,
+            "title": "Below available price references",
+            "message": "The asking price is below the available model and comparable-listing references. Check vehicle history and condition; this is not a verified transaction value." + gap,
         }
     if status == "within_expected_range":
         return {
             "tone": "teal",
-            "title": "The price looks fair",
-            "message": "The asking price is in line with what similar cars are listed for." + gap,
+            "title": "Within available reference ranges",
+            "message": "The asking price falls within the available model and comparable-listing references. These are advertised prices, not completed sales." + gap,
         }
     if status == "overpriced":
         return {
             "tone": "danger",
-            "title": "Priced above the usual range",
-            "message": "Similar cars are listed for less. You have good arguments to negotiate." + gap,
+            "title": "Above available price references",
+            "message": "The asking price is above the available model and comparable-listing references. Review their coverage and uncertainty before deciding how to proceed." + gap,
         }
     return {
         "tone": "neutral",
         "title": "Not enough evidence for a clear verdict",
-        "message": "We could not find enough similar cars to judge this price with confidence." + gap,
+        "message": "There is not enough eligible evidence to compare the asking price with confidence." + gap,
     }
 
 
@@ -95,22 +95,22 @@ import re as _re
 _TEXT_RULES: tuple[tuple[str, str], ...] = (
     (r"module\s*1\s+model\s+estimate", "Price estimate"),
     (r"module\s*3\s+verified\s+comparable\s+listings", "Similar cars for sale"),
-    (r"module\s*4\s+conditional\s+future\s+ownership\s+projection", "Future value"),
-    (r"module\s*2\s+market\s+(?:context|patterns?)", "Market context"),
+    (r"module\s*4\s+conditional\s+future\s+ownership\s+projection", "Price Scenarios"),
+    (r"module\s*2\s+market\s+(?:context|patterns?)", "Vehicle Market Matches"),
     (r"the\s+conditional\s+projection\s+estimates", "we estimate"),
     (r"a\s+cross-sectional\s+advertised-price\s+projection", "a rough estimate based on today's asking prices of older cars"),
     (r"cross-sectional\s+advertised-price\s+projection", "rough estimate based on today's asking prices of older cars"),
-    (r"90%\s+prediction\s+interval", "likely price range"),
+    (r"90%\s+prediction\s+interval", "90% model prediction interval"),
     (r"eligible\s+verified\s+similar\s+listings", "very similar cars"),
     (r"verified\s+comparable\s+listings", "very similar cars"),
     (r"verified\s+similar\s+listings", "very similar cars"),
     (r"comparable\s+listings", "similar cars"),
     (r"conditional\s+future\s+ownership", "future"),
     (r"module\s*1", "price model"),
-    (r"module\s*2", "market insights"),
+    (r"module\s*2", "vehicle market matches"),
     (r"module\s*3", "similar cars"),
-    (r"module\s*4", "future value"),
-    (r"module\s*5", "deal check"),
+    (r"module\s*4", "price scenarios"),
+    (r"module\s*5", "deal assessment"),
     (r"module\s*6", "negotiation"),
     (r"advertised", "asking"),
 )

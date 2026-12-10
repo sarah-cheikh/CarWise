@@ -19,6 +19,16 @@ def load_market_overview() -> dict[str, object]:
     columns = ["make_clean", "reg_year", "vehicle_age", "mileage_km", "fuel_std", "transmission_std", "price_eur"]
     frame = pd.read_parquet(DATA_PATH, columns=columns)
     frame["price_eur"] = pd.to_numeric(frame["price_eur"], errors="coerce")
+    pool_count = len(frame)
+    price_recorded_count = int(frame["price_eur"].notna().sum())
+    coverage = {
+        "Manufacturer recorded": int(frame["make_clean"].notna().sum()),
+        "Registration year recorded": int(pd.to_numeric(frame["reg_year"], errors="coerce").notna().sum()),
+        "Mileage recorded": int(pd.to_numeric(frame["mileage_km"], errors="coerce").notna().sum()),
+        "Fuel recorded": int(frame["fuel_std"].notna().sum()),
+        "Transmission recorded": int(frame["transmission_std"].notna().sum()),
+        "Asking price recorded": price_recorded_count,
+    }
     valid = frame["price_eur"].between(PRICE_MIN_EUR, PRICE_MAX_EUR)
     priced = frame.loc[valid].copy()
     priced["mileage_km"] = pd.to_numeric(priced["mileage_km"], errors="coerce")
@@ -60,6 +70,9 @@ def load_market_overview() -> dict[str, object]:
         "fuels": fuels,
         "transmissions": transmissions,
         "listing_count": len(priced),
+        "pool_count": pool_count,
+        "price_recorded_count": price_recorded_count,
+        "feature_coverage": coverage,
         "price_median": float(priced["price_eur"].median()),
         "price_p25": float(priced["price_eur"].quantile(.25)),
         "price_p75": float(priced["price_eur"].quantile(.75)),

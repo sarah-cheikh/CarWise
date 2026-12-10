@@ -154,7 +154,7 @@ def test_similar_vehicle_page_explains_withheld_cross_list_price_evidence(monkey
 
 def test_vehicle_market_patterns_links_back_to_population_insights(monkeypatch):
     fake = attach(monkeypatch, market_patterns)
-    fake.button_overrides["Explore all Market Insights"] = True
+    fake.button_overrides["Explore Market Associations"] = True
     routes = []
     monkeypatch.setattr(market_patterns, "navigate_to", routes.append)
 
@@ -312,4 +312,4 @@ def test_empty_dashboard_renders_workflow_guidance(monkeypatch):
     for component in (data_tables, metric_cards, status_badges, workflow_navigation):
         monkeypatch.setattr(component, "st", fake)
     dashboard.render()
-    assert any("no vehicles have been evaluated" in str(args).casefold() for _, args, _ in fake.messages)
+    assert any("no vehicle analyses are available" in str(args).casefold() for _, args, _ in fake.messages)

@@ -136,9 +136,9 @@ def test_all_three_reports_are_readable_and_use_existing_results(carwise_inputs)
     buyer_text = _read_pdf(buyer)
     negotiation_text = _read_pdf(negotiation)
     assert "1. Price Estimation" in full_text
-    assert "2. Market Insights" in full_text
+    assert "2. Vehicle Market Matches" in full_text
     assert "3. Similar Vehicles" in full_text
-    assert "4. Future Value" in full_text
+    assert "4. Price Scenarios" in full_text
     assert "5. Deal Assessment" in full_text
     assert "6. Negotiation Assistant" in full_text
     assert "Module 1" not in full_text and "Module 6" not in full_text

@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import html
-
-import pandas as pd
 import streamlit as st
 
 from app.components.charts import build_deal_positioning_chart
+from app.components.empty_states import render_vehicle_required
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.status_badges import render_badge_html
 from app.utils.backend import get_active_live_analysis, render_module_state_notice
@@ -18,12 +16,13 @@ from app.utils.formatting import (
     format_delta_currency,
     format_status_label,
 )
+from app.utils.navigation import navigate_to, start_analysis_with_asking_price
 
 
 def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
-        st.info("Select or create a vehicle analysis to review the asking price.")
+        render_vehicle_required("Deal Assessment needs a selected vehicle analysis. Start one or reopen an analysis from Session History.", "deal_assessment_empty")
         return
     if render_module_state_notice(record, "deal_intelligence"):
         return
@@ -34,7 +33,6 @@ def render() -> None:
     model = assessment.get("model_comparison", {}) if isinstance(assessment, dict) else {}
     comp = assessment.get("comparable_comparison", {}) if isinstance(assessment, dict) else {}
     stats = comp.get("price_stats", {}) if isinstance(comp, dict) else {}
-    future = deal.get("future_ownership_outlook", {}) if isinstance(deal, dict) else {}
     ask = record.get("seller_asking_price_eur")
 
     raw_status = str(assessment.get("status", deal.get("status", "unavailable")))
@@ -94,7 +92,7 @@ def render() -> None:
             render_kpi_card(
                 "Model Reference",
                 format_currency(model_point, "EUR") if model_point is not None else "Unavailable",
-                f"Likely range: {format_currency_range(model_lo, model_hi, 'EUR')}" if model_lo is not None and model_hi is not None else _signal_text(model.get("signal")),
+                f"90% model prediction interval: {format_currency_range(model_lo, model_hi, 'EUR')}" if model_lo is not None and model_hi is not None else _signal_text(model.get("signal")),
                 badge=_signal_badge(model.get("signal")),
                 badge_tone=_signal_tone(model.get("signal")),
             )
@@ -102,7 +100,7 @@ def render() -> None:
             render_kpi_card(
                 "Confirmed Listings Reference",
                 format_currency(comp_med, "EUR") if comp_med is not None else "Unavailable",
-                f"Middle half (n={stats.get('n', '—')}): {format_currency_range(comp_p25, comp_p75, 'EUR')}" if comp.get("available") else "Requires >= 5 consistent confirmed listings",
+                f"Comparable middle half (n={stats.get('n', '—')}): {format_currency_range(comp_p25, comp_p75, 'EUR')}" if comp.get("available") else "Requires at least 5 consistent confirmed listings",
                 badge=_signal_badge(comp.get("signal")),
                 badge_tone=_signal_tone(comp.get("signal")),
             )
@@ -135,29 +133,15 @@ def render() -> None:
             st.info("The asking price sits within the available reference range(s). Focus inspection on condition, trim equipment, and documentation.")
         elif raw_status == "overpriced":
             st.warning("The asking price exceeds the available reference bound(s). Review comparable listings and prepare factual talking points before negotiating.")
+        if ask is None:
+            st.warning("No seller asking price was provided. Deal Assessment can show model and comparable references, but it cannot compare them with a seller's price.")
+            if st.button("Add an asking price to this vehicle", key=f"deal_add_asking_{record['id']}"):
+                start_analysis_with_asking_price(record)
 
-    # Section B: Future Ownership Outlook (Strictly Separated)
     with st.container(border=True):
-        render_section_header(
-            "Section B · Separate Future Ownership Outlook",
-            "Cross-sectional age/mileage scenarios are shown separately—they never adjust today's fair asking price or verdict.",
-        )
-        st.caption(f"Projection status: **{format_status_label(future.get('status', 'unavailable'))}**")
-        forecasts = future.get("forecasts", []) or []
-        supported = [row for row in forecasts if isinstance(row, dict) and row.get("status") == "estimated"]
-        if supported:
-            rows = [{
-                "Years from now": f"Year {row.get('forecast_horizon_years', '—')}",
-                "Projected age": f"{int(row['projected_vehicle_age_years'])} yr" if row.get("projected_vehicle_age_years") is not None else "Unavailable",
-                "Projected mileage": f"{int(round(float(row['projected_mileage_km']))):,} km" if row.get("projected_mileage_km") is not None else "Unavailable",
-                "Estimated asking price": format_currency(row.get("estimated_future_advertised_price_eur"), "EUR") if row.get("estimated_future_advertised_price_eur") is not None else "Unavailable",
-                "% of today's estimate": f"{float(row['value_retained_pct']):.1f}%" if row.get("value_retained_pct") is not None else "—",
-            } for row in supported]
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-        else:
-            st.info("No supported future price scenarios are available for the saved assumptions.")
-        for limitation in future.get("limitations", []) or []:
-            st.caption("• " + str(limitation))
+        render_section_header("Price Scenarios", "Review conditional age and mileage scenarios separately from today's asking-price assessment.")
+        if st.button("Open Price Scenarios", key=f"deal_open_scenarios_{record['id']}"):
+            navigate_to("depreciation_forecast")
 
 
 def _signal_text(value) -> str:

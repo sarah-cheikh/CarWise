@@ -8,6 +8,7 @@ import math
 import streamlit as st
 
 from app.components.charts import build_price_comparison_chart
+from app.components.empty_states import render_vehicle_required
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.vehicle_banner import render_vehicle_photo, vehicle_chips_html, vehicle_title
 from app.utils.backend import (
@@ -17,7 +18,7 @@ from app.utils.backend import (
     summarize_live_analysis,
 )
 from app.utils.formatting import format_currency, format_currency_range
-from app.utils.navigation import navigate_to
+from app.utils.navigation import navigate_to, start_analysis_with_asking_price
 from app.utils.plain_language import plain_reason, signal_phrase, verdict_summary
 
 
@@ -64,9 +65,9 @@ def _meaning_lines(summary: dict) -> list[str]:
         lines.append("**Market context:** no listing patterns matched this car.")
 
     if summary["depreciation_status"] == "available":
-        lines.append("**Future value:** scenarios for the next years are ready in step 4.")
+        lines.append("**Price Scenarios:** conditional age and mileage scenarios are available on that page.")
     else:
-        lines.append("**Future value:** can only be partly estimated for this car (see step 4).")
+        lines.append("**Price Scenarios:** some horizons may be outside the available data support.")
     return lines
 
 
@@ -102,8 +103,9 @@ def render() -> None:
         error = st.session_state.get("cw_live_submission_error")
         if st.session_state.get("cw_live_submission_status") == "failed" and error:
             st.error(f"The latest vehicle analysis failed. No new result is available. {error}")
+            render_vehicle_required("Choose a new vehicle analysis or reopen an available one from Session History.", "analysis_overview_failed")
         else:
-            st.info("No completed vehicle analysis is selected. Start with New Analysis.")
+            render_vehicle_required("No vehicle analysis is selected. Start a new analysis or reopen one from Session History.", "analysis_overview_empty")
         return
 
     if st.session_state.get("cw_just_completed_analysis_id") == record["id"]:
@@ -123,6 +125,14 @@ def render() -> None:
     comp_med = summary["comparable_median_eur"] if eligible else None
     comp_p25 = summary["comparable_p25_eur"] if eligible else None
     comp_p75 = summary["comparable_p75_eur"] if eligible else None
+    result = record.get("backend_result") or {}
+    market_patterns = result.get("market_patterns_result") or {}
+    rule_keys = (
+        "global_price_patterns", "within_brand_price_patterns",
+        "global_non_price_patterns", "within_brand_non_price_patterns",
+    )
+    matched_rule_count = sum(len(market_patterns.get(key) or []) for key in rule_keys)
+    matched_attributes = list(market_patterns.get("matched_attributes") or [])
 
     # 1. Hero: photo + car + verdict
     with st.container(border=True):
@@ -144,22 +154,45 @@ def render() -> None:
                 unsafe_allow_html=True,
             )
 
-    # 2. Three numbers that matter
-    a, b, c = st.columns(3)
-    with a:
-        render_kpi_card("Seller asking price", _price(ask), "What the seller wants", accent=True)
-    with b:
-        render_kpi_card("Estimated asking price", _price(est), "Typical price for this kind of car")
-    with c:
-        range_text = format_currency_range(lo, hi, "EUR") if lo is not None and hi is not None else "Unavailable"
-        render_kpi_card("Likely price range", range_text, "Most similar cars are listed in this range")
+    # 2. Market evidence leads the analysis; price modeling is one reference below.
+    with st.container(border=True):
+        render_section_header("Market evidence", "Compare available listings and matched market patterns first.")
+        evidence_cols = st.columns(2)
+        with evidence_cols[0]:
+            count = int(summary.get("verified_neighbor_count") or 0)
+            render_kpi_card(
+                "Similar Vehicles",
+                f"{count:,} confirmed" if count else "Not available",
+                f"Median asking price: {_price(comp_med)}" if eligible and comp_med is not None else "Price summary is unavailable for this match set.",
+            )
+            if st.button("Review Similar Vehicles", key=f"ov_market_similar_{record['id']}", use_container_width=True):
+                navigate_to("similar_vehicles")
+        with evidence_cols[1]:
+            render_kpi_card(
+                "Vehicle Market Matches",
+                f"{matched_rule_count:,} matched patterns" if matched_rule_count else "Not available",
+                f"{len(matched_attributes)} vehicle characteristics matched." if matched_attributes else "No characteristics matched in the available rules.",
+            )
+            if st.button("Review Vehicle Market Matches", key=f"ov_market_patterns_{record['id']}", use_container_width=True):
+                navigate_to("market_patterns")
+
+    with st.container(border=True):
+        render_section_header("Price references", "The asking price, comparable listings and model estimate are separate evidence.")
+        a, b, c = st.columns(3)
+        with a:
+            render_kpi_card("Seller asking price", _price(ask), "Price shown in the listing", accent=True)
+        with b:
+            render_kpi_card("Price estimate", _price(est), "M1 model estimate of advertised price")
+        with c:
+            range_text = format_currency_range(lo, hi, "EUR") if lo is not None and hi is not None else "Unavailable"
+            render_kpi_card("M1 90% prediction interval", range_text, "Historical model coverage; not the M3 comparable-price range")
 
     # 3. Chart
     if est is not None:
         with st.container(border=True):
             render_section_header(
                 "Where the asking price sits",
-                "The dashed line is the seller's price. The bars show what we expect for this kind of car.",
+                "The seller's ask, M1 estimate and historical prediction interval are separate from eligible M3 comparable prices.",
             )
             st.plotly_chart(
                 build_price_comparison_chart(
@@ -182,19 +215,26 @@ def render() -> None:
 
     _render_listing_unusualness(record)
 
-    # 5. Next steps
+    # 5. Price and decision support destinations
     with st.container(border=True):
-        render_section_header("What would you like to do next?")
-        n1, n2, n3 = st.columns(3)
-        with n1:
-            if st.button("See similar cars", key=f"ov_sim_{record['id']}", type="secondary", use_container_width=True):
-                navigate_to("similar_vehicles")
-        with n2:
-            if st.button("Check the deal in detail", key=f"ov_deal_{record['id']}", type="secondary", use_container_width=True):
-                navigate_to("deal_intelligence")
-        with n3:
-            if st.button("Prepare my negotiation", key=f"ov_neg_{record['id']}", type="primary", use_container_width=True):
-                navigate_to("negotiation")
+        render_section_header("Price and decision support", "Use these views to review the estimate, current asking price and conditional options.")
+        price_routes = (
+            ("price_estimation", "Price Estimation"),
+            ("deal_intelligence", "Deal Assessment"),
+            ("depreciation_forecast", "Price Scenarios"),
+        )
+        rows = (st.columns(2), st.columns(2))
+        for index, (route, label) in enumerate(price_routes):
+            with rows[index // 2][index % 2]:
+                if st.button(label, key=f"ov_destination_{route}_{record['id']}", use_container_width=True):
+                    navigate_to(route)
+        asking_is_valid = isinstance(ask, (int, float)) and math.isfinite(float(ask)) and ask > 0
+        with rows[1][1]:
+            if asking_is_valid:
+                if st.button("Negotiation Assistant", key=f"ov_neg_{record['id']}", type="primary", use_container_width=True):
+                    navigate_to("negotiation")
+            elif st.button("Add asking price to enable Negotiation Assistant", key=f"ov_neg_add_ask_{record['id']}", use_container_width=True):
+                start_analysis_with_asking_price(record)
 
     # 6. Details (kept, but out of the way)
     with st.expander("More details about how this verdict was built"):
@@ -238,7 +278,7 @@ def render() -> None:
                     st.download_button(
                         "Download full report (PDF)",
                         data=report_bytes,
-                        file_name=f"carwise-analysis-{record['id']}.pdf",
+                        file_name=f"carewise-analysis-{record['id']}.pdf",
                         mime="application/pdf",
                         key=f"analysis_pdf_download_{record['id']}",
                         use_container_width=True,
@@ -258,7 +298,7 @@ def render() -> None:
                     st.download_button(
                         "Download buyer summary (PDF)",
                         data=buyer_bytes,
-                        file_name=f"carwise-buyer-summary-{record['id']}.pdf",
+                        file_name=f"carewise-buyer-summary-{record['id']}.pdf",
                         mime="application/pdf",
                         key=f"buyer_pdf_download_{record['id']}",
                         use_container_width=True,

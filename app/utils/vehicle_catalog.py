@@ -17,6 +17,7 @@ _GENERIC_FAMILY_LABELS = {
 }
 _NUMERIC_LABEL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)")
 _DECIMAL_MODEL_LABEL = re.compile(r"[+-]?\d+\.\d+")
+MIN_MAKE_RECORDS = 20
 
 
 def _clean_family_label(value: object, *, field: str) -> str | None:
@@ -39,7 +40,7 @@ def _clean_family_label(value: object, *, field: str) -> str | None:
     return text
 
 
-def build_vehicle_catalog(frame: pd.DataFrame) -> dict[str, tuple[str, ...]]:
+def build_vehicle_catalog(frame: pd.DataFrame, min_make_records: int = MIN_MAKE_RECORDS) -> dict[str, tuple[str, ...]]:
     """Build deterministic make-to-model-family options from canonical pool columns."""
     required = {"make_clean", "model_clean"}
     if not required.issubset(frame.columns):
@@ -56,6 +57,8 @@ def build_vehicle_catalog(frame: pd.DataFrame) -> dict[str, tuple[str, ...]]:
         ~pairs["make_clean"].str.casefold().isin(_GENERIC_FAMILY_LABELS)
         & ~pairs["model_clean"].str.casefold().isin(_GENERIC_FAMILY_LABELS)
     ]
+    make_counts = pairs["make_clean"].value_counts()
+    pairs = pairs[pairs["make_clean"].isin(make_counts[make_counts >= min_make_records].index)]
     catalog: dict[str, tuple[str, ...]] = {}
     for make, models in pairs.groupby("make_clean", sort=True)["model_clean"]:
         catalog[make] = tuple(sorted(set(models), key=str.casefold))

@@ -31,6 +31,30 @@ def _ui_input(**updates):
     return values
 
 
+def test_reference_image_fetch_does_not_reuse_expired_session_url(monkeypatch):
+    from src.services import vehicle_image_service
+
+    calls = []
+
+    class _ImageService:
+        def __init__(self, **_kwargs):
+            pass
+
+        def get_reference_image(self, vehicle):
+            calls.append(dict(vehicle))
+            return {"retrieval_status": "available", "image_url": f"https://cdn.example/{len(calls)}.webp"}
+
+    monkeypatch.setattr(backend.os, "getenv", lambda key, default="": "configured" if key == "CARIMAGES_API_KEY" else default)
+    monkeypatch.setattr(vehicle_image_service, "VehicleImageService", _ImageService)
+    record = {"id": "same-analysis", "vehicle_features": {"make": "Volkswagen", "model": "Golf", "year": 2022}}
+
+    first = backend.get_optional_reference_image(record)
+    second = backend.get_optional_reference_image(record)
+
+    assert first["image_url"] != second["image_url"]
+    assert calls == [record["vehicle_features"], record["vehicle_features"]]
+
+
 class _ControlledManager:
     def __init__(self):
         self.futures = {}

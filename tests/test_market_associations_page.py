@@ -130,14 +130,17 @@ def test_market_associations_page_renders_real_rule_and_itemset_views(monkeypatc
 
     market_associations.render()
 
-    assert len(fake.figures) == 8
-    assert len(fake.frames) == 6
-    assert fake.frames[2]["If"].str.contains("Manual").any()
-    assert set(["If", "Then", "Support", "Confidence", "Lift"]).issubset(fake.frames[2].columns)
-    assert "Explanation" in fake.frames[4].columns
-    assert "Combination" in fake.frames[5].columns
+    assert len(fake.figures) == 4
+    assert len(fake.frames) == 2
+    assert fake.frames[0]["If"].str.contains("Manual").any()
+    assert set(["If", "Then", "Support", "Confidence", "Lift"]).issubset(fake.frames[0].columns)
+    assert "Explanation" in fake.frames[0].columns
+    assert "Combination" in fake.frames[1].columns
     assert any("975,463" in str(args) for name, args, _ in fake.messages if name == "metric")
-    assert any("584 generated rules" in str(args) for name, args, _ in fake.messages if name == "caption")
+    assert any(
+        name == "metric" and args[0] == "Rules passing current filters" and "saved rules" in str(args)
+        for name, args, kwargs in fake.messages
+    )
 
 
 def test_market_insights_links_to_selected_vehicle_patterns(monkeypatch):
@@ -180,12 +183,7 @@ def test_experiment_history_handles_missing_legacy_artifacts(monkeypatch):
     assert experiments.iloc[0]["status"].startswith("Completed")
     assert len(rules[experiments.iloc[0]["experiment_id"]]) == 1_085
 
-    fake = _FakeStreamlit()
-    monkeypatch.setattr(market_associations, "st", fake)
-    monkeypatch.setattr(market_associations, "_incomplete_experiment_attempts", lambda: [])
-    market_associations.render()
-    assert any("Only one completed" in str(args) for name, args, _ in fake.messages if name == "info")
-    assert len(fake.figures) == 4
+    # Experiment history is rendered on the separate Research & Methodology page.
 
 
 def test_experiment_rule_selection_and_filters():

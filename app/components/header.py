@@ -1,58 +1,41 @@
-"""Consistent workspace header with title, breadcrumb, and contextual CTA."""
+"""Compact application brand header and page title."""
 
 from __future__ import annotations
 
-import html
+from pathlib import Path
 
 import streamlit as st
 
-from app.utils.navigation import PAGES, get_active_analysis, get_current_page, navigate_to
+from app.utils.navigation import AREA_LABELS, PAGES, area_for_page, get_current_page
+
+
+LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo" / "carwise_logo.svg"
 
 
 def render_header() -> None:
-    """Render the top workspace header bar for the active page."""
+    """Keep the CareWise identity visible without a wide breadcrumb row."""
     page_key = get_current_page()
-    meta = PAGES.get(page_key, PAGES["dashboard"])
-    active = get_active_analysis()
+    meta = PAGES[page_key]
 
-    col_title, col_actions = st.columns([3.2, 1.05], vertical_alignment="center")
-
-    with col_title:
+    if LOGO_PATH.is_file():
+        logo = LOGO_PATH.read_text(encoding="utf-8")
         st.markdown(
-            '<div style="margin-bottom:0.15rem;">'
-            f'<div style="font-size:0.8rem;font-weight:600;color:#5B6B80;letter-spacing:0.02em;margin-bottom:0.2rem;">{html.escape(meta["breadcrumb"])}</div>'
-            f'<h1 style="font-size:2rem;font-weight:800;color:#14263D;margin:0;line-height:1.15;padding:0;">{html.escape(meta["title"])}</h1>'
-            f'<div style="font-size:1rem;color:#5B6B80;margin-top:0.25rem;">{html.escape(meta["subtitle"])}</div>'
-            "</div>",
+            f'<div class="cw-app-brand" role="img" aria-label="CareWise, used-car market intelligence and decision support">{logo}</div>',
             unsafe_allow_html=True,
         )
+    else:
+        st.markdown('<div class="cw-app-brand-name">CareWise</div>', unsafe_allow_html=True)
 
-    with col_actions:
-        cta_label = meta.get("cta_label")
-        cta_target = meta.get("cta_target")
-        is_workflow_target = cta_target in (
-            "price_estimation",
-            "market_patterns",
-            "similar_vehicles",
-            "depreciation_forecast",
-            "deal_intelligence",
-            "negotiation",
-            "analysis_overview",
-        )
-        if is_workflow_target and active is None:
-            cta_label = "New Analysis"
-            cta_target = "new_analysis"
+    if page_key == "landing":
+        return
 
-        if cta_label and cta_target:
-            if st.button(
-                cta_label,
-                key=f"header_cta_{page_key}",
-                type="primary",
-                use_container_width=True,
-            ):
-                navigate_to(cta_target)
-
+    area = area_for_page(page_key)
+    eyebrow = AREA_LABELS.get(area, "")
     st.markdown(
-        '<hr style="margin:0.7rem 0 0.9rem 0;border:none;border-top:1px solid #E2E8F0;"/>',
+        f'<div class="cw-page-heading">'
+        f'<div class="cw-page-context">{eyebrow}</div>'
+        f'<h1>{meta["title"]}</h1>'
+        f'<p>{meta["subtitle"]}</p>'
+        '</div>',
         unsafe_allow_html=True,
     )

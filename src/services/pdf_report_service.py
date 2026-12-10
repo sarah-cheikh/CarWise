@@ -97,9 +97,9 @@ def _reader_text(value: str) -> str:
         "module3_verified_comparables": "confirmed similar listings",
         "module3_price_reference_ineligible": "not enough confirmed listings with valid prices",
         "module1": "estimated price",
-        "module2": "market insights",
+        "module2": "vehicle market matches",
         "module3": "similar listings",
-        "module4": "future value",
+        "module4": "price scenarios",
         "module5": "deal assessment",
         "module6": "negotiation guidance",
         "fuel_std=": "Fuel: ",
@@ -421,7 +421,7 @@ class PDFReportService:
         self._paragraph(story, "An estimate of advertised listing prices is not a completed-sale price or a guarantee of value.", "Small")
 
     def _add_module2(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "2. Market Insights")
+        self._section(story, "2. Vehicle Market Matches")
         result = _mapping(analysis.get("market_patterns_result"))
         if not result:
             self._missing(story)
@@ -521,7 +521,7 @@ class PDFReportService:
         return []
 
     def _add_module4(self, story: list[Any], analysis: Mapping[str, Any]) -> None:
-        self._section(story, "4. Future Value")
+        self._section(story, "4. Price Scenarios")
         result = _mapping(analysis.get("depreciation_result"))
         if not result:
             self._missing(story)

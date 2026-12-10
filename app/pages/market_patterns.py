@@ -25,11 +25,18 @@ _GROUPS = (
 def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
-        st.info("Select or create a vehicle analysis to view market insights.")
+        st.info("Vehicle Market Matches compare saved associations with a selected vehicle's recorded attributes. Start a vehicle analysis or reopen one from this browser session first.")
+        c1, c2 = st.columns(2)
+        with c1:
+            if st.button("New Vehicle Analysis", key="vehicle_matches_start", type="primary", use_container_width=True):
+                navigate_to("new_analysis")
+        with c2:
+            if st.button("Open Session History", key="vehicle_matches_history", use_container_width=True):
+                navigate_to("analysis_history")
         return
     if render_module_state_notice(record, "market_patterns"):
         return
-    if st.button("Explore all Market Insights", key="vehicle_patterns_market_insights"):
+    if st.button("Explore Market Associations", key="vehicle_patterns_market_associations"):
         navigate_to("market_associations")
         return
 
@@ -70,7 +77,7 @@ def render() -> None:
         )
 
     if patterns.get("error"):
-        st.warning("Market insights could not be loaded for this vehicle.")
+        st.warning("Vehicle Market Matches could not be loaded for this vehicle.")
 
     # Matched & Omitted Attribute Chips
     with st.container(border=True):

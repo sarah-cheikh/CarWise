@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from app.components.charts import build_price_comparison_chart
+from app.components.empty_states import render_vehicle_required
 from app.components.metric_cards import render_info_card, render_kpi_card, render_section_header
 from app.utils.backend import get_active_live_analysis, summarize_live_analysis
 from app.utils.formatting import (
@@ -22,8 +23,9 @@ def render() -> None:
         error = st.session_state.get("cw_live_submission_error")
         if st.session_state.get("cw_live_submission_status") == "failed" and error:
             st.error(f"The latest vehicle analysis failed. No new estimate is available. {error}")
+            render_vehicle_required("Start another analysis or reopen an available one from Session History.", "price_estimation_failed")
         else:
-            st.info("No completed vehicle analysis is selected. Start with New Analysis.")
+            render_vehicle_required("No vehicle analysis is selected. Start a new analysis or reopen one from Session History.", "price_estimation_empty")
         return
 
     summary = summarize_live_analysis(record)

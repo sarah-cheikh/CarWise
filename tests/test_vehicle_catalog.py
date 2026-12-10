@@ -20,7 +20,7 @@ def test_catalog_uses_only_observed_canonical_make_and_model_families():
         "version": ["ST-Line", "Titanium", "Trend", "Other listing", "320d Touring", "Ignored", "Ignored"],
     })
 
-    catalog = build_vehicle_catalog(frame)
+    catalog = build_vehicle_catalog(frame, min_make_records=1)
 
     assert catalog == {"bmw": ("3er",), "ford": ("fiesta", "focus")}
     assert model_families_for_make(catalog, "ford") == ("fiesta", "focus")
@@ -40,7 +40,7 @@ def test_catalog_loader_reads_only_lookup_columns_and_uses_cache(monkeypatch):
 
     def read_parquet(path, *, columns):
         calls.append((path, columns))
-        return pd.DataFrame({"make_clean": ["ford"], "model_clean": ["focus"]})
+        return pd.DataFrame({"make_clean": ["ford"] * 20, "model_clean": ["focus"] * 20})
 
     monkeypatch.setattr(vehicle_catalog.pd, "read_parquet", read_parquet)
     vehicle_catalog._load_vehicle_catalog.clear()

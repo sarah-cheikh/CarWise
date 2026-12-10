@@ -1,0 +1,1516 @@
+% =====================================================================
+% carWise -- Beyond the Price
+% Academic Project Report -- ESI-SBA, IASD, 2026--2027
+% Compile with: pdflatex carwise_report.tex   (run twice for ToC/refs)
+% Figures are expected in the ./figures/ folder.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[english]{babel}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.7cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{1F3A66}
+\definecolor{deepnavy}{HTML}{0E2240}
+\definecolor{greytext}{HTML}{555555}
+
+\newcommand{\eur}{\texteuro}
+\newcommand{\EUR}{\texteuro\,}
+
+% --- Numbering: figures, tables, equations numbered per section ---
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
+
+% --- Headings ---
+\titleformat{\section}{\Large\bfseries\color{deepnavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .2ex}{1.5ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex minus .2ex}{1ex}
+
+% --- Captions ---
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\captionsetup[table]{position=top,justification=centering,singlelinecheck=true}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3ex}
+\setlist{itemsep=0.3ex,topsep=0.6ex}
+\renewcommand{\arraystretch}{1.15}
+
+% Convenience macros
+\renewcommand{\_}{\textunderscore\allowbreak{}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\figwidth}{\textwidth}
+
+
+% Running page furniture for a cleaner, consistent report layout.
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}carWise -- Academic Project Report}
+\fancyhead[R]{\small\color{greytext}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}\fancyfoot[C]{\small\color{navy}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\begin{document}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\setlength{\fboxsep}{14pt}
+
+\begin{minipage}[c][0.86\textheight][c]{0.91\textwidth}
+\centering
+\includegraphics[width=3.4cm]{figures/logo_esi.png}\par\vspace{0.5cm}
+{\color{deepnavy}\bfseries\large École Supérieure en Informatique\\
+Sidi Bel Abbès (ESI-SBA)}\par\vspace{0.15cm}
+{\color{navy}IASD -- Intelligence Artificielle et Science des Données}\par\vspace{0.45cm}
+{\color{navy}\rule{6cm}{0.6pt}}\par\vspace{0.5cm}
+{\color{navy}\scshape\bfseries\footnotesize A C A D E M I C \quad P R O J E C T \quad R E P O R T}\par\vspace{1.4cm}
+{\color{deepnavy}\fontsize{42}{48}\selectfont\bfseries C\,A\,R\,W\,I\,S\,E}\par\vspace{0.45cm}
+{\color{deepnavy}\rule{2cm}{2pt}}\par\vspace{0.8cm}
+{\color{navy}\fontsize{25}{29}\selectfont\bfseries Beyond the Price}\par\vspace{0.4cm}
+{\color{navy}\large\itshape Intelligent Insights for the Used-Car Market}\par\vspace{0.65cm}
+{\color{greytext} Unsupervised Market Pattern Discovery and Intelligent Decision Support\\ with Supporting Price Estimation}\par\vspace{0.35cm}
+{\small\color{navy}\textbf{Project repository:} \url{https://github.com/sarah-cheikh/CarWise}}\par\vfill
+\begin{minipage}[t]{0.46\textwidth}\raggedright
+{\color{navy}\scshape\bfseries\small Prepared by}\par\vspace{0.15cm}
+Madani Bouchra\\Cheikh Sarah
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\raggedleft
+{\color{navy}\scshape\bfseries\small Supervised by}\par\vspace{0.15cm}
+Dr Dif Nassima
+\end{minipage}\par\vspace{0.65cm}
+{\color{greytext}\small Academic year 2026--2027}
+\end{minipage}%
+}
+\end{titlepage}
+
+% =====================================================================
+%  FRONT MATTER
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Assessing used-car listings can be challenging because buyers must interpret a large number of advertisements whose asking prices and vehicle characteristics vary considerably. This project presents carWise, an academic decision-support prototype designed to support the analysis of used-car listings through unsupervised market-pattern discovery, complementary supervised price estimation, and evidence-based decision-support procedures.
+
+The principal analytical contribution is Module~2 (M2), which applies the FP-Growth algorithm to representative listing transactions to discover frequent combinations of vehicle characteristics and advertised-price categories. The final global mining run uses 975,463 representative listing-group transactions and retains 101 global price-related association rules under the selected mining and filtering configuration. A minimum-support sensitivity analysis examines how the number of discovered patterns changes as the threshold is varied. These rules describe recurring co-occurrence relationships; they do not establish causality or predict an individual listing's price.
+
+A complementary supervised component, Module~1 (M1), formulates advertised-price estimation as a regression task and selects HistGradientBoosting from the evaluated candidates. Grouped cross-validation provides development-stage evidence while reducing overlap between related listing groups. Conformal prediction is investigated as a way to communicate uncertainty, with the limitations of the calibration procedure and deployed artifact documented.
+
+Supporting components extend the analysis through similar-listing retrieval (M3), conditional price scenarios (M4), deterministic deal assessment (M5), and evidence-based negotiation support (M6). An additional unsupervised component investigates unusual-listing detection with Isolation Forest (M8). A packaged Configuration A artifact supplies an optional score-only result in the current application; no serving threshold or anomaly flag is applied, and the output is not a validated fraud or overpricing detector.
+
+The carWise application brings the developed analytical components together in an academic prototype. Its proposed information architecture organizes the user experience into Market Insights, Vehicle Evaluation, Negotiation Assistant, and Price Scenarios. This redesign is distinguished from the current implemented application wherever implementation has not yet been completed. carWise estimates advertised listing prices rather than verified transaction prices, and its outputs remain subject to dataset, currency-provenance, calibration, retrieval, and decision-rule limitations. It is intended to organize available evidence and support user assessment, not to guarantee a purchasing or negotiation outcome.
+
+\medskip
+\noindent\textbf{Keywords:} used-car listings; unsupervised learning; association-rule mining; FP-Growth; advertised-price estimation; HistGradientBoosting; Isolation Forest; decision support.
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+%  1 INTRODUCTION
+% =====================================================================
+\section{Introduction}
+
+\subsection{Background and Motivation}
+The used-car market offers buyers a wide range of vehicles with different characteristics, conditions, and advertised prices. Assessing whether a listing is reasonably priced can therefore be difficult, particularly when buyers must compare vehicles that differ in age, mileage, engine specifications, equipment, and other attributes.
+
+Online listings provide access to a large amount of market information, but this information is distributed across individual advertisements. A buyer may need to examine many listings to identify vehicles with similar characteristics, understand common price ranges, and assess whether an asking price is consistent with the available market evidence.
+
+Machine-learning and data-mining methods can help to organise this information. Regression models can estimate advertised prices from vehicle characteristics, while association-rule mining~\cite{agrawal1993} can reveal recurring combinations of attributes within a collection of listings. When combined with comparable-vehicle retrieval and transparent decision-support logic, these methods can provide users with a more structured way to examine a listing.
+
+This project introduces carWise, an academic prototype designed to support the analysis of used-car advertised prices and related market information.
+
+\subsection{Problem Statement}
+The used-car market contains a large number of vehicle listings whose advertised prices vary according to several characteristics, including make, model, age, mileage, fuel type, transmission, body type, and engine power. Buyers may find it difficult to understand how these characteristics occur together across listings and to assess an individual asking price using the information available in advertisements. A numerical price estimate alone does not explain recurring market patterns, while browsing individual listings does not provide a systematic view of the combinations associated with different advertised-price categories.
+
+carWise addresses this problem through a decision-support approach that places unsupervised market-pattern discovery at its centre and complements it with supervised advertised-price estimation and supporting analysis tools. The principal objective is to discover interpretable associations between vehicle characteristics and advertised-price categories, then make relevant evidence accessible through an integrated application prototype.
+
+The project focuses on advertised listing prices. It does not attempt to predict verified transaction prices, determine a vehicle's mechanical condition, or guarantee that a listing represents a good purchase.
+
+\subsection{Project Objectives}
+The specific objectives are:
+\begin{enumerate}
+  \item To apply unsupervised association-rule mining to discover interpretable relationships between vehicle characteristics and advertised-price categories.
+  \item To examine the effect of minimum-support settings on the patterns retained by FP-Growth.
+  \item To develop a complementary supervised model for estimating advertised listing prices.
+  \item To retrieve similar listings and communicate the availability and limitations of comparison evidence.
+  \item To provide conditional price scenarios and deterministic deal/negotiation support.
+  \item To integrate the analytical components into an academic decision-support prototype.
+  \item To investigate Isolation Forest unusualness scoring and verify its optional, non-blocking, score-only application integration.
+\end{enumerate}
+
+\subsection{Proposed Solution: carWise}
+carWise combines analytical components that have distinct responsibilities:
+\begin{itemize}
+  \item \textbf{Module 2 -- Market Pattern Discovery:} the principal unsupervised contribution, using FP-Growth to discover recurring combinations of vehicle characteristics and advertised-price categories.
+  \item \textbf{Module 1 -- Price Estimation:} a complementary supervised regression component that estimates advertised listing prices.
+  \item \textbf{Modules 3--6:} supporting components for similar-listing retrieval, conditional price scenarios, deterministic deal assessment, and negotiation preparation.
+  \item \textbf{Module 8 -- Unusual-Listing Detection:} an additional unsupervised Isolation Forest score, exposed as an optional experimental result with no serving threshold or flag.
+\end{itemize}
+
+The proposed redesigned information architecture organizes these analytical responsibilities into four user experiences:
+
+\begin{table}[htbp]
+\centering
+\caption{Proposed mapping between carWise user experiences and analytical modules}\label{tab:experience-map}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}X}
+\toprule
+\textbf{User experience} & \textbf{Analytical responsibility}\\
+\midrule
+Market Insights & M2 FP-Growth association-rule exploration.\\
+Vehicle Evaluation & M1 advertised-price estimation, M3 similar-listing retrieval, M5 deal assessment, and an optional experimental M8 score with no threshold or flag.\\
+Negotiation Assistant & M6 negotiation preparation using M1/M3 evidence, with M5 as supplementary context.\\
+Price Scenarios & M4 conditional age/mileage scenarios.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+M2's global pattern-discovery explorer is distinct from any vehicle-specific matched-pattern context that may be shown during Vehicle Evaluation. The four-experience structure describes the redesigned application architecture. It should not be confused with the current application navigation or with functionality that has not yet been implemented and verified.
+
+```latex
+\subsection{Scope and Limitations of the Project}
+
+The project focuses on used-car listings represented in the selected
+KTHESAT dataset~\cite{kthesat}, within a European market context.
+The target variable is the advertised listing price expressed in euros.
+The project combines price estimation, association-rule mining,
+similar-vehicle retrieval, conditional price scenarios, and
+rule-based deal and negotiation support. However, its scope is subject
+to several data-related, methodological, and implementation limitations.
+
+\begin{itemize}
+  \item \textbf{Initial Algerian market data collection:}
+  The project was initially intended to study the Algerian used-car
+  market using listings collected from Ouedkniss. However, exploratory
+  data collection revealed that a substantial proportion of listings
+  did not contain an explicit asking price. Since price information
+  was essential for several planned analyses, particularly price
+  estimation and price-related market pattern discovery, the collected
+  data was not sufficiently suitable for conducting these experiments
+  reliably. Consequently, an alternative dataset was selected.
+  This change in scope means that the final results do not directly
+  represent the Algerian used-car market.
+
+  \item \textbf{Dataset representativeness:}
+  An alternative dataset, D1, was also considered during dataset
+  selection. Earlier project notes described a concentration of
+  high-priced and luxury vehicles, raising concerns about its
+  representativeness of lower-priced and mainstream segments. The prior
+  project reference identifies an AutoScout24 listings dataset hosted
+  on Zenodo~\cite{autoscoutd1}; its record reports about 120,000 listings
+  and a 548.6 MB CSV. The full file was not analyzed for this report, so
+  the reported concentration could not be independently quantified or
+  visualised. It is retained as a dataset-selection rationale rather
+  than a reproduced result. The selected KTHESAT dataset was used as the
+  primary basis for experiments.
+  Nevertheless, its own market composition and European context
+  limit the generalisation of the findings to other markets and
+  vehicle segments.
+
+  \item \textbf{Advertised prices rather than transaction prices:}
+  The estimated price represents an advertised-price estimate,
+  not a verified transaction value. The dataset does not establish
+  the final amount paid by buyers, and the difference between
+  asking prices and actual transaction prices cannot be evaluated.
+
+  \item \textbf{Association-rule interpretation:}
+  The association rules describe co-occurrence patterns among
+  vehicle attributes and price categories. They identify statistical
+  associations but do not establish causal relationships or explain
+  why particular combinations occur.
+
+  \item \textbf{Similar-vehicle retrieval evaluation:}
+  The retrieval module provides candidate comparisons based on
+  feature similarity. However, the project does not have
+  ground-truth relevance labels or expert-validated matches to
+  establish retrieval accuracy objectively. Furthermore, feature
+  similarity does not automatically imply that two listings have
+  comparable prices, particularly when market or currency
+  compatibility cannot be verified.
+
+  \item \textbf{Conditional price scenarios:}
+  The scenarios are hypothetical model estimates based on
+  cross-sectional listing data. They do not represent observed
+  depreciation, establish causal effects of vehicle characteristics,
+  or forecast the future price of an individual vehicle.
+
+  \item \textbf{Deal intelligence:}
+  Deal-related assessments rely on deterministic rules and the
+  available listing evidence. They should be interpreted as
+  indicative assessments rather than verified classifications
+  of whether a vehicle is objectively a good or bad deal.
+
+  \item \textbf{Negotiation support:}
+  The negotiation module provides evidence-based suggestions and
+  hypothetical offer scenarios. It does not predict seller
+  acceptance, reveal seller reservation prices, or measure
+  actual buyer savings. The effectiveness of its recommendations
+  has not been validated through real negotiation outcomes.
+
+  \item \textbf{Anomaly detection:}
+  The optional Isolation Forest component returns a continuous unusualness score based on vehicle and listing-context features; it excludes advertised price and applies no cutoff or flag. The score is experimental, has no ground-truth anomaly-label validation, and is not evidence of fraud, a defect, or mispricing.
+
+  \item \textbf{Prototype and deployment limitations:}
+  carWise is an academic prototype designed to demonstrate the
+  integration of the developed analytical modules. It is not
+  a production-ready commercial service, and its outputs depend
+  on the quality, coverage, and consistency of the underlying
+  dataset.
+\end{itemize}
+
+These limitations define how the results should be interpreted.
+carWise is intended to organise and present available evidence
+to support a user's assessment, rather than replace independent
+vehicle inspection or guarantee a purchasing decision. In particular,
+the findings should be understood within the context of the selected
+European dataset and should not be generalised to Algerian used-car
+prices or to market segments that are insufficiently represented.
+
+
+\begin{cadre}{How to interpret carWise outputs}
+M1 estimates advertised listing prices; M2 describes co-occurrence; M3 retrieves candidate comparables; M4 presents conditional scenarios; and M5--M6 apply decision-support logic. None of these outputs establishes a vehicle's verified transaction value or guarantees a purchase outcome.
+\end{cadre}
+
+\subsection{Report Organisation}
+The remainder of this report is organised as follows:
+\begin{itemize}
+  \item \textbf{Section~\ref{sec:data} -- Data and Experimental Protocol:} describes the dataset, its provenance, preprocessing procedures, feature preparation, and experimental data protocol.
+  \item \textbf{Section~\ref{sec:m2} -- Module 2: Market Pattern Discovery:} explains the transaction construction, FP-Growth algorithm, association-rule measures, mining configuration, experimental results, and support-threshold sensitivity analysis.
+  \item \textbf{Section~\ref{sec:m1} -- Module 1: Used-Car Price Estimation:} presents the regression problem, candidate models, grouped cross-validation experiments, conformal prediction approach, results, and limitations.
+  \item \textbf{Section~\ref{sec:support} -- Supporting Decision-Support Modules:} describes similar-vehicle analysis, conditional price scenarios, deal intelligence, and negotiation intelligence.
+  \item \textbf{Section~\ref{sec:app} -- Application Implementation:} presents the Streamlit application architecture, user workflow, integration of the analytical components, and implementation limitations.
+  \item \textbf{Section~\ref{sec:disc} -- Discussion, Conclusion, and Future Work:} summarises the contributions and findings, discusses the project's limitations, and identifies possible directions for further development.
+\end{itemize}
+
+% =====================================================================
+%  2 DATA AND EXPERIMENTAL PROTOCOL
+% =====================================================================
+\section{Data and Experimental Protocol}\label{sec:data}
+
+This section introduces the dataset used in carWise, sets out the preprocessing procedures adopted by the principal learning modules, and defines the experimental protocols used to assess the implemented system. Detailed model-comparison results and association-rule findings are reserved for the corresponding module sections.
+
+The distinction between the two principal learning tasks is fundamental. Module~1 (M1) performs supervised regression on advertised vehicle prices, whereas Module~2 (M2) applies association-rule mining to discretised listing attributes. Although both modules originate from the same processed dataset, they rely on different analytical representations and preparation procedures.
+
+Evaluation procedures likewise differ by module:
+\begin{itemize}
+  \item M1 comprises a historical grouped train/calibration/test split, subsequent grouped cross-validation on a frozen development population, conformal calibration diagnostics, and a post-selection resplit sensitivity analysis.
+  \item M2 evaluates the stability and number of discovered association patterns under different minimum-support thresholds.
+  \item M3 is assessed through retrieval diagnostics rather than labelled relevance accuracy.
+  \item M4--M6 are implemented decision-support components whose operation is described, but which have no independent predictive-performance evaluations.
+\end{itemize}
+
+\subsection{Dataset Description and Provenance}
+
+\subsubsection{Dataset source and characteristics}\label{sec:provenance}
+The project uses a dataset snapshot designated D2, documented in the repository as the European Used Cars 100k Sample by KTHESAT and hosted on Hugging Face~\cite{kthesat}. The repository README records the licence as CC-BY-NC-4.0. However, the available provenance record contains neither an immutable upstream revision identifier nor a retrieval timestamp, and the applicability of the recorded licence to the local snapshot has not been verified. Moreover, the local data contain approximately two million records, which does not correspond directly to the ``100k'' wording in the dataset name. The precise upstream revision represented by the local snapshot therefore cannot be established from the available evidence.
+
+The raw local D2 file contains 2,003,645 rows and 26 columns, whereas the processed file underlying the reported experiments contains 2,003,635 rows and 33 columns. The processed file is the dataset reference recorded in the frozen M1 development manifest, the completed Stage~2B runs, the Stage~2C runs, the final M2 run, the M2 support-sensitivity run, and the M3 retrieval runs. Reported experiments should consequently be understood as based on this processed snapshot, not on a fresh reconstruction from the raw file.
+
+The raw schema includes listing identifiers and source metadata, seller country, make and model, version, advertised price, previous advertised price, price evaluation, mileage, registration information, engine power, fuel, transmission, body type, colour, drive type, doors, seats, seller city, image count, accident-free status, and listing timestamps. Listings originate from six recorded source sites: AutoScout24, mobile.de, Marktplaats, Willhaben, Switzerland, and Autohus. The largest seller-country groups in the raw snapshot are Germany, the Netherlands, Italy, Austria, Spain, Belgium, Switzerland, and France, with smaller numbers from additional countries.
+
+The recorded \code{first\_seen\_at} values span 20 September 2026 to 15 October 2026. The provenance audit cautions that these are timestamp strings and that the field names alone do not establish the precise event represented. The dates should therefore not be interpreted as a verified publication history. The dataset is a cross-sectional listing snapshot rather than a longitudinal record of vehicle transactions or price changes. Table~\ref{tab:snapshot} summarises the snapshot and its provenance.
+
+\paragraph{Unresolved raw-to-processed differences.}
+The raw and processed files differ by ten rows and seven columns. The provenance audit also records differences in the number of rows flagged by the feed-error rule and in the maximum value of \code{price\_eur}. The available cleaning code does not explain these discrepancies, and the evidence package includes no row-level transformation manifest or exclusion list. The notebook's in-memory normalisation of the raw file preserves all raw rows and does not reproduce the processed file. These differences remain unresolved. All experimental descriptions in this report therefore refer to the processed file used by the saved experiments.
+
+\paragraph{Currency interpretation.}
+The repository documentation identifies the price field as \code{price\_eur}, and the project treats it as an advertised price denominated in euros. Nevertheless, the dataset has no explicit currency column, and neither an independent currency conversion nor upstream currency provenance was verified. The euro denomination should therefore be understood as the project's recorded interpretation of the field, not as an independently verified property of every original listing.
+
+\begin{cadre}{Data provenance qualification}
+The raw-to-processed difference is unresolved, and the exact upstream revision and currency-conversion history are not verified. The analyses in this report refer to the saved processed snapshot and should be interpreted within those limits.
+\end{cadre}
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset snapshot and provenance summary}\label{tab:snapshot}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}X}
+\toprule
+\textbf{Item} & \textbf{Recorded information}\\
+\midrule
+Dataset designation & D2, documented as ``European Used Cars 100k Sample'' by KTHESAT\\
+Upstream location & Hugging Face dataset repository: \code{KTHESAT/european-used-cars-100k-sample}\\
+Licence recorded in README & CC-BY-NC-4.0; applicability to the local snapshot remains unverified\\
+Raw local file & 2,003,645 rows $\times$ 26 columns\\
+Processed experimental input & 2,003,635 rows $\times$ 33 columns\\
+Recorded source sites & AutoScout24, mobile.de, Marktplaats, Willhaben, Switzerland, Autohus\\
+Observation period indicated by \code{first\_seen\_at} & 20 September 2026 to 15 October 2026; event semantics are not verified\\
+Currency field & No dedicated currency column is present\\
+Transaction outcomes & No observed sale price, sale date, or delisting outcome is available\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Target variable and scope of prediction}
+The target of M1 is the listing's advertised asking price, represented by \code{price\_eur} and transformed using the natural logarithm:
+\begin{equation}
+  y = \ln(\texttt{price\_eur}).
+\end{equation}
+The feature-building procedure requires the price to be present and strictly positive. The price is the target variable and is not supplied to the regression estimator as an input feature.
+
+An advertised asking price is not equivalent to the amount ultimately paid by a buyer. The dataset contains no completed-sale prices, sale dates, or delisting outcomes, nor does it provide an observed negotiation result. The model therefore estimates listing-price levels from listing attributes; it does not estimate transaction value, a negotiated discount, or realised buyer savings. Any price ranges, price bands, comparisons, or scenarios presented elsewhere in the report must retain this interpretation.
+
+The fields \code{price\_evaluation} and \code{previous\_price\_eur} are excluded from the M1 predictors. In particular, \code{previous\_price\_eur} is not accompanied by a paired timestamp and cannot be treated as a reliable price history. The field \code{source\_site} is excluded from the primary M1 model and is used only in a separate ablation.
+
+\subsubsection{Dataset limitations and listing-group definition}\label{sec:grouping}
+The field \code{id} identifies a listing record; it does not establish the persistent identity of a physical vehicle. To reduce the risk of related or near-duplicate listing records being distributed across different data partitions, the project defines a candidate listing-group proxy named \code{normalized\_listing\_group\_id}. The grouping procedure uses the exact tuple
+\begin{equation}
+  \left(\texttt{make\_clean},\ \texttt{model\_clean},\ \texttt{reg\_year},\ \texttt{mileage\_km},\ \texttt{price\_eur}\right).
+\end{equation}
+A record with a missing component in this key, including a recognised missing-value token, is assigned its own singleton group. Group assignment does not itself delete records. The processed population contains 1,639,617 normalized listing groups before the M1 feed-error exclusions.
+
+This key is a practical partitioning proxy, not proof that all records in a group describe the same physical car. Distinct vehicles can share the same make, model, registration year, mileage, and asking price. Conversely, reposted listings for the same vehicle can fall into different groups if one or more key values differ. The grouping procedure thus reduces one form of potential leakage but cannot guarantee vehicle-level separation.
+
+The data also do not support chronological future-market evaluation, evaluation on future unseen listings, longitudinal depreciation analysis, or the tracking of price changes for the same vehicle, because the snapshot lacks both a verified temporal sequence of observations and a persistent vehicle identity. These limitations constrain the interpretation of M4 scenarios and all claims about market evolution.
+
+\subsection{Data Preprocessing}
+This subsection first describes the cleaning operations shared by the modules and then the preparation specific to M1 and M2. Figure~\ref{fig:price-dist} shows the distribution of advertised prices, from which the prediction target is derived, in the raw snapshot.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/image_761e3a.png}
+\caption{Distribution of advertised listing prices in the raw D2 snapshot (2,003,645 listings, before cleaning). The final displayed bin accumulates prices above the 99th percentile (\EUR164,900) because the visualisation is clipped, not because observations are removed. The upper tail remains in the dataset.}\label{fig:price-dist}
+\end{figure}
+
+Figure~\ref{fig:pipeline} summarises how the listings are prepared before they reach the analytical components. The shared stages of inspection and cleaning precede a preparation step that is specific to each module.
+
+The shared stages lead to the processed file that underlies the reported experiments; the unresolved differences between the raw and processed files are discussed in Section~\ref{sec:provenance}. Beyond that point the preparation differs by module: M1 retains listing rows and fits its encoders and statistics on training rows only, M2 selects one representative listing per normalised group and discretises attributes into bands, and M3 works with normalised vehicle attributes. Missing values are consequently treated according to the needs of each module (Section~\ref{sec:cleaning}) and not identically across them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_2.jpg}
+\caption{Data processing pipeline for the D2 listings. The shared stages produce the prepared (processed) dataset, after which preparation is specific to each module; the figure does not imply that every transformation is applied identically to every module.}\label{fig:pipeline}
+\end{figure}
+
+\subsubsection{General cleaning and normalisation}\label{sec:cleaning}
+The preparation notebooks describe the cleaning process as non-destructive. Raw columns are retained, and the project applies no universal row-deletion or imputation policy. In particular, no generic interquartile-range procedure removes all upper-tail observations: high prices are retained unless they satisfy a documented feed-error rule.
+
+A shared normalisation procedure is applied before the module-specific preparation steps:
+\begin{itemize}
+  \item \textbf{Missing-value tokens.} Empty strings and common textual tokens, including \code{none}, \code{nan}, \code{null}, \code{n/a}, \code{na}, hyphens, and \code{unknown}, are treated as missing values.
+  \item \textbf{Make and model.} Values are converted into lower-case, whitespace-normalised keys, with selected verified aliases standardised (for example, \code{vw} to \code{volkswagen} and \code{mercedes} to \code{mercedes-benz}).
+  \item \textbf{Categorical attributes.} Multilingual and inconsistent source values are harmonised: encoding artefacts are repaired, accents are folded, and ordered regular-expression rules map fuel, transmission, body-type, and colour values to standard categories. Unmatched values are mapped to an \code{other} category.
+  \item \textbf{Seller country.} Country codes are converted to uppercase.
+  \item \textbf{Numeric validity.} Non-positive horsepower is marked as missing, as are mileage values above 1,000,000~km. Zero mileage is also marked missing for vehicles with a registration year no later than 2023.
+\end{itemize}
+
+Vehicle age is derived from the snapshot year and registration year. The available M2 evidence attests to the use of 2026 as the snapshot year, but the schema file defining the constant was not included in the evidence package; this implementation detail should be checked against the source before final submission.
+
+Registration dates are parsed using several supported formats. For the Marktplaats and Willhaben sources, registration dates are masked as placeholders under the production site-specific policy. The procedure also creates investigation flags for suspicious prices, unusually low or high horsepower, and future registration dates. These flags support data inspection and do not, by themselves, imply row deletion.
+
+\paragraph{Module-dependent treatment of missingness.}
+Missing values are handled according to the needs of each module. Several raw attributes are highly incomplete. For example, \code{drive\_type} is entirely unpopulated when null and blank values are considered together; \code{previous\_price\_eur}, \code{doors}, \code{seats}, \code{accident\_free}, and \code{price\_evaluation} also contain substantial missingness. Blank strings are important for \code{body\_type} and \code{color}, for which null counts alone understate effective missingness. The processed file contains additional missing values in \code{power\_hp} and \code{mileage\_km}, consistent with the numeric-validity rules. Figure~\ref{fig:missing} gives an overview of null-value shares.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/image_761e79.png}
+\caption{Null-value shares for the 20 raw D2 columns with the highest missingness. Blank strings are counted separately and are not represented in the plotted null shares; this is particularly relevant for \code{body\_type} and \code{color}.}\label{fig:missing}
+\end{figure}
+
+\subsubsection{M1: Regression preprocessing and feature construction}
+M1 applies a sequence of operations designed to preserve group separation and to prevent information from the calibration or test partitions from influencing feature construction:
+\begin{enumerate}
+  \item Shared normalisation and listing-group assignment are performed on the processed population.
+  \item The historical training, calibration, and test partitions are created using the normalized listing groups.
+  \item Verified feed-error rows are excluded separately within each partition.
+  \item Feature construction and learned preprocessing statistics are fitted using training rows only.
+\end{enumerate}
+
+\paragraph{Feed-error exclusion.}
+The feed-error rule flags records whose advertised price is exactly \EUR999,999 or exceeds \EUR1,000,000, except for a documented set of retained exotic makes and selected make/model combinations. The processed experimental input contains 83 flagged rows. These rows are excluded after the historical partitions have been assigned, so their removal does not change the group assignment used for the split. The current raw view produces 89 flags, another manifestation of the unresolved raw-to-processed discrepancy described in Section~\ref{sec:provenance}.
+
+\paragraph{Feature set.}
+The primary M1 feature set contains the nine inputs listed below.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\code{vehicle\_age} & \code{mileage\_km} & \code{power\_hp}\\
+\code{make\_clean} & \code{model\_clean} & \code{fuel\_std}\\
+\code{transmission\_std} & \code{body\_type\_std} & \code{seller\_country}\\
+\end{tabular}
+\end{center}
+Identifiers, target-derived information, metadata, timestamps, \code{price\_evaluation}, and \code{previous\_price\_eur} are excluded. \code{drive\_type} is excluded because the column contains no populated values. An assertion in the feature-building pipeline prevents forbidden columns from entering the model matrix.
+
+\paragraph{Training-only preprocessing.}
+Preprocessing statistics are learned from training rows only. Make/model combinations with fewer than 50 training observations are mapped to a \code{rare\_model} category, and missing categorical values are represented by the string \code{Missing}. In the primary configuration, numeric missing values are retained and handled natively by the estimator. An alternative group-median configuration imputes horsepower using a hierarchy of make/model/fuel, make/fuel, make, and global medians, and imputes mileage using registration-year medians; these medians are learned from training rows.
+
+\paragraph{Encoding.}
+For the primary HistGradientBoosting pipeline, make and model are target-encoded using a continuous target, with automatic smoothing, five-fold internal cross-validation, and random state 42. The remaining categorical features are ordinal-encoded, with explicit codes for unknown and missing values, and passed to the estimator as categorical features. A group-aware alternative changes the make/model encoding procedure while leaving the other parts of feature construction unchanged.
+
+\paragraph{Comparability across candidates.}\label{sec:candidate-preprocessing}
+The saved historical model comparison does not apply identical missing-value treatment to every candidate. The primary HistGradientBoosting model uses native numeric missing-value handling, whereas the GroupMedianBaseline, Ridge, DecisionTree, and RandomForest candidates use group-median-imputed features. This difference should be acknowledged when interpreting the historical comparison: it is not a perfectly controlled comparison of estimator choice alone.
+
+\subsubsection{M2: Transaction construction and discretisation}
+M2 does not use the M1 feature matrix. Instead, it converts each selected listing group into a transaction of categorical items describing the vehicle and its advertised-price band.
+
+\paragraph{Population and representative selection.}
+The final M2 run uses the frozen development population of 1,191,679 listing rows and 975,463 normalized listing groups. One representative listing is selected per group, yielding 975,463 transactions. Thus, 216,216 rows are not retained as separate transactions because they belong to groups represented by another selected row. This is a group-level representative-selection procedure, not evidence that those rows are confirmed copies of the same physical vehicle.
+
+Within each group, the representative is the row with the greatest completeness across five attributes: horsepower, standardised body type, standardised fuel, standardised transmission, and seller country. Ties are broken by ascending listing identifier, compared as strings. Advertised price, source site, doors, seats, and accident-free status do not form part of the completeness score.
+
+\paragraph{Discretisation.}
+Continuous attributes are discretised into fixed intervals: vehicle age, mileage, horsepower, and advertised price are mapped to categorical bands. The price bands are below \EUR10,000; \EUR10,000--\EUR20,000; \EUR20,000--\EUR35,000; \EUR35,000--\EUR60,000; \EUR60,000--\EUR100,000; and at least \EUR100,000. Table~\ref{tab:discretisation} records all interval boundaries.
+
+\begin{table}[htbp]
+\centering
+\caption{Numeric discretisation used to construct M2 items}\label{tab:discretisation}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.6cm}X}
+\toprule
+\textbf{Attribute} & \textbf{Interval boundaries} & \textbf{Labels}\\
+\midrule
+Vehicle age (years) & $-0.001$, 1, 3, 5, 7, $+\infty$ & 0--1, 2--3, 4--5, 6--7, 8+\\
+Mileage (km) & $-0.001$, 100, 10,000, 30,000, 60,000, 100,000, 150,000, $+\infty$ & 0--100, 101--10k, 10k--30k, 30k--60k, 60k--100k, 100k--150k, $>$150k\\
+Power (hp) & 0, 100, 125, 150, 200, 300, $+\infty$ & $\leq$100, 101--125, 126--150, 151--200, 201--300, $>$300\\
+Advertised price (\eur) & 0, 10,000, 20,000, 35,000, 60,000, 100,000, $+\infty$ & $<$10k, 10k--20k, 20k--35k, 35k--60k, 60k--100k, $\geq$100k\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Categorical items and mining passes.}
+The 15 most frequent makes are retained individually and the remaining makes are mapped to \code{other\_make}. Seller countries with at least 500 transactions are retained individually; less frequent countries are mapped to \code{other\_country}. The global mining pass uses eight item columns: price band, age band, mileage band, power band, standardised fuel, standardised transmission, standardised body type, and seller country. It excludes make as an item and contains 56 unique items.
+
+A separate within-brand mining pass is applied to makes with at least 30,000 transactions. This pass excludes the make item and can include \code{model\_clean} when a model occurs in at least the greater of 1\% of that brand's transactions or 300 transactions. Global and within-brand results are separate analyses, and their rule counts must not be combined.
+
+\paragraph{Missing attributes.}
+Missing attributes are omitted from a transaction rather than represented by a dedicated \code{Missing} item. A transaction may consequently contain fewer items when some attributes are unavailable, and missingness reduces the support of the affected items because support is calculated over all transactions in the mining population. In the final population, body type is the most incomplete of the listed M2 attributes, with 298,044 missing values (30.554\%); horsepower has 66,868 missing values (6.855\%). Price band, age band, and seller country have no missing values in the final transaction table.
+
+\paragraph{Distinction from legacy outputs.}
+The final M2 population must be distinguished from legacy M2 outputs. Earlier notebook outputs and legacy support-sensitivity tables were generated from a larger full-population preparation containing 1,639,534 transactions and 74 items. Those legacy outputs are not evidence for the final 975,463-transaction M2 run and must not be combined with its results.
+
+\subsubsection{Summary of the differences between M1 and M2}
+M1 and M2 share the cleaned and normalised source data but differ in unit of analysis, representation, missing-value treatment, and learning objective. M1 retains listing rows and predicts the logarithm of advertised price from continuous numeric and encoded categorical inputs. M2 selects one representative per normalized listing group and converts attributes into discrete items for descriptive association-rule mining.
+
+The role of price also differs. In M1, price is the prediction target and is excluded from the predictors. In M2, price is discretised into a price-band item for pattern discovery; rules with a price item in the antecedent are excluded during rule filtering, so that the discovered rules can describe attributes associated with price bands rather than use a price band to predict itself.
+
+Finally, M1 learns encoders and other preprocessing statistics from training rows, whereas M2 uses fixed discretisation boundaries and categorical grouping thresholds. Table~\ref{tab:m1m2} consolidates these contrasts.
+
+\begin{table}[htbp]
+\centering
+\caption{Main methodological differences between M1 and M2}\label{tab:m1m2}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Aspect} & \textbf{M1: Price regression} & \textbf{M2: Association-rule mining}\\
+\midrule
+Objective & Supervised estimation of log advertised price & Descriptive discovery of co-occurring listing attributes\\
+Unit of analysis & Listing rows; groups remain within one partition & One representative listing per normalized group\\
+Main representation & Continuous numeric features and encoded categoricals & Discretised categorical items\\
+Role of price & Target only; excluded from predictors & Discretised as \code{price\_band}; price-antecedent rules are filtered out\\
+Missing values & Categorical \code{Missing}; numeric native handling in primary model or training-only imputation in alternative & Missing attributes omitted; no explicit missing item\\
+Categorical treatment & Target encoding for make/model; ordinal encoding for other categoricals; rare-model grouping & Top-make and country buckets; categorical items\\
+Fitting policy & Learned preprocessing statistics fitted on training rows & Fixed discretisation and frequency thresholds\\
+Evaluation population & Historical partitions and frozen development folds, depending on experiment & Frozen development population for final mining and support sensitivity\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Experimental Protocol and Evaluation Strategy}
+The project uses different evaluation designs for different modules, and these designs must not be treated as interchangeable. In particular, the historical M1 comparison, grouped development cross-validation, conformal diagnostics, and post-selection resplit sensitivity analysis have different roles and different limitations. Each is defined in turn below.
+
+\subsubsection{Historical M1 training, calibration, and test split}\label{sec:historical-split}
+The historical M1 protocol partitions the processed population by normalized listing group into training, calibration, and test subsets, with approximate group proportions of 70\%, 15\%, and 15\%. Group-level splitting is intended to prevent records sharing the same grouping key from appearing in more than one partition. The split is created before feed-error rows are excluded; filtering is then applied separately within each partition. Tables~\ref{tab:split-before} and~\ref{tab:split-after} report the partitions before and after this exclusion.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical partitions before feed-error exclusion}\label{tab:split-before}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Partition} & \textbf{Rows before filtering} & \textbf{Normalized groups before filtering}\\
+\midrule
+Training & 1,402,711 & 1,147,731\\
+Calibration & 300,254 & 245,943\\
+Test & 300,670 & 245,943\\
+\midrule
+Total & 2,003,635 & 1,639,617\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Historical partitions after exclusion of the 83 flagged rows}\label{tab:split-after}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Partition} & \textbf{Rows after filtering} & \textbf{Groups after filtering} & \textbf{Excluded rows}\\
+\midrule
+Training & 1,402,648 & 1,147,668 & 63\\
+Calibration & 300,241 & 245,930 & 13\\
+Test & 300,663 & 245,936 & 7\\
+\midrule
+Total & 2,003,552 & 1,639,534 & 83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corresponding row counts at each stage are illustrated in Figure~\ref{fig:counts}.
+
+The historical model-comparison table is a saved comparison on this historical test partition. However, the same test partition was reused during candidate comparison and ablation work. It should therefore be described as a historical comparison, not as an untouched final holdout accessed only once after model selection. The comparison also contains differences in numeric missing-value handling between candidate pipelines, as explained in Section~\ref{sec:candidate-preprocessing}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/image_761e56.png}
+\caption{Row counts for the raw snapshot (2,003,645), processed M1 source (2,003,635), and feed-error-filtered historical partitions (training 1,402,648; calibration 300,241; test 300,663). These are row counts, not counts of unique physical vehicles or normalized groups. The figure does not display the 83 excluded rows or the later frozen development population.}\label{fig:counts}
+\end{figure}
+
+\subsubsection{Stage 2B: Grouped cross-validation on the development population}
+Stage~2B was designed to provide a more systematic comparison on a frozen development population. The protocol uses 1,191,679 development rows, representing 975,463 normalized listing groups, and five group-based folds. The fold assignment is fixed and uses random state 42. The grouping strategy is a seeded greedy group $K$-fold procedure balanced by row count, in which each missing group value is treated as a unique singleton group.
+
+The same development population, dataset snapshot reference, and frozen fold assignment are used for the completed Stage~2B candidate runs. The candidate experiments include the primary HistGradientBoosting pipeline, a group-aware target-encoding alternative, and RandomForest. A failed serialisation attempt and an interrupted ExtraTrees run are not completed candidate results and must not be presented as successful model evaluations.
+
+Stage~2B is a \textbf{development cross-validation protocol}, not a final test evaluation. Its purpose is to compare candidate configurations using repeated group-disjoint validation folds while keeping the historical test partition outside this development protocol. The Stage~2B results belong in the M1 results section; the protocol and its limitations are defined here.
+
+\subsubsection{Stage 2C: Conformal calibration and evaluation diagnostics}
+Stage~2C examines the conformal prediction-interval procedure associated with the M1 price estimator. Its role is to assess calibration and interval-coverage behaviour using a designated calibration role and an evaluation role, rather than to introduce a new base regression model.
+
+The Stage~2C work includes calibration and evaluation diagnostics. A corrected conformal quantile was calculated during the diagnostic work, but it \textbf{was not saved into the deployed model artifact}. This report therefore does not imply that the deployed application necessarily uses the corrected diagnostic quantile; any such claim would require separate verification of the artifact.
+
+Coverage results are empirical properties of the evaluated sample and protocol. They do not guarantee coverage for an individual vehicle, a particular subgroup, or future market observations. Reporting should distinguish the nominal target coverage from the observed coverage and should state the data partition on which any reported coverage was measured.
+
+\subsubsection{Post-selection resplit sensitivity analysis}
+A separate resplit sensitivity analysis was conducted after the earlier model-selection work. It uses a new partition with \textbf{1,401,845 training rows, 300,989 calibration rows, and 300,718 test rows}. The recorded split has zero overlap between normalized listing groups across the three partitions.
+
+This analysis is useful as a sensitivity check on the selected modelling procedure under a different group-disjoint partition. However, because it was conducted after model selection, it must be labelled \textbf{post-selection resplit sensitivity}, not a pristine independent final-test evaluation. Its metrics should carry this qualification wherever they appear in the M1 results discussion.
+
+\subsubsection{M2: Association-rule support sensitivity}
+The final M2 mining run and its support-sensitivity experiment use the same frozen development population of 975,463 transactions and the same 56-item global representation. The sensitivity experiment varies the minimum-support threshold while holding the transaction population and other mining settings constant. The tested minimum-support values are 0.05, 0.03, and 0.02.
+
+The experiment examines how the number of frequent itemsets and retained association rules changes as the minimum-support threshold is relaxed. It is a sensitivity analysis of pattern discovery, not a predictive-performance evaluation. A larger number of itemsets or rules at a lower support threshold does not, by itself, demonstrate greater predictive accuracy, stronger causal evidence, or improved recommendation quality.
+
+The final M2 run uses a minimum support of 0.02, a minimum confidence of 0.50, a maximum itemset length of four, and additional rule-retention criteria. The global retained-rule totals must be kept distinct from within-brand results and from the smaller number of rules displayed by the application interface. The final global run retained 101 price-related rules and 164 non-price rules. These are global retained-rule counts, not UI display counts and not within-brand totals.
+
+\subsubsection{M3: Similar-vehicle retrieval diagnostics}
+M3 retrieves comparable listings using normalized vehicle attributes and compatibility filtering. Its development diagnostic run evaluates 499 queries, with zero overlap between query and reference groups. Queries are categorised according to the amount of eligible retrieval evidence available: 215 are classified as moderate/eligible, 77 as limited, and 207 as insufficient. A total of 286 queries have at least five verified neighbours.
+
+The median absolute price difference of \EUR1,560 reported for eligible queries is a descriptive diagnostic of the retrieved neighbours' prices; it is not a measure of retrieval relevance accuracy. The project has no ground-truth relevance labels establishing whether a retrieved listing is the objectively correct comparable vehicle. Consequently, this diagnostic must not be described as validated retrieval accuracy, nor should the nearest listings be claimed to be confirmed physical-vehicle matches.
+
+\subsubsection{Evaluation scope of M4--M6}
+Modules M4, M5, and M6 extend the application with decision-support functionality, but they have no independent predictive-performance evaluations comparable to that of M1.
+\begin{itemize}
+  \item \textbf{M4: Conditional price scenarios.} This module applies the saved price model to hypothetical changes in vehicle age and mileage. These are cross-sectional model scenarios, not observed individual depreciation trajectories or time-series forecasts.
+  \item \textbf{M5: Deal intelligence.} This module combines deterministic evidence rules with outputs from the price-estimation and comparable-listing components. It is a rule-based decision-support layer, not an independently trained or outcome-validated predictive model. Its output is neither a transaction value nor a causal recommendation.
+  \item \textbf{M6: Negotiation intelligence.} This module organises buyer constraints, offer events, and supporting explanations through a rule/evidence-based workflow. It does not predict seller acceptance, a seller's reservation price, or realised savings. Session information is held in memory rather than supported by a validated longitudinal outcome dataset.
+\end{itemize}
+These modules should therefore be evaluated and described according to their implemented functionality and evidence rules, not as independently validated prediction models.
+
+\subsubsection{Interpretation of results}
+The results in the following sections must be interpreted according to the protocol that generated them:
+\begin{itemize}
+  \item Historical M1 comparisons are informative but are not untouched final-test results, because the historical test partition was reused during candidate and ablation comparisons.
+  \item Stage~2B provides grouped development cross-validation, Stage~2C provides conformal calibration and evaluation diagnostics, and the later resplit provides post-selection sensitivity evidence.
+  \item M2 support sensitivity describes the stability and volume of discovered patterns under different support thresholds.
+  \item M3 provides retrieval diagnostics without labelled relevance accuracy.
+  \item M4--M6 are implemented decision-support modules without independent predictive validation.
+\end{itemize}
+These distinctions define the strength and scope of the claims that can reasonably be made in the subsequent results and discussion sections.
+
+\paragraph{Consolidated limitations and verification status.}
+Table~\ref{tab:limitations} gathers the principal limitations and outstanding checks affecting this section. The content is based on a prior report draft, the established report blueprint, and previously reviewed project evidence; the repository itself was not re-executed or independently inspected when this content was drafted.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal limitations and verification notes}\label{tab:limitations}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm}X}
+\toprule
+\textbf{Issue} & \textbf{Status and implication}\\
+\midrule
+Upstream dataset revision & No immutable upstream revision or retrieval timestamp is recorded for the local snapshot. Its approximately two-million-row size differs from the ``100k'' dataset-card name, and the exact upstream revision cannot be inferred.\\
+Licence and redistribution & The README records CC-BY-NC-4.0, but applicability to the local snapshot and redistribution permissions have not been verified. The raw dataset should not be redistributed unless its terms are checked.\\
+Currency & \code{price\_eur} is interpreted as euros, but there is no currency column and no independently verified conversion history.\\
+Raw-to-processed discrepancy & The files differ by ten rows and seven columns; feed-error counts and maximum price values also differ. The available evidence does not explain the transformation.\\
+Listing-group proxy & The grouping key is not a verified physical-vehicle identifier. It reduces some partition-leakage risk but cannot guarantee vehicle-level separation.\\
+Timestamp semantics & The \code{first\_seen\_at} and \code{last\_verified\_at} field names do not independently prove the events or chronology they represent. The dataset cannot support a defensible future-market or longitudinal depreciation evaluation.\\
+Snapshot-year constant & M2 evidence indicates that 2026 is used, but the defining schema file was not in the evidence package. To be verified directly in the repository before final submission.\\
+Processed-file reproducibility & The evidence package contains neither the data files nor a row-level transformation manifest, so the raw-to-processed transformation and recorded dataset hashes could not be independently recomputed when this content was drafted.\\
+Deployment artifact & The corrected Stage~2C conformal quantile was not saved to the deployed model artifact. Use of it by the application must not be claimed without verifying the artifact.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+%  3 MODULE 2
+% =====================================================================
+\FloatBarrier
+
+\section{Module 2: Market Pattern Discovery}\label{sec:m2}
+
+\subsection{Objective and Association-Learning Approach}
+
+M2 is the principal analytical contribution of carWise. It uses unsupervised frequent-pattern mining to discover recurring combinations of vehicle characteristics and advertised-price categories in the prepared listing population. Unlike supervised regression, the mining procedure does not learn a mapping from input features to a numerical target for individual predictions. Instead, it identifies item combinations that occur together frequently and derives association rules that can be interpreted through support, confidence, and lift.
+
+The second module of carWise aims to discover recurring relationships between used-vehicle characteristics and advertised-price categories. Unlike the first module, which predicts a numerical price for an individual listing, this module identifies combinations of attributes that frequently occur together in the market data.
+
+The task is formulated as an association-rule mining problem. Association rules~\cite{agrawal1993} describe co-occurrence patterns in a transaction dataset. They do not establish causal relationships, and they are not used as individual price predictions.
+
+\begin{cadre}{Association-rule interpretation}
+Support, confidence, and lift quantify patterns of co-occurrence in the transaction population. They do not show that a vehicle attribute causes an advertised-price category or predict an individual listing's price.
+\end{cadre}
+
+The module uses the FP-Growth algorithm~\cite{han2000} to identify frequent itemsets and generate association rules. FP-Growth was selected because it can mine frequent patterns without generating candidate itemsets in the way that the Apriori algorithm does. It uses a compact FP-tree representation to organise the transactions and efficiently identify frequent combinations.
+
+This module represents the project's association-learning contribution. Its purpose is to provide descriptive market context that can complement the numerical estimates produced by Module~1.
+
+\subsection{Transaction Construction}
+Association-rule mining requires data to be represented as transactions containing discrete items. Because the original vehicle listings contain both numerical and categorical attributes, selected features were transformed into categorical items before mining.
+
+The final mining population consisted of 975,463 representative development transactions, derived from the development data through representative-listing selection. This procedure selected one representative observation from each normalized near-duplicate listing group, using completeness and a stable identifier as tie-break criteria. The grouping procedure reduces the influence of repeated or near-duplicate records; however, these groups should not be interpreted as verified physical-vehicle identities.
+
+Each transaction was constructed from the available attributes of one representative listing. The item vocabulary included the following feature categories:
+\begin{itemize}
+  \item \textbf{Price band:} a discretised category representing the advertised price.
+  \item \textbf{Age band:} a category representing vehicle age.
+  \item \textbf{Mileage band:} a category representing the mileage range.
+  \item \textbf{Power band:} a category representing the engine-power range.
+  \item \textbf{Fuel type:} the standardised fuel category.
+  \item \textbf{Transmission:} the standardised transmission category.
+  \item \textbf{Body type:} the standardised body-type category.
+  \item \textbf{Seller country:} the country associated with the listing.
+\end{itemize}
+Numerical attributes were discretised into bands, while categorical attributes were standardised and represented as items. Missing attributes were omitted from the corresponding transaction rather than being treated as an additional category. The resulting global item vocabulary contained 56 unique items.
+
+For example, a transaction may contain items describing a vehicle's price band, age band, mileage band, fuel type, and transmission. The mining algorithm then searches for combinations of such items that occur frequently across the transaction population.
+
+\subsection{FP-Growth and Association-Rule Measures}
+FP-Growth identifies itemsets whose occurrence frequency meets a specified minimum-support threshold. These frequent itemsets are subsequently used to generate association rules~\cite{agrawal1993}. An association rule has the general form
+\begin{equation}
+  X \Rightarrow Y,
+\end{equation}
+where $X$ is the antecedent (the condition or combination of items) and $Y$ is the consequent (the associated item or combination of items). The two sets must be disjoint.
+
+Three measures are used to evaluate the strength and frequency of a rule.
+
+\paragraph{Support.}
+Support measures the proportion of transactions that contain both the antecedent and the consequent:
+\begin{equation}
+  \mathrm{support}(X \Rightarrow Y) = \frac{\mathrm{count}(X \cup Y)}{N},
+\end{equation}
+where $N$ is the total number of transactions. A higher support indicates that the complete pattern occurs in a larger proportion of the dataset.
+
+\paragraph{Confidence.}
+Confidence measures the proportion of transactions containing $X$ that also contain $Y$:
+\begin{equation}
+  \mathrm{confidence}(X \Rightarrow Y) = \frac{\mathrm{support}(X \cup Y)}{\mathrm{support}(X)}.
+\end{equation}
+It can be interpreted as the observed conditional frequency of the consequent among transactions containing the antecedent.
+
+\paragraph{Lift.}
+Lift compares the observed co-occurrence of $X$ and $Y$ with the co-occurrence expected if they were statistically independent:
+\begin{equation}
+  \mathrm{lift}(X \Rightarrow Y) = \frac{\mathrm{confidence}(X \Rightarrow Y)}{\mathrm{support}(Y)}.
+\end{equation}
+A lift greater than 1 indicates that the antecedent and consequent occur together more frequently than would be expected under independence. A lift close to 1 indicates little departure from that baseline.
+
+These measures describe patterns in the observed dataset. In particular, a high confidence or lift does not demonstrate that one vehicle attribute causes another attribute or price category.
+
+\subsection{Mining Configuration and Rule Selection}
+The final global mining experiment used the configuration in Table~\ref{tab:mining-config}.
+
+\begin{table}[htbp]
+\centering
+\caption{Final global mining configuration}\label{tab:mining-config}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Minimum support & 0.02\\
+Minimum confidence during rule generation & 0.50\\
+Maximum itemset length & 4\\
+Price-rule lift threshold & Greater than 1.05\\
+Non-price rule minimum confidence & 0.65\\
+Non-price rule minimum lift & 1.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimum-support threshold was set to 0.02, meaning that an itemset had to occur in at least 2\% of the mining transactions to be considered frequent. The maximum itemset length of four limited the size of the combinations considered. This constraint helps to keep the resulting patterns interpretable and limits the number of increasingly complex combinations.
+
+After frequent itemsets were identified, association rules were generated and filtered. The general rule-generation stage used a minimum confidence of 0.50. Separate retention criteria were then applied to price-related and non-price rules:
+\begin{itemize}
+  \item Price-related rules were retained when their lift exceeded 1.05, subject to the general rule-generation threshold.
+  \item Non-price rules were retained using stricter minimum confidence and lift thresholds of 0.65 and 1.25, respectively.
+\end{itemize}
+These filters were used to focus the retained results on patterns meeting the project's chosen frequency and association-strength criteria. They are selection criteria for descriptive rules, not measures of predictive accuracy.
+
+\subsection{Experimental Results}
+The final global FP-Growth experiment was performed on 975,463 representative development transactions with a vocabulary of 56 unique items. Table~\ref{tab:m2-results} reports the results of the mining process.
+
+\begin{table}[htbp]
+\centering
+\caption{Results of the final global FP-Growth experiment}\label{tab:m2-results}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Result} & \textbf{Count}\\
+\midrule
+Frequent itemsets & 1,165\\
+Raw association rules generated & 1,085\\
+Retained global price-related rules & 101\\
+Retained global non-price rules & 164\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The counts refer to different stages of the mining pipeline. In particular, the number of retained rules is lower than the number of raw generated rules because the retention filters remove rules that do not meet the selected criteria.
+
+The retained price-related rules describe combinations of vehicle attributes associated with particular advertised-price bands. The non-price rules describe co-occurrence relationships among vehicle characteristics without requiring a price-band consequent.
+
+These results demonstrate that the selected transaction representation and mining configuration produce a set of recurring patterns that can be explored as descriptive market information. They do not show that the rules can predict the price of an individual vehicle or that the associations are causal.
+
+Figures~\ref{fig:itemsets} and~\ref{fig:rules} illustrate the output of the final global run. They concern the global analysis only and are kept separate from the within-brand results.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/most_frequent_itemsets.png}
+\caption{Most frequent non-singleton global itemsets in the final M2 run, ranked by support on the frozen development transaction population (975,463 transactions).}\label{fig:itemsets}
+\end{figure}
+
+Figure~\ref{fig:itemsets} lists the twelve most frequent global itemsets of length two or more, where support is the fraction of transactions that contain the itemset. Several of these combine a price band with a transmission type or fuel type, while others describe vehicle characteristics only. Figure~\ref{fig:rules} plots each retained global price-related rule by support and confidence, with lift shown by colour; the rules shown have confidence above the rule-generation threshold of 0.50, and the few rules with the highest lift appear at low support. Both figures describe co-occurrence in the transaction population. They do not show that any attribute causes a price band, and they are not individual price predictions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/support_confidence_lift.png}
+\caption{Support, confidence, and lift for the retained global price association rules of the final M2 run; colour encodes lift. Association does not establish causality.}\label{fig:rules}
+\end{figure}
+
+\subsection{Minimum-Support Sensitivity Analysis}
+The minimum-support threshold determines how frequently a pattern must occur before it is considered frequent. A higher threshold generally produces fewer frequent itemsets and rules, whereas a lower threshold allows less common patterns to be considered.
+
+To examine the effect of this parameter, three experiments were conducted using the same representative transaction population and item vocabulary; only the minimum-support threshold was varied. Table~\ref{tab:sensitivity} reports the results.
+
+\begin{table}[htbp]
+\centering
+\caption{Minimum-support sensitivity analysis}\label{tab:sensitivity}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\textbf{Minimum support} & \textbf{Frequent itemsets} & \textbf{Raw rules} & \textbf{Retained price rules} & \textbf{Retained non-price rules}\\
+\midrule
+0.05 & 290 & 223 & 14 & 34\\
+0.03 & 632 & 535 & 46 & 75\\
+0.02 & 1,165 & 1,085 & 101 & 164\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results show a clear increase in the number of frequent itemsets and retained rules as the minimum-support threshold decreases. At a support threshold of 0.05, the mining process retains only the most common patterns. Reducing the threshold to 0.03 and then 0.02 allows additional, less frequent combinations to be included.
+
+The threshold of 0.02 was selected for the final global experiment because it provided a broader set of patterns while maintaining a minimum frequency requirement. This choice represents a balance between pattern coverage and interpretability; it does not imply that the larger rule set is inherently more accurate or more useful in every application context.
+
+The sensitivity analysis used the same 975,463 transactions and 56 items for all three settings. Therefore, the differences in the reported counts are associated with the support-threshold change rather than with a change in the mining population.
+
+\subsection{Role in carWise and Limitations}
+Module~2 complements the price-estimation model by exposing recurring combinations of vehicle characteristics in the observed market data. While Module~1 returns a numerical estimate, Module~2 provides descriptive patterns that can help to contextualise how vehicle attributes and advertised-price categories appear together.
+
+The discovered rules must nevertheless be interpreted with several limitations in mind:
+\begin{itemize}
+  \item \textbf{Association is not causation:} the rules describe co-occurrence and cannot establish that one attribute causes a particular price category or another vehicle characteristic.
+  \item \textbf{Dependence on discretisation:} numerical attributes are converted into bands. The resulting patterns depend on the selected boundaries and may hide variation within each band.
+  \item \textbf{Dependence on thresholds:} support, confidence, lift, and itemset-length settings influence which patterns are discovered and retained.
+  \item \textbf{Market and dataset representation:} the patterns reflect the listings included in the dataset and may not generalise to other markets or time periods.
+  \item \textbf{Near-duplicate grouping:} representative selection reduces repeated records, but the grouping key does not prove that records correspond to the same physical vehicle.
+  \item \textbf{No individual price prediction:} association rules provide descriptive context and should not be interpreted as a substitute for the regression model in Module~1.
+\end{itemize}
+In carWise, the association-rule module is therefore used as a complementary source of market information. Its outputs can enrich the explanation of observed market patterns, while numerical price estimation remains the responsibility of Module~1.
+
+% =====================================================================
+%  4 MODULE 1
+% =====================================================================
+\FloatBarrier
+
+\section{Module 1: Used-Car Price Estimation}\label{sec:m1}
+
+\subsection{Problem Formulation and Objective}
+The first module of carWise estimates the advertised price of a used vehicle from its available characteristics. The objective is to provide users with a data-driven reference price that can support their assessment of a listing.
+
+The task is formulated as a supervised regression problem. Each observation represents a used-car listing, with vehicle attributes serving as input features and the advertised price in euros serving as the target variable. Let the input feature vector for a vehicle be
+\begin{equation}
+  X = (x_1, x_2, \ldots, x_p),
+\end{equation}
+where the features describe characteristics such as manufacturer, model, registration year, mileage, engine power, fuel type, transmission, and body type.
+
+The target variable is the advertised price,
+\begin{equation}
+  y = \texttt{price\_eur},
+\end{equation}
+and the model learns a function
+\begin{equation}
+  \hat{f}: X \rightarrow \hat{y}
+\end{equation}
+that estimates the advertised price of a vehicle from its characteristics.
+
+Because vehicle prices exhibit a highly skewed distribution, the target was transformed using the natural logarithm during model training:
+\begin{equation}
+  y_{\log} = \ln(y).
+\end{equation}
+This transformation reduces the influence of extremely expensive listings during training and allows the model to learn patterns across a wide range of prices. Predictions are converted back to the original euro scale for interpretation in the application.
+
+It is important to distinguish the predicted value from a transaction price. The dataset contains advertised listing prices, not verified final sale prices. Consequently, the module estimates the expected advertised price under the patterns represented in the dataset.
+
+\subsection{Model Development and Candidate Comparison}
+Several regression approaches were considered to identify a model capable of capturing the nonlinear relationships between vehicle characteristics and advertised prices. The candidate models were:
+\begin{itemize}
+  \item \textbf{Group Median Baseline:} a simple reference based on median prices within vehicle groups.
+  \item \textbf{Ridge Regression:} a linear regression model with $L_2$ regularisation.
+  \item \textbf{Decision Tree Regressor:} a tree-based model capable of representing nonlinear relationships.
+  \item \textbf{Random Forest Regressor:} an ensemble of decision trees designed to improve generalisation.
+  \item \textbf{HistGradientBoostingRegressor:} a gradient-boosting model~\cite{friedman2001} that builds an ensemble of decision trees sequentially, here using the scikit-learn implementation~\cite{pedregosa2011}.
+\end{itemize}
+
+The models were compared using the complementary evaluation metrics defined below.
+
+\paragraph{Mean Absolute Error (MAE).}
+\begin{equation}
+  \mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}\left|y_i - \hat{y}_i\right|
+\end{equation}
+MAE measures the average absolute difference between actual and predicted prices. It is expressed in euros, making it directly interpretable.
+
+\paragraph{Root Mean Squared Error (RMSE).}
+\begin{equation}
+  \mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i - \hat{y}_i\right)^2}
+\end{equation}
+RMSE penalises larger prediction errors more strongly than MAE.
+
+\paragraph{Coefficient of determination ($R^2$).}
+The coefficient of determination measures how much of the variation in the target variable is explained by the model. For the historical comparison below, $R^2$ was calculated on the logarithmic target scale.
+
+\paragraph{Historical candidate comparison.}
+The results in Table~\ref{tab:hist-comp} come from an earlier model-comparison experiment.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical candidate comparison}\label{tab:hist-comp}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Model} & \textbf{MAE (\eur)} & \textbf{RMSE (\eur)} & \textbf{Log $R^2$}\\
+\midrule
+Group Median Baseline & 5,204.44 & 22,414.35 & 0.868\\
+Ridge Regression & 4,399.85 & 24,552.85 & 0.918\\
+Decision Tree & 3,970.67 & 21,047.10 & 0.925\\
+Random Forest & 3,910.28 & 22,338.46 & 0.929\\
+HistGradientBoosting & 3,684.93 & 20,997.15 & 0.941\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HistGradientBoosting achieved the lowest MAE and RMSE, as well as the highest $R^2$, among the candidates in this comparison. It was therefore selected as the primary regression approach. Figure~\ref{fig:hist-comp} presents the MAE and RMSE values of Table~\ref{tab:hist-comp} graphically.
+
+The figure shows the same values as the table: HistGradientBoosting has the lowest MAE and RMSE among the evaluated candidates, and for every model the RMSE is much larger than the MAE. As qualified below, this is a historical comparison on a test partition that was reused during model selection.
+
+\paragraph{Methodological qualification.}
+This historical test partition was reused during candidate and ablation comparisons. These results are useful for documenting the model-selection process, but they should not be presented as an independent, untouched final test evaluation.
+
+\begin{cadre}{Model-selection qualification}
+Figure~\ref{fig:hist-comp} documents historical candidate comparison. Because the same test partition informed model selection, its errors are not an independent final-performance estimate.
+\end{cadre}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_1.png}
+\caption{Historical M1 comparison of advertised-price errors (MAE and RMSE) for the evaluated candidates; HistGradientBoosting is labelled \code{HistGBR\_Primary}. The saved historical test partition informed model selection and should not be interpreted as an untouched final holdout.}\label{fig:hist-comp}
+\end{figure}
+
+\subsection{Grouped Cross-Validation}\label{sec:m1-gcv}
+A further evaluation examined model performance using grouped cross-validation. A random row-level split can produce overly optimistic results when similar or near-duplicate listings appear in both training and validation data. To reduce this risk, the evaluation used five-fold grouped cross-validation.
+
+The development dataset contained \textbf{1,191,679 observations}. The folds were constructed using the project's listing-group identifiers, with a fixed random seed of 42 and a frozen fold assignment shared across the evaluated experiments. The purpose of this protocol was to evaluate model performance while reducing the possibility that observations belonging to the same listing group would appear in both training and validation partitions.
+
+Three configurations were evaluated:
+\begin{itemize}
+  \item HistGradientBoosting with row-wise target encoding.
+  \item HistGradientBoosting with group-aware target encoding.
+  \item Random Forest as an alternative ensemble model.
+\end{itemize}
+
+\paragraph{Grouped cross-validation results.}
+Table~\ref{tab:gcv} reports the pooled out-of-fold (OOF) results. The two HistGradientBoosting configurations produced very similar results. The group-aware encoding configuration achieved a slightly lower RMSE, while the row-wise encoding configuration achieved slightly lower MAE and slightly higher log $R^2$. Random Forest produced larger errors under this evaluation protocol. Figure~\ref{fig:gcv} shows fold-by-fold MAE and RMSE for the paired HistGradientBoosting target-encoding comparison. The table reports pooled OOF metrics for both HistGradientBoosting variants and Random Forest.
+
+\begin{table}[htbp]
+\centering
+\caption{Grouped cross-validation results (pooled out-of-fold)}\label{tab:gcv}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model configuration} & \textbf{MAE (\eur)} & \textbf{RMSE (\eur)} & \textbf{Log MAE} & \textbf{Log $R^2$}\\
+\midrule
+HistGradientBoosting + row-wise target encoding & 3,871.20 & 33,894.82 & 0.11146 & 0.93961\\
+HistGradientBoosting + group-aware target encoding & 3,878.39 & 33,359.75 & 0.11178 & 0.93930\\
+Random Forest & 6,022.76 & 38,933.53 & 0.17670 & 0.86657\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_2.png}
+\caption{Per-fold M1 MAE and RMSE for the paired row-wise and group-aware target-encoding HistGradientBoosting configurations under five-fold grouped development cross-validation. The Random Forest comparator is reported in Table~\ref{tab:gcv}; this figure does not show its fold-level values.}\label{fig:gcv}
+\end{figure}
+
+Across the displayed folds, the two HistGradientBoosting configurations remain close, with the lower error varying by fold and metric. Random Forest has higher pooled errors in Table~\ref{tab:gcv}. As in the historical comparison, the RMSE is far above the MAE for every configuration, which indicates a long right tail in the out-of-fold errors. These are grouped development cross-validation results on the frozen development population. They are not a final test evaluation, and they must not be merged with or read as equivalent to the historical comparison in Figure~\ref{fig:hist-comp}, which was produced under a different protocol.
+
+These results support the choice of HistGradientBoosting as the primary model. However, the small differences between its two encoding configurations do not establish a substantial advantage for either configuration across all metrics.
+
+The results are pooled out-of-fold predictions on the development data. They should not be confused with performance on an independent final test partition.
+
+\subsection{Prediction Intervals Using Conformal Prediction}\label{sec:conformal}
+A single predicted price does not communicate the uncertainty associated with an estimate. Two vehicles with similar predicted prices may have different levels of uncertainty depending on their characteristics and the amount of comparable data available. To address this limitation, carWise incorporates a conformal prediction approach~\cite{shafer2008} intended to provide prediction intervals alongside point estimates.
+
+Instead of returning only the point estimate $\hat{y}$, the module aims to return an interval
+\begin{equation}
+  [\hat{y}_{\text{lower}},\ \hat{y}_{\text{upper}}].
+\end{equation}
+For a nominal coverage level of 90\%, the objective is to construct intervals that contain the corresponding target value in approximately 90\% of future observations under the assumptions of the conformal procedure.
+
+The general split conformal procedure involves:
+\begin{enumerate}
+  \item Training the regression model on a training partition.
+  \item Calculating prediction errors on a separate calibration partition.
+  \item Using a quantile of the calibration errors to determine the interval width.
+  \item Applying this calibrated width to predictions for new observations.
+\end{enumerate}
+For absolute residual-based conformal prediction, the calibration scores can be expressed as
+\begin{equation}
+  r_i = |y_i - \hat{y}_i|.
+\end{equation}
+A suitable quantile of these residuals is then used to construct the prediction interval.
+
+The nominal 90\% level represents a target coverage under the relevant exchangeability assumptions~\cite{shafer2008}. It does not guarantee that every individual prediction, vehicle category, or subgroup will have 90\% coverage.
+
+\paragraph{Implementation qualification.}
+The project contains conformal calibration and evaluation diagnostics, but a corrected calibration quantile from the later diagnostic stage was not saved into the deployed model artifact. The intended conformal method and the experimental coverage results should therefore be distinguished from any claim that the deployed application uses a fully updated, independently validated calibration procedure.
+
+\subsection{Experimental Results and Interpretation}
+The historical comparison and grouped cross-validation provide complementary evidence about the regression module. The historical comparison identified HistGradientBoosting as the strongest candidate among the tested models. The later grouped cross-validation provided a more robust development-stage comparison and showed that both HistGradientBoosting encoding configurations performed similarly, while Random Forest performed less effectively.
+
+To complement the aggregate metrics, Figures~\ref{fig:actual-pred} and~\ref{fig:residuals} show two saved diagnostics from the M1 evaluation: actual versus predicted advertised prices, and the residuals. They are reproduced unchanged from the project's saved figures, and the available material does not record which evaluation partition each represents. If they derive from the historical test partition, the qualification in Section~\ref{sec:historical-split} applies and they should not be read as independent final-test evidence.
+
+In Figure~\ref{fig:actual-pred}, most points lie close to the line of perfect agreement, with visibly larger scatter among higher-priced vehicles. Figure~\ref{fig:residuals} shows residuals concentrated around zero together with a few isolated large residuals, one of them far from the main cloud at a high predicted price. Such errors are consistent with the sensitivity of the RMSE to large errors discussed in Section~\ref{sec:m1-gcv}. Both diagnostics concern advertised prices and say nothing about transaction prices.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/actual_vs_predicted.png}
+\caption{Saved M1 diagnostic comparing actual and predicted advertised prices for the held-out sample shown in the source figure. The dashed line marks perfect agreement. The evaluation split is not recorded with the figure.}\label{fig:actual-pred}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/residual_analysis.png}
+\caption{Saved M1 residual diagnostic (actual minus predicted advertised price): residual distribution (left) and residuals against predicted price (right). The evaluation split is not recorded with the figure; if it is the historical test partition, that partition was not an untouched holdout.}\label{fig:residuals}
+\end{figure}
+
+The historical experiment also recorded the coverage values for nominal 90\% intervals shown in Table~\ref{tab:coverage}. These values are historical experimental results. They should not be interpreted as independent evidence of the coverage of the final deployed artifact, particularly given the subsequent calibration diagnostics and the fact that the corrected quantile was not saved to that artifact.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical interval coverage at the nominal 90\% level}\label{tab:coverage}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Model} & \textbf{Recorded interval coverage}\\
+\midrule
+Group Median Baseline & 90.05\%\\
+Ridge Regression & 90.14\%\\
+Decision Tree & 90.03\%\\
+Random Forest & 90.03\%\\
+HistGradientBoosting & 90.04\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:conformal} shows a saved conformal diagnostic that reports empirical coverage and median interval width for the full evaluation sample and for two subgroups: vehicles with mileage above 300,000~km and vehicles with advertised prices of at least \EUR100,000.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/conformal_coverage_and_width.png}
+\caption{Saved M1 conformal diagnostic: empirical coverage against the nominal 90\% level (left) and median interval width (right) for the full evaluation sample and two subgroups. Empirical coverage is protocol-specific; it is not an individual-level guarantee and does not establish coverage of the deployed application.}\label{fig:conformal}
+\end{figure}
+
+Coverage for the full evaluation sample is close to the nominal 90\% level, whereas the coverage of the two subgroups is visibly lower, and the median interval for the high-price subgroup is much wider than for the full sample. This agrees with the caution given in Section~\ref{sec:conformal}: nominal coverage is a property of the evaluated sample under the conformal assumptions and does not guarantee coverage for subgroups or individual vehicles. The figure is an empirical diagnostic for its own protocol. It does not show that the deployed application provides 90\% coverage, because the corrected calibration quantile was not saved into the deployed model artifact.
+
+Overall, the experiments support HistGradientBoosting as the primary regression approach for carWise. The model provides a practical basis for estimating advertised prices, while prediction intervals are intended to communicate uncertainty rather than present the estimate as an exact market value.
+
+\subsection{Limitations}
+Several limitations must be considered when interpreting the results:
+\begin{itemize}
+  \item \textbf{Advertised prices rather than transaction prices:} the model estimates listing prices and cannot establish the final amount paid by a buyer.
+  \item \textbf{Dataset representation:} the model reflects the vehicles, sellers, and market conditions represented in the collected dataset. Its performance may differ in other markets or periods.
+  \item \textbf{Grouped evaluation:} listing-group identifiers help reduce leakage between similar observations, but they do not necessarily identify the same physical vehicle.
+  \item \textbf{Prediction uncertainty:} conformal intervals depend on the calibration procedure and its assumptions. Nominal coverage does not guarantee equal coverage across all vehicle subgroups.
+  \item \textbf{Model-selection limitations:} the historical candidate comparison reused its test partition during experimentation. Its results should therefore be interpreted as model-selection evidence rather than an independent final evaluation.
+  \item \textbf{High-value prediction errors:} the difference between MAE and RMSE indicates that large errors remain important, especially in a dataset containing a wide range of vehicle prices.
+\end{itemize}
+Despite these limitations, Module~1 provides the central numerical estimation component of carWise. Its output is used as one source of evidence by the subsequent decision-support modules, rather than being treated as a definitive valuation of a vehicle.
+
+% =====================================================================
+%  5 SUPPORTING MODULES
+% =====================================================================
+\FloatBarrier
+
+\section{Supporting Decision-Support Modules}\label{sec:support}
+
+In addition to its principal unsupervised contribution, M2, and complementary supervised component, M1, carWise includes supporting modules that transform model outputs and vehicle data into information that can assist users in assessing used-car listings. These modules provide comparable-vehicle retrieval, conditional price scenarios, deterministic deal assessment, and negotiation support.
+
+Modules~3--6 should not be interpreted as independently trained machine-learning models. They rely on retrieval procedures, deterministic rules, and application logic. Their role is to make the outputs of the core analytical modules more useful within the carWise workflow.
+
+Figure~\ref{fig:modules} relates the six carWise modules to one another and to the user's assessment of a listing. Its purpose is to show what kind of evidence each module contributes, not to define a processing sequence.
+
+M1 and eligible M3 results provide the principal price-related evidence for M5, while M2 contributes descriptive market-pattern context rather than an individual price estimate. M4 reuses the M1 model to examine hypothetical scenarios and remains separate from evidence about the current listing's deal quality. M6 organises user-provided constraints and negotiation inputs and may draw on available evidence such as the price estimate and comparable listings. The arrows indicate use of information and do not represent causal relationships between modules. The evaluation status of each module remains as summarised in Table~\ref{tab:support-summary}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig5_1.png}
+\caption{Current module evidence dependencies and a separate development M8-to-M3 investigation. M8 returns an optional score in the application; the dashed research link is not a serving dependency. Arrows represent information flow, not causality.}\label{fig:modules}
+\end{figure}
+
+\subsection{Module 3: Similar Vehicle Analysis}
+
+\subsubsection{Objective}
+The Similar Vehicle Analysis module retrieves listings that resemble a vehicle submitted by the user. The purpose is to provide a market reference based on other listings with comparable characteristics, rather than relying only on the point estimate produced by Module~1.
+
+The module searches within the same normalized make and model family and applies compatibility conditions before ranking candidate listings. This helps to avoid comparisons between vehicles that share only a small number of superficial attributes.
+
+\subsubsection{Retrieval procedure}
+The retrieval process uses vehicle attributes to identify and rank candidate listings:
+\begin{enumerate}
+  \item Restricting the candidate set to the same normalized make and model family.
+  \item Applying compatibility filters to remove unsuitable candidates.
+  \item Comparing the remaining candidates using a weighted distance over mixed numerical and categorical attributes.
+  \item Ranking candidates by their distance from the query vehicle and returning the most similar eligible listings.
+\end{enumerate}
+The distance calculation follows a Gower-like approach~\cite{gower1971} to accommodate both numerical and categorical features. Numerical differences are normalised, while categorical attributes contribute according to whether their values match. Feature weights allow more relevant vehicle characteristics to have a greater influence on the overall distance.
+
+The resulting distance is a measure of similarity under the selected representation and weights. It is not a probability that two listings refer to the same vehicle, nor does it establish that the retrieved listings are objectively equivalent.
+
+\subsubsection{Diagnostic evaluation}
+A development diagnostic experiment was conducted using 499 query listings. Query and reference listings were checked for overlap at the listing-group level, and no group overlap was observed. Table~\ref{tab:m3} reports the diagnostic results.
+
+\begin{table}[htbp]
+\centering
+\caption{Module 3 retrieval diagnostics (499 queries)}\label{tab:m3}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Diagnostic outcome} & \textbf{Number of queries}\\
+\midrule
+Moderate or eligible evidence & 215\\
+Limited evidence & 77\\
+Insufficient evidence & 207\\
+Queries with at least five verified neighbours & 286\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the queries classified as having moderate or eligible evidence, the median absolute difference between the query listing price and the retrieved comparable prices was \EUR1,560. These results describe the available retrieval evidence and the price differences observed in the diagnostic sample. They do not measure retrieval accuracy. The project does not have ground-truth relevance labels establishing which retrieved listings are truly the correct comparables. Consequently, the observed price difference must not be presented as a retrieval error or as proof that the nearest listings are valid market comparables.
+
+Figure~\ref{fig:m3} summarises the implemented retrieval and price-provenance gate. It is a workflow diagram, not a worked listing example.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/similar_vehicle_comparison.png}
+\caption{M3 retrieval workflow. Candidate listings are ranked by vehicle-feature similarity; a separate provenance gate determines whether any price comparison is eligible. This diagram contains no listing-level price results.}\label{fig:m3}
+\end{figure}
+
+A smaller feature distance does not imply price equivalence. Retrieved listings are candidates with similar characteristics, not confirmed matches of the same vehicle, and the workflow does not measure retrieval accuracy.
+
+\subsubsection{Limitations}
+The quality of the retrieved comparisons depends on the availability and completeness of similar listings. Some query vehicles may have few compatible candidates, resulting in limited or insufficient evidence.
+
+Furthermore, the distance function depends on the selected features, normalisation procedure, weights, and compatibility filters. Vehicle-feature similarity and price-comparison eligibility are separate questions. A listing may be similar in vehicle characteristics while its price is not suitable for comparison if compatible currency and market provenance cannot be established. Because the dataset's currency provenance is unresolved, price quartiles and price-based comparisons must only be reported for a subset whose compatibility has been independently verified. Otherwise, the system must report insufficient price-comparison evidence while retaining valid non-price similarity information. Seller country alone does not establish currency compatibility.
+
+The module should therefore communicate the strength and quantity of available evidence rather than presenting every retrieved listing as an equally reliable comparison.
+
+\subsection{Module 4: Conditional Price Scenarios}
+
+\subsubsection{Objective}
+The Conditional Price Scenarios module allows users to explore how a vehicle's estimated advertised price changes when selected characteristics, particularly age and mileage, are modified. The module uses the trained price-estimation model from Module~1 to generate estimates for hypothetical vehicle configurations. It is intended as an exploratory decision-support feature that helps users compare possible scenarios under the model's learned cross-sectional relationships.
+
+\subsubsection{Scenario generation}
+A scenario begins with the characteristics of a reference vehicle. The user can then specify alternative values for selected attributes, such as a different vehicle age or mileage.
+
+The modified feature vector is passed to the price-estimation model, which returns a new estimated advertised price. By comparing the baseline estimate with the scenario estimate, the application can display the difference associated with the hypothetical input changes.
+
+The scenario output is conditional on the model and the values supplied. It does not represent a forecast of the future market price of a specific physical vehicle. Figure~\ref{fig:m4} illustrates the module's output for one hypothetical input.
+
+All three scenarios start from the same baseline estimate, and the estimated advertised price decreases over the five scenario years, more quickly for higher assumed annual mileage. These curves are conditional model outputs for hypothetical inputs, based on cross-sectional data; no prediction interval is attached, and they are neither observed depreciation nor validated forecasts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/conditional_price_scenarios.png}
+\caption{Illustrative conditional advertised-price scenarios obtained by projecting age and mileage inputs through the saved M1 model for three assumed annual mileages. They are not forecasts of individual depreciation.}\label{fig:m4}
+\end{figure}
+
+\subsubsection{Interpretation and limitations}
+The underlying dataset is cross-sectional listing data rather than a longitudinal record following the same vehicles over time. Therefore, differences between scenario estimates should not be interpreted as observed individual depreciation or as a time-series forecast.
+
+The model captures associations learned from listings available in the dataset. It does not isolate the causal effect of increasing a vehicle's age or mileage, and it does not account for every factor that may affect a vehicle's future condition or market value.
+
+For this reason, the module presents conditional estimates for hypothetical configurations. It should be described as a scenario-analysis feature, not as a depreciation prediction model.
+
+\subsection{Module 5: Deal Intelligence}\label{sec:m5}
+
+\subsubsection{Objective}
+The Deal Intelligence module combines available evidence to help users interpret a vehicle listing. Rather than introducing another independently trained predictive model, it applies deterministic decision rules to information produced by the other modules. Its purpose is to provide a structured assessment of a listing by considering the estimated price, the available comparable listings, and relevant market-pattern information.
+
+\subsubsection{Evidence integration}
+The module uses the following sources of information, subject to evidence-eligibility checks:
+\begin{itemize}
+  \item \textbf{Price estimate from Module 1:} provides the model-estimated advertised price and the associated estimation context.
+  \item \textbf{Comparable listings from Module 3:} provide feature-similarity context; reference prices may be used only when compatible market and currency provenance has been verified.
+  \item \textbf{Market patterns from Module 2:} provide descriptive association-rule context where relevant.
+\end{itemize}
+M5 requires a valid seller asking price. If available comparable listings do not have verified compatible market and currency provenance, their prices must not be used as a common reference. In that case, the module must report insufficient price evidence rather than produce a misleading price-based assessment.
+
+The module applies predefined rules to eligible inputs to produce an interpretable assessment. The rules consider the relationship between the listing price and the available model estimate and comparable-vehicle evidence. The strength of the resulting assessment depends on the availability and reliability of the underlying evidence.
+
+The future scenarios generated by Module~4 remain a separate exploratory feature and should not be confused with evidence about the current listing's deal quality. Figure~\ref{fig:m5-evidence} illustrates this separation using a hypothetical example.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/current_and_future_evidence.png}
+\caption{Illustrative rule-based deal evidence summary. Any M3 price reference is conditional on verified compatible market and currency provenance; otherwise the output must state that price evidence is insufficient. M4 scenarios remain separate from current deal evidence.}\label{fig:m5-evidence}
+\end{figure}
+
+The left panel shows the current references on which the deal assessment is based. The right panel shows a conditional scenario from Module~4, displayed separately so that it is not read as evidence about the quality of the current deal. The example is hypothetical, and the resulting assessment is an evidence summary, not a guaranteed fair value or a deal outcome.
+
+\subsubsection{Interpretation and limitations}
+The Deal Intelligence output is a deterministic, rule-based decision-support assessment. It is not a trained classifier, a probability that a listing is a good deal, or a prediction of the final transaction price.
+
+Its conclusions are constrained by the quality of the price estimate, the availability of suitable comparables, and the descriptive nature of association rules. The output should therefore be interpreted as a structured summary of available evidence, not as a definitive recommendation to buy or reject a vehicle.
+
+The module has not been independently validated against verified transaction outcomes or expert-labelled deal assessments. Its rules should not be presented as having demonstrated predictive accuracy.
+
+Figure~\ref{fig:m5-sweep} shows how the rule-based verdict responds when only the hypothetical asking price is varied.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/deal_scenario_comparison.png}
+\caption{Rule-based deal-assessment sweep over hypothetical asking prices for a fixed analysis snapshot. Any comparable-price reference requires verified compatibility; the verdict labels demonstrate deterministic logic, not deal-outcome prediction.}\label{fig:m5-sweep}
+\end{figure}
+
+With the upstream evidence held fixed, the verdict changes between the states shown as the asking price varies, at thresholds set by the deterministic rules, and for some asking prices the rules report insufficient evidence instead of a verdict. The sweep is a consistency check of the rule logic. It does not estimate seller behaviour or an accepted transaction price, and it does not generalise statistically.
+
+\subsection{Module 6: Negotiation Intelligence}
+
+\subsubsection{Objective}
+The Negotiation Intelligence module supports users in preparing and organising a negotiation around a used-car listing. It uses information available within carWise together with user-provided constraints and negotiation inputs to produce structured guidance.
+
+The module is designed as an interactive, evidence-based assistant. It does not attempt to predict whether a seller will accept an offer or to reveal the seller's private reservation price.
+
+\subsubsection{Negotiation workflow}
+The workflow allows the user to provide relevant information about their intended purchase and negotiation position. The application can then use the available vehicle-assessment evidence to help structure the negotiation process.
+
+The proposed Negotiation Assistant is a distinct user experience rather than a stage hidden inside Deal Assessment. Full M6 negotiation-session creation requires a valid seller asking price, consistent with the current session-manager contract. Its analytical anchors are M1 and eligible M3 evidence; M5 may provide supplementary context but is not a mandatory analytical dependency. The interface should identify which evidence sources actually support each reference, including M3-only cases.
+
+Price-based comparable references must be withheld when compatible market and currency provenance cannot be established. The session organizes buyer constraints and typed offer events, while generated suggested language remains a separate, editable output.
+
+The module can also organise negotiation inputs and offer-related events during the interaction. Its purpose is to help the user reason about and document a negotiation, rather than to automate the negotiation or claim knowledge of the seller's intentions. Figure~\ref{fig:m6} shows an illustrative negotiation session.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/negotiation_offer_history.png}
+\caption{Illustrative negotiation-session event history with buyer constraints and constructed offer events. Any M3 price reference requires verified compatible market and currency provenance; offer events are not observed bargaining data.}\label{fig:m6}
+\end{figure}
+
+The regenerated figure should show buyer offers and constructed seller-counteroffer events separately from analytical references, including the seller's asking price and buyer constraints. An M3 price median or interquartile range must not be displayed unless compatibility is verified. Because the offer events are constructed, the figure illustrates how the module documents a session. It does not measure bargaining success, seller acceptance, realised savings, or a seller's reservation price, and it is not a recommended offer.
+
+\subsubsection{Implementation and limitations}
+Negotiation sessions are session-scoped/in-memory. Session information is not guaranteed to persist after the application process ends or restarts. The current session implementation should not be described as durable cross-session history.
+
+The module does not use a trained seller-response model. It does not predict offer acceptance, the seller's minimum acceptable price, the probability of a successful negotiation, or the savings a buyer will achieve.
+
+Any suggested language generated by the module is a separate, editable output. Guidance is conditional on the evidence and information supplied by the user. It should be treated as decision support rather than a prediction of negotiation outcomes.
+
+\subsection{Additional Unusual-Listing Analysis and Optional Score with Isolation Forest (M8)}
+\label{sec:m8}
+
+In addition to the principal FP-Growth analysis, an exploratory development experiment investigated Isolation Forest as another unsupervised approach for identifying unusual vehicle listings. Configuration A used vehicle and listing-context characteristics, including seller country, without using the advertised price. Configuration B added log advertised price and was retained only as an experimental comparison. Configuration A is packaged and supplies an optional score-only result in the current application; Configuration B remains research-only.
+
+The candidate population contained 238,336 listings across 195,091 normalized listing groups. The experiment examined flagging thresholds corresponding to contamination settings of 0.5\%, 1\%, and 2\%. The two configurations produced substantially different flag sets: their listing-level Jaccard overlap was approximately 0.027, 0.041, and 0.090 at the three tested settings, respectively. The Spearman correlation between their rankings was 0.554. These results show that the inclusion of advertised price changes which observations are ranked as unusual; they do not show that either configuration identifies overpriced listings.
+
+A downstream investigation examined 100 flagged candidates using M3-style comparable retrieval. Sixty-nine had fewer than five valid priced comparables, six did not pass the calibrated distance gate, and 25 passed the evidence gates. This investigation illustrates that an unusualness flag does not guarantee that sufficient comparable evidence is available. Figure~\ref{fig:m8-results} visualises the tested training-score contamination settings and the outcome of the 100-case evidence investigation. These settings describe development sensitivity only; the current application returns a score without selecting a cutoff.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/m8_sensitivity_and_evidence.png}
+\caption{M8 contamination sensitivity and comparable-evidence outcomes. Candidate flag rates are reported for the 238,336-row candidate fold at training-score quantiles of 0.5\%, 1\%, and 2\%. The 100-case M3 investigation yielded 25 cases passing evidence gates while currency provenance remained unresolved. No setting is selected as an application threshold; the experimental application scorer returns no flags.}\label{fig:m8-results}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{M8 development experiment and optional score-only serving summary}\label{tab:m8}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.0cm}X}
+\toprule
+\textbf{Experiment property} & \textbf{Recorded result}\\
+\midrule
+Candidate population & 238,336 listings; 195,091 normalized groups\\
+Configuration A & Vehicle and listing-context features, including seller country; no advertised price\\
+Configuration B & Configuration A plus log advertised price; research-only\\
+Listing-level Jaccard overlap at 0.5\% & 0.027\\
+Listing-level Jaccard overlap at 1\% & 0.041\\
+Listing-level Jaccard overlap at 2\% & 0.090\\
+Spearman correlation between rankings & 0.554\\
+Downstream M3 investigations & 100\\
+Fewer than five valid priced comparables & 69\\
+Failed calibrated distance gate & 6\\
+Passed evidence gates & 25\\
+Ground-truth anomaly labels & Not available\\
+Configuration A artifact & Packaged; price excluded; optional score-only result\\
+Inference parity & Exact match on all 238,336 candidate rows after serialization and reload\\
+Serving threshold / flag & None selected or applied\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+M8 scores represent relative unusualness under the selected feature representation, not probabilities of fraud, overpricing, or incorrect listing information. Configuration A passed save/reload score-parity checks on all 238,336 candidate rows and runtime input checks. It is integrated as an optional, non-blocking continuous score with an explicit price-excluding schema and applies no serving threshold or flag. Ground-truth anomaly labels are unavailable, so accuracy, precision, recall, and predictive validity cannot be established.
+
+\subsection{Summary of Supporting Modules}
+Modules~3--6 extend the principal unsupervised M2 contribution and complementary supervised M1 component into a broader decision-support workflow, as summarised in Table~\ref{tab:support-summary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the supporting decision-support modules}\label{tab:support-summary}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{Main approach} & \textbf{Role in carWise} & \textbf{Evaluation status}\\
+\midrule
+Module 3: Similar Vehicle Analysis & Filtered retrieval and weighted mixed-feature distance & Finds listings with similar vehicle characteristics & Development diagnostic; no ground-truth relevance labels\\
+Module 4: Conditional Price Scenarios & Repeated inference using the Module 1 model & Explores hypothetical changes in selected vehicle attributes & Demonstrated as scenario analysis; no independent future-price validation\\
+Module 5: Deal Intelligence & Deterministic evidence-based rules & Uses M1 and eligible M3 evidence; M2 is descriptive context & No observed deal-outcome validation\\
+Module 6: Negotiation Intelligence & Rule- and evidence-based interaction logic & Organises buyer constraints and negotiation inputs & Session-scoped; no seller-response, acceptance, or savings validation\\
+Module 8: Unusual-Listing Detection & Isolation Forest & Optional score-only vehicle/listing-context unusualness result & Integrated as experimental output; no labels, threshold, or flag\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Modules~3--6 turn the outputs of M1 and M2 into supporting decision-support tools. M8 provides a separate optional experimental score in the current application. Each component must be interpreted according to its method and validation status.
+
+% =====================================================================
+%  6 APPLICATION IMPLEMENTATION
+% =====================================================================
+\FloatBarrier
+
+\section{Application Implementation}\label{sec:app}
+
+\subsection{Current Application and Objective}
+carWise is currently implemented as an academic Streamlit prototype. Its purpose is to expose the analytical components developed in the project through an interactive interface for examining used-car listings. The application combines model inference, retrieval, saved data-mining outputs, conditional scenarios, and deterministic decision-support logic. It is not a production-ready valuation service.
+
+The implementation is written in Python. Streamlit provides the interface, while the backend prepares submissions, orchestrates the analytical services, and returns results for presentation. The current implementation should be described separately from the proposed four-experience redesign introduced in Section~\ref{sec:proposed-ia}.
+
+\subsection{Current Application Architecture}
+The current architecture consists of the following implementation layers and services:
+\begin{itemize}
+  \item \textbf{Streamlit entry point and page renderers:} provide the current navigation and render the dashboard and analytical pages.
+  \item \textbf{Backend submission preparation and orchestration:} validate and prepare user inputs, invoke the relevant components, and coordinate result generation.
+  \item \textbf{M1 inference:} loads the saved advertised-price regression model and its required preprocessing.
+  \item \textbf{M2 retrieval:} reads saved FP-Growth association-rule outputs; it does not rerun FP-Growth for each user request.
+  \item \textbf{M3 retrieval:} filters and ranks candidate comparable listings using the similarity procedure.
+  \item \textbf{M4 scenarios:} reuses M1 inference for conditional age/mileage scenarios.
+  \item \textbf{M5 assessment:} applies deterministic deal-assessment rules to available eligible evidence.
+  \item \textbf{M6 workflow:} manages negotiation inputs and typed events in session-scoped application state.
+  \item \textbf{Optional M8 score:} loads packaged price-excluding Configuration A and returns a continuous score without a cutoff or flag; it is isolated from core-stage error aggregation.
+  \item \textbf{Stored assets and outputs:} include saved models, datasets, precomputed artifacts, session-state results, and the PDF report service.
+\end{itemize}
+
+Figure~\ref{fig:architecture} represents the current code architecture. It must remain a current-state diagram and must not be replaced by the proposed information architecture.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_1.png}
+\caption{Current carWise Streamlit architecture, including independent optional M8 Configuration A scoring. M8 excludes advertised price, returns a continuous score without a cutoff or flag, and does not gate core analysis.}\label{fig:architecture}
+\end{figure}
+
+\subsection{Current User Workflow and Module Integration}
+The current application accepts a vehicle submission and coordinates the available analytical components. The current submission path requires a valid seller asking price for the price-related workflow; M8 itself uses only allow-listed vehicle/listing-context fields and does not receive asking price. The backend invokes M8 independently and records its optional status separately from core module status.
+
+The resulting outputs have distinct meanings: M1 estimates an advertised listing price; M2 provides descriptive association-rule context from saved mining results; M3 retrieves listings with similar vehicle characteristics; M4 generates conditional cross-sectional scenarios; M5 applies deterministic deal-assessment rules; and M6 organizes negotiation information; optional M8 returns a continuous experimental unusualness score without a cutoff or flag. M3 feature similarity must be distinguished from eligibility to compare advertised prices. If market and currency compatibility cannot be verified, the application must withhold price-based comparisons and report insufficient price evidence.
+
+\subsection{Proposed Four-Experience Information Architecture}
+\label{sec:proposed-ia}
+The following structure is the proposed redesign direction. It is not a description of the current implemented navigation unless implementation and testing have been completed and verified.
+
+\begin{enumerate}
+  \item \textbf{Market Insights:} the principal user experience for M2 FP-Growth. It should support exploration of global and within-brand association-rule results, explain support, confidence, and lift, and distinguish global rule discovery from vehicle-specific matched-pattern context. The interface retrieves saved mining outputs rather than rerunning FP-Growth for each query.
+  \item \textbf{Vehicle Evaluation:} brings together M1 advertised-price estimation, M3 similar-listing retrieval, and M5 deal assessment when a valid seller asking price is supplied. Vehicle characteristics should be sufficient for proposed feature-only analysis; asking price is optional for feature-only analysis but required for M5. M8 appears as an optional, non-blocking experimental score; it does not issue a flag or verdict. M3 must distinguish feature similarity from price-comparison eligibility.
+  \item \textbf{Negotiation Assistant:} a distinct experience rather than a hidden stage inside M5. Full M6 session creation requires a valid seller asking price. M1 and eligible M3 evidence are its analytical anchors; M5 is supplementary context. The interface should show evidence provenance and limitations, and separate analytical evidence, offer-event history, and editable suggested language. The initial redesign remains session-scoped unless durable persistence is deliberately implemented.
+  \item \textbf{Price Scenarios:} the user-facing home for M4, presenting conditional age/mileage scenarios based on M1. These are cross-sectional model outputs, not forecasts of individual depreciation.
+\end{enumerate}
+
+Dashboard and Analysis History remain utility areas supporting the four main experiences rather than replacing them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_2_four_experiences.png}
+\caption{Proposed carWise Four-Experience Information Architecture. This is a redesign specification, not a representation of currently implemented navigation.}\label{fig:proposed-architecture}
+\end{figure}
+
+\subsection{M8 Integration Status}
+M8 is integrated as an optional score-only stage. The packaged versioned Configuration A artifact uses vehicle and listing-context inputs including \code{seller\_country}, excludes advertised price, and returns a continuous score. Configuration B, which adds log advertised price, remains research-only. The scorer applies no threshold or flag.
+
+The artifact records its feature schema, preprocessing, dependency versions, training manifest, reference population, and score convention. Full candidate-fold parity passed after serialization and reload. No training-only threshold is selected for serving, so the application emits neither an anomaly flag nor a verdict. M8 remains optional and non-blocking. A separate M3 investigation was conducted during development, but it is not triggered by the current application score and its evidence does not alter M8 scores. M8 failure or unavailability does not prevent core analysis from operating.
+
+\subsection{Implementation Scope and Limitations}
+The current implementation and proposed redesign have different statuses. The current prototype has the following limitations:
+\begin{itemize}
+  \item \textbf{M1 calibration:} the corrected conformal quantile was not saved into the deployed artifact; historical empirical coverage does not establish deployed coverage.
+  \item \textbf{M2 outputs:} the application retrieves saved association-rule outputs rather than mining patterns at request time.
+  \item \textbf{M3 retrieval:} no ground-truth relevance labels are available. Feature similarity does not establish price-comparison compatibility; price comparisons require verified market and currency provenance.
+  \item \textbf{M4 scenarios:} outputs are conditional cross-sectional scenarios, not individual depreciation forecasts.
+  \item \textbf{M5 assessment:} deterministic rules have no observed deal-outcome validation.
+  \item \textbf{M6 negotiation:} no observed seller-response, offer-acceptance, or savings validation is available. Sessions are session-scoped/in-memory.
+  \item \textbf{M8 experiment:} the optional M8 score-only artifact is integrated; it has no ground-truth anomaly labels, serving cutoff, or flags.
+  \item \textbf{Prototype status:} the application has not been established as production-ready.
+\end{itemize}
+
+\subsection{Summary}
+The current Streamlit application integrates M1--M6 and optional M8 scoring through its pages, backend orchestration, saved assets, session state, and report services. M2 is the principal market-pattern contribution; M8 adds score-only unusualness analysis, M1 provides complementary supervised estimation, and M3--M6 provide supporting decision support. M8 is available as an optional experimental score-only component with no serving threshold or flag.
+
+The proposed redesign organizes the user-facing application into Market Insights, Vehicle Evaluation, Negotiation Assistant, and Price Scenarios, with Dashboard and Analysis History as utility areas. This future information architecture must remain clearly distinguished from the current application until it has been implemented and tested.
+
+\section{Discussion, Conclusion, and Future Work}\label{sec:disc}
+
+\subsection{Discussion of the Main Findings}
+carWise places unsupervised market-pattern discovery at the centre of its analytical contribution. Module~2 (M2) applies FP-Growth to discover frequent combinations of vehicle characteristics and advertised-price categories. The final global run uses 975,463 representative listing-group transactions and retains 101 global price-related rules under the selected mining and filtering configuration. The support-threshold sensitivity analysis illustrates how the minimum-support setting affects the number of patterns retained. These rules describe co-occurrence; they do not establish causal relationships or predict an individual listing's price.
+
+The complementary supervised component, Module~1 (M1), formulates advertised-price estimation as a regression task. The historical candidate comparison identified HistGradientBoosting as the strongest of the evaluated models according to the reported MAE, RMSE, and logarithmic $R^2$ results. Grouped cross-validation provided additional development-stage evidence while reducing the risk of related listing groups appearing in both training and validation folds. The experiments do not establish a substantial advantage for either target-encoding configuration.
+
+The difference between MAE and RMSE in the grouped cross-validation results is also relevant to interpretation. RMSE is more sensitive to large prediction errors than MAE; the substantially higher RMSE therefore indicates that large errors have an important influence on the overall error profile. The reported results should consequently be interpreted alongside the limitations of the dataset and evaluation protocol.
+
+Conformal prediction was investigated to complement point estimates with prediction intervals. However, the corrected calibration quantile was not saved into the deployed model artifact (Section~\ref{sec:conformal}). Historical coverage figures therefore cannot be treated as proof that the deployed application provides independently validated 90\% coverage.
+
+Supporting modules provide similar-listing retrieval (M3), conditional price scenarios (M4), deterministic deal assessment (M5), and evidence-based negotiation support (M6). M8 adds an optional, packaged score-only Isolation Forest result to the current application; it has no ground-truth anomaly labels and does not classify a listing as fraudulent or overpriced.
+
+\subsection{Contribution of the Integrated carWise Prototype}
+The contribution of carWise has three layers:
+\begin{enumerate}
+  \item \textbf{Principal unsupervised market-pattern discovery:} M2 uses FP-Growth to identify recurring combinations of vehicle characteristics and advertised-price categories.
+  \item \textbf{Complementary supervised advertised-price estimation:} M1 estimates advertised listing prices using the selected HistGradientBoosting regression approach.
+  \item \textbf{Supporting decision support:} M3--M6 provide retrieval, conditional scenario analysis, deterministic deal assessment, and negotiation workflow support.
+\end{enumerate}
+
+The redesigned application is proposed around four user experiences: Market Insights, Vehicle Evaluation, Negotiation Assistant, and Price Scenarios. This is a proposed information architecture, not a claim that all four experiences have been implemented and verified in the current application. M8 scoring is available in the current Vehicle Evaluation workflow as an optional experimental output, without a threshold or flag.
+
+\subsection{Limitations}
+The findings and application should be interpreted in light of several limitations.
+
+First, the dataset represents used-car listings rather than verified sales. It does not contain completed transaction prices, sale dates, or observed negotiation outcomes. Accordingly, M1 estimates advertised listing prices and cannot determine the final amount paid by a buyer.
+
+Second, the dataset's provenance and preparation contain unresolved issues (Section~\ref{sec:provenance}). The exact upstream revision represented by the local snapshot could not be established, the applicability of the recorded licence to that snapshot was not verified, and differences between the raw and processed files remain unexplained by the available evidence. The price field is labelled in euros in the project workflow, but the dataset does not contain a dedicated currency column or independently verified currency-conversion history. The euro label and seller country do not independently prove common currency across listings or markets. Cross-listing price comparisons therefore require independently verified compatibility; otherwise, price-based comparisons must be withheld and reported as insufficient price evidence. These issues limit the extent to which the data can be independently reproduced and interpreted.
+
+Third, the listing-group identifier used in the M1 evaluation is a practical grouping proxy rather than a verified physical-vehicle identifier (Section~\ref{sec:grouping}). It can reduce some risk of related records being distributed across partitions, but it cannot guarantee that all records for the same physical vehicle are kept together.
+
+Fourth, the historical M1 test partition was reused during candidate and ablation comparisons (Section~\ref{sec:historical-split}). Those results document the model-selection process, but they should not be presented as an independent, untouched final test evaluation. The grouped cross-validation results provide complementary development-stage evidence, not a substitute for an independent final evaluation. In addition, the difference between MAE and RMSE indicates sensitivity to large prediction errors.
+
+Fifth, the conformal-prediction experiments have an implementation qualification: the corrected calibration quantile from the later diagnostic stage was not saved into the deployed model artifact. The historical coverage results therefore do not establish the coverage of the final deployed application.
+
+Finally, the supporting components have different validation limitations. M2 describes co-occurrence rather than causality. M3 has no ground-truth relevance labels for measuring retrieval accuracy, and price-based comparisons require verified market and currency compatibility. M4 explores hypothetical model inputs rather than observed future price changes. M5 is deterministic and has no observed deal-outcome validation. M6 has no observed seller-response, offer-acceptance, or realised-savings validation. M6 sessions are session-scoped/in-memory. M8 has no ground-truth anomaly labels and no serving threshold or flag; its packaged scorer is experimental. Negotiation sessions are maintained in application memory and are not guaranteed to persist after the application process ends or restarts.
+
+These limitations define the current scope of carWise. The application is an academic prototype intended to organise information and support the examination of used-car listings. It is not a production-ready valuation service and does not replace independent vehicle inspection or verification.
+
+\subsection{Future Work}
+Several improvements could strengthen the analytical reliability and practical usefulness of carWise.
+
+A first direction is to improve data provenance and reproducibility. Future work should identify and preserve an immutable dataset revision, document the retrieval date and applicable licence, verify the interpretation of the price field, and record the transformations between raw and processed data. A row-level transformation or exclusion manifest would make the experimental dataset easier to reproduce and audit.
+
+A second direction is to strengthen the evaluation of M1. This could include a clearly separated final evaluation set that is not reused during model selection, further analysis of errors across advertised-price ranges and vehicle categories, and additional investigation of the large errors reflected in the RMSE results. The conformal-prediction implementation should also be completed and verified in the deployed artifact before the application presents its intervals as calibrated outputs. Coverage should be evaluated on data that were not used to select or calibrate the model.
+
+M2 could be extended by examining the stability and usefulness of discovered rules across different subsets of the data and by improving how rules are presented to users. Any such extension should preserve the descriptive interpretation of association rules and avoid presenting co-occurrence as causation.
+
+The supporting components could also benefit from dedicated evaluation procedures. M3 requires relevance evaluation and verified price-comparison compatibility. M5 and M6 require outcome evaluation using appropriate observed or expert-reviewed data. M4 remains conditional cross-sectional scenario analysis; a genuine depreciation study would require longitudinal data. The proposed four-experience redesign should be implemented and evaluated through usability testing. Durable M6 persistence should be introduced only if deliberately designed and implemented.
+
+M8 could be strengthened through expert-reviewed anomaly labels and evaluation of score usefulness. The current packaged Configuration A artifact records the fitted preprocessing, feature schema, dependency versions, training manifest, reference population, and score convention; full candidate-fold inference parity is verified. A training-only cutoff must be reviewed before any future flag is considered. M8 must remain optional and non-blocking, and M3 investigation evidence must not feed back into its score.
+
+An additional exploratory direction considered during development was the analysis of used-car price dynamics over time using a separate Karoto dataset. This investigation was not developed into a validated temporal model or integrated into the final application. The available dataset was relatively small, which limited the evidence available for conducting a sufficiently robust temporal analysis and drawing reliable conclusions. The team therefore decided not to pursue this direction further within the current project and instead prioritised the two principal analytical components and the supporting features developed using the primary dataset. Price-dynamics analysis could be revisited in future work using a larger and more comprehensive longitudinal dataset containing reliable time-stamped listings. Such data would be needed to investigate changes in advertised prices over time more systematically.
+
+Finally, the application itself could be improved through more extensive usability testing, stronger session persistence, clearer communication of uncertainty, and further testing across different user inputs and market subsets. These developments should be undertaken alongside, rather than instead of, improvements to data quality and analytical validation.
+
+\subsection{Conclusion}
+This project presented carWise, an academic decision-support prototype for analysing used-car advertised listings. Its principal unsupervised contribution is M2, which uses FP-Growth to discover descriptive associations between vehicle characteristics and advertised-price categories. M1 provides complementary supervised estimation of advertised listing prices, while M3--M6 support retrieval, conditional scenarios, deterministic deal assessment, and negotiation preparation.
+
+The current Streamlit application demonstrates the integration of analytical methods and supporting procedures, while the proposed redesigned information architecture organizes the intended user experience into Market Insights, Vehicle Evaluation, Negotiation Assistant, and Price Scenarios. This proposed structure must remain distinct from the current implemented navigation until implementation and testing are complete. M8 is integrated as an optional experimental score-only component with no serving threshold or flag.
+
+carWise does not determine verified transaction value or guarantee the outcome of a purchase or negotiation. Its contribution is to organize available listing information into a structured analysis workflow. Further progress depends on resolving data and currency provenance, strengthening independent evaluation, completing calibration verification, evaluating the supporting components, and implementing and testing the proposed application redesign. Within these boundaries, carWise provides a foundation for further work on data-driven decision support in the used-car listing market.
+
+% =====================================================================
+%  REFERENCES
+% =====================================================================
+\begin{thebibliography}{10}
+
+\bibitem{agrawal1993}
+R.~Agrawal, T.~Imieli\'nski, and A.~Swami, ``Mining association rules between sets of items in large databases,'' in \emph{Proc.\ 1993 ACM SIGMOD Int.\ Conf.\ Management of Data}, 1993, pp.~207--216. doi: 10.1145/170036.170072.
+
+\bibitem{shafer2008}
+G.~Shafer and V.~Vovk, ``A tutorial on conformal prediction,'' \emph{Journal of Machine Learning Research}, vol.~9, no.~12, pp.~371--421, 2008.
+
+\bibitem{han2000}
+J.~Han, J.~Pei, and Y.~Yin, ``Mining frequent patterns without candidate generation,'' in \emph{Proc.\ 2000 ACM SIGMOD Int.\ Conf.\ Management of Data}, 2000, pp.~1--12. doi: 10.1145/342009.335372.
+
+\bibitem{friedman2001}
+J.~H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \emph{The Annals of Statistics}, vol.~29, no.~5, pp.~1189--1232, 2001. doi: 10.1214/aos/1013203451.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+
+\bibitem{kthesat}
+KTHESAT, ``European Used Cars 100k Sample,'' Hugging Face Datasets. [Online]. Available: \url{https://huggingface.co/datasets/KTHESAT/european-used-cars-100k-sample}. [Accessed: Dec.~9, 2026].
+
+\bibitem{autoscoutd1}
+M.~\c{C}elik, ``AutoScout24 Car Listings Dataset,'' Zenodo, version 1.0.0, Nov.~18, 2025. doi: 10.5281/zenodo.17643343.
+
+\bibitem{gower1971}
+J.~C. Gower, ``A general coefficient of similarity and some of its properties,'' \emph{Biometrics}, vol.~27, no.~4, pp.~857--874, 1971. doi: 10.2307/2528823.
+
+\bibitem{harris2020}
+C.~R. Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol.~585, pp.~357--362, 2020. doi: 10.1038/s41586-020-2649-2.
+
+\bibitem{hunter2007}
+J.~D. Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Computing in Science \& Engineering}, vol.~9, no.~3, pp.~90--95, 2007. doi: 10.1109/MCSE.2007.55.
+
+\end{thebibliography}
+
+\end{document}

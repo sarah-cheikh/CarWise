@@ -440,7 +440,7 @@ def _render_experiments_section(data: dict[str, Any]) -> None:
 
     st.subheader("Inspect an experiment")
     experiment_options = experiments["experiment_id"].tolist()
-    chosen_id = st.selectbox("Experiment", experiment_options, index=experiment_options.index(selected["experiment_id"]), key="assoc_experiment_detail")
+    chosen_id = st.selectbox("Saved run to inspect", experiment_options, index=experiment_options.index(selected["experiment_id"]), key="assoc_experiment_detail")
     chosen_meta = experiments.loc[experiments["experiment_id"] == chosen_id].iloc[0]
     rule_frame = rule_sets[chosen_id].copy()
     itemset_frame = itemset_sets[chosen_id].copy()
@@ -475,26 +475,37 @@ def _render_experiments_section(data: dict[str, Any]) -> None:
 
 
 def render() -> None:
-    st.markdown("<div class='cw-market-kicker'>UNSUPERVISED DISCOVERY · FP-GROWTH</div>", unsafe_allow_html=True)
-    st.info(
-        "CareWise uses FP-Growth, an unsupervised association mining algorithm, to discover combinations of vehicle "
-        "characteristics that frequently occur together in the used-car market. It identifies recurring patterns "
-        "without requiring predefined target labels. Price segments are descriptive transaction items, not supervised training targets."
+    st.markdown("<div class='cw-eyebrow'>MARKET INTELLIGENCE · SAVED ASSOCIATIONS</div>", unsafe_allow_html=True)
+    st.write(
+        "Explore characteristics that appeared together in the application’s saved listing groups. "
+        "These are descriptive patterns, not causes or predictions for an individual car."
     )
     active = get_active_live_analysis(st.session_state)
-    if active and st.button("View patterns for the selected vehicle", key="market_insights_vehicle_patterns"):
-        navigate_to("market_patterns")
-        return
+    c_match, c_method = st.columns([1.5, 1])
+    with c_match:
+        match_label = "Open Vehicle Market Matches" if active else "Set up Vehicle Market Matches"
+        if st.button(match_label, key="market_insights_vehicle_patterns"):
+            navigate_to("market_patterns")
+            return
+    with c_method:
+        if st.button("Research & Methodology", key="market_associations_methodology"):
+            navigate_to("research_methodology")
+            return
+    if not active:
+        st.caption("Vehicle-specific matches are available after you start or reopen a vehicle analysis.")
 
     try:
         data = load_association_results()
     except Exception as exc:
-        st.error(f"The audited market association results could not be loaded: {exc}")
+        st.error(f"The saved market association results could not be loaded: {exc}")
         return
     metadata = data["metadata"]
-    _render_experiments_section(data)
     config = metadata["config"]
     brands = [row["brand"] for row in metadata.get("eligible_brands", [])]
+
+    with st.container(border=True):
+        st.markdown("**Choose the market scope and pattern type**")
+        st.caption("The controls below filter saved rules and itemsets. They do not run or retrain FP-Growth.")
 
     scope_col, brand_col, kind_col = st.columns([1.1, 1.2, 1.0])
     with scope_col:

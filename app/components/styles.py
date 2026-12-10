@@ -11,6 +11,13 @@ def inject_global_styles() -> None:
         """
         <style>
         :root {
+            --cw-text-xs: 0.875rem;
+            --cw-text-sm: 0.9375rem;
+            --cw-text-base: 1rem;
+            --cw-text-lg: 1.125rem;
+            --cw-heading-sm: 1.25rem;
+            --cw-heading-md: 1.5rem;
+            --cw-heading-lg: 2.25rem;
             --cw-navy: #14263D;
             --cw-navy-2: #203A56;
             --cw-teal: #14B8A6;
@@ -28,7 +35,7 @@ def inject_global_styles() -> None:
         }
 
         /* Bigger base size: every rem-based size in the app scales with it */
-        html { font-size: 17px; }
+        html { font-size: 16px; }
 
         html, body, [class*="css"] {
             font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -36,19 +43,15 @@ def inject_global_styles() -> None:
         }
 
         .stApp {
-            background-color: var(--cw-bg);
-            background-image:
-                radial-gradient(ellipse at 92% 0%, rgba(20, 184, 166, 0.055), transparent 31rem),
-                linear-gradient(135deg, rgba(255,255,255,0.62) 0%, transparent 44%);
-            background-attachment: fixed;
+            background-color: #F6F8FB;
         }
 
         .main .block-container {
-            max-width: 1400px;
-            padding-top: 1.05rem;
-            padding-bottom: 3rem;
-            padding-left: 2.2rem;
-            padding-right: 2.2rem;
+            max-width: 1320px;
+            padding-top: 0.7rem;
+            padding-bottom: 2.5rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
         }
 
         header[data-testid="stHeader"] { background: transparent; }
@@ -59,18 +62,25 @@ def inject_global_styles() -> None:
 
         /* ---------- Streamlit widgets ---------- */
         div[data-testid="stWidgetLabel"] p {
-            font-size: 0.95rem;
+            font-size: var(--cw-text-base);
             font-weight: 600;
             color: var(--cw-navy);
         }
         input, textarea, div[data-baseweb="select"] > div {
-            font-size: 1rem !important;
+            font-size: 1.05rem !important;
         }
-        button[role="tab"] { font-size: 1rem; font-weight: 600; }
-        [data-testid="stMetricValue"] { font-size: 1.7rem; }
-        [data-testid="stMetricLabel"] p { font-size: 0.9rem; }
-        [data-testid="stCaptionContainer"] { font-size: 0.88rem; }
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stText"] { font-size: var(--cw-text-base); line-height: 1.55; }
+        button[role="tab"] { font-size: var(--cw-text-base); font-weight: 600; }
+        [data-testid="stMetricValue"] { font-size: 1.6rem; }
+        [data-testid="stMetricLabel"] p { font-size: var(--cw-text-sm); }
+        [data-testid="stCaptionContainer"] { font-size: var(--cw-text-xs); line-height: 1.5; }
         [data-testid="stImage"] img { border-radius: 12px; }
+        [data-testid="stDataFrame"] { font-size: var(--cw-text-sm); }
+
+        h1 { font-size: var(--cw-heading-lg) !important; line-height: 1.16 !important; }
+        h2 { font-size: var(--cw-heading-md) !important; line-height: 1.25 !important; }
+        h3 { font-size: var(--cw-heading-sm) !important; line-height: 1.3 !important; }
 
         /* ---------- Sidebar ---------- */
         section[data-testid="stSidebar"] {
@@ -82,9 +92,13 @@ def inject_global_styles() -> None:
             padding-bottom: 1.5rem;
         }
         section[data-testid="stSidebar"] * { color: #F8FAFC; }
+        .cw-brand svg { width: 100%; max-width: 220px; height: auto; display: block; }
+        .cw-app-brand { margin: 0.05rem 0 0.8rem; width: fit-content; max-width: 100%; }
+        .cw-app-brand svg { display: block; width: min(264px, 100%); height: auto; }
+        .cw-app-brand-name { color: var(--cw-navy); font-size: 1.4rem; font-weight: 750; margin-bottom: 0.7rem; }
 
         .cw-sidebar-section-label {
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -101,7 +115,7 @@ def inject_global_styles() -> None:
             border: 1px solid transparent;
             border-radius: 10px;
             padding: 0.6rem 0.8rem;
-            font-size: 0.95rem;
+            font-size: var(--cw-text-sm);
             font-weight: 500;
             margin-bottom: 0.2rem;
             transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -122,7 +136,7 @@ def inject_global_styles() -> None:
         /* ---------- Main buttons ---------- */
         .main div.stButton > button {
             min-height: 2.8rem;
-            font-size: 0.95rem;
+            font-size: var(--cw-text-base);
             border-radius: 10px;
             transition: border-color 0.14s ease, background-color 0.14s ease;
         }
@@ -161,31 +175,31 @@ def inject_global_styles() -> None:
         .cw-card, .cw-card-accent {
             background-color: var(--cw-white);
             border: 1px solid var(--cw-border);
-            border-radius: 14px;
-            padding: 1.15rem 1.3rem;
-            box-shadow: 0 2px 6px rgba(20, 38, 61, 0.05);
-            margin-bottom: 0.9rem;
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 1px 4px rgba(20, 38, 61, 0.04);
+            margin-bottom: 0.75rem;
         }
         .cw-card-accent { border-left: 5px solid var(--cw-teal); }
         .cw-card-muted {
             background-color: #F8FAFC;
             border: 1px solid var(--cw-border);
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 1.05rem 1.2rem;
             margin-bottom: 0.9rem;
         }
         .cw-hero {
-            background: linear-gradient(112deg, #FFFFFF 0%, #F9FBFD 72%, #F0F8F7 100%);
+            background: #FFFFFF;
             border: 1px solid var(--cw-border);
             border-top: 4px solid var(--cw-navy);
-            border-radius: 14px;
-            padding: 1.7rem 1.9rem;
-            box-shadow: 0 8px 24px rgba(20, 38, 61, 0.055);
+            border-radius: 10px;
+            padding: 1.5rem 1.6rem;
+            box-shadow: 0 3px 10px rgba(20, 38, 61, 0.045);
             margin-bottom: 1rem;
         }
 
         .cw-kpi-label {
-            font-size: 0.8rem;
+            font-size: var(--cw-text-sm);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -193,7 +207,7 @@ def inject_global_styles() -> None:
             margin-bottom: 0.3rem;
         }
         .cw-kpi-value {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 800;
             color: var(--cw-navy);
             line-height: 1.2;
@@ -201,19 +215,19 @@ def inject_global_styles() -> None:
             overflow-wrap: anywhere;
         }
         .cw-kpi-sub {
-            font-size: 0.88rem;
+            font-size: var(--cw-text-sm);
             color: var(--cw-muted);
             line-height: 1.4;
         }
 
         .cw-section-title {
-            font-size: 1.2rem;
+            font-size: var(--cw-heading-sm);
             font-weight: 700;
             color: var(--cw-navy);
             margin: 0.1rem 0 0.2rem 0;
         }
         .cw-section-sub {
-            font-size: 0.93rem;
+            font-size: var(--cw-text-sm);
             color: var(--cw-muted);
             margin-bottom: 0.85rem;
             line-height: 1.45;
@@ -222,7 +236,7 @@ def inject_global_styles() -> None:
         .cw-market-kicker {
             margin: 1.2rem 0 0.25rem 0;
             color: var(--cw-teal-dark);
-            font-size: 0.72rem;
+            font-size: var(--cw-text-xs);
             font-weight: 700;
             letter-spacing: 0.11em;
         }
@@ -232,7 +246,7 @@ def inject_global_styles() -> None:
             display: inline-block;
             padding: 0.25rem 0.7rem;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: var(--cw-text-xs);
             font-weight: 600;
             line-height: 1.3;
             white-space: nowrap;
@@ -250,7 +264,7 @@ def inject_global_styles() -> None:
             color: var(--cw-body);
             border-radius: 10px;
             padding: 0.65rem 1rem;
-            font-size: 0.92rem;
+            font-size: var(--cw-text-sm);
             line-height: 1.45;
             margin-bottom: 0.95rem;
         }
@@ -260,7 +274,7 @@ def inject_global_styles() -> None:
             display: inline-block;
             padding: 0.25rem 0.65rem;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: var(--cw-text-sm);
             font-weight: 500;
             margin: 0.15rem 0.25rem 0.15rem 0;
             background: #F1F5F9;
@@ -277,7 +291,7 @@ def inject_global_styles() -> None:
             display: inline-block;
             padding: 0.3rem 0.75rem;
             border-radius: 999px;
-            font-size: 0.88rem;
+            font-size: var(--cw-text-sm);
             font-weight: 500;
             background: #EEF3F8;
             color: var(--cw-navy);
@@ -296,7 +310,7 @@ def inject_global_styles() -> None:
         .cw-bar-price-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--cw-muted); letter-spacing: 0.04em; }
         .cw-bar-price { font-size: 1.7rem; font-weight: 800; color: var(--cw-navy); line-height: 1.2; }
         .cw-hero-title { font-size: 2rem; font-weight: 800; color: var(--cw-navy); line-height: 1.15; }
-        .cw-photo-caption { font-size: 0.75rem; color: var(--cw-muted); text-align: center; line-height: 1.3; margin-top: 0.2rem; }
+        .cw-photo-caption { font-size: 0.85rem; color: var(--cw-muted); text-align: center; line-height: 1.4; margin-top: 0.2rem; }
         .cw-photo-placeholder {
             height: 120px; display: flex; align-items: center; justify-content: center;
             background: #EEF3F8; border-radius: 12px; color: var(--cw-muted); font-weight: 600;
@@ -323,8 +337,32 @@ def inject_global_styles() -> None:
         div[data-testid="stVerticalBlockBorderWrapper"] {
             background-color: var(--cw-white);
             border-color: var(--cw-border);
-            border-radius: 14px;
-            box-shadow: 0 2px 10px rgba(20, 38, 61, 0.035);
+            border-radius: 10px;
+            box-shadow: 0 1px 6px rgba(20, 38, 61, 0.03);
+        }
+
+        /* ---------- Shared page shell ---------- */
+        .cw-page-heading { margin: 0.1rem 0 1.05rem 0; }
+        .cw-page-heading h1 { font-size: var(--cw-heading-lg); font-weight: 750; color: var(--cw-navy); margin: 0; line-height: 1.16; }
+        .cw-page-heading p { color: var(--cw-muted); font-size: var(--cw-text-base); margin: 0.3rem 0 0 0; line-height: 1.5; }
+        .cw-page-context { color: var(--cw-teal-dark); font-size: var(--cw-text-xs); font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.3rem 0; }
+        .cw-context-nav-label, .cw-eyebrow { color: var(--cw-teal-dark); font-size: 0.82rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.25rem 0 0.45rem 0; }
+        .cw-landing-intro { max-width: 850px; margin: 0.5rem 0 1.5rem 0; }
+        .cw-landing-intro h2 { color: var(--cw-navy); font-size: 2.25rem; line-height: 1.16; margin: 0.35rem 0 0.65rem 0; font-weight: 750; }
+        .cw-landing-intro p { max-width: 720px; color: var(--cw-muted); font-size: 1.05rem; line-height: 1.55; }
+        .cw-entry-mark { font-size: 0.73rem; letter-spacing: 0.08em; font-weight: 750; margin-bottom: 0.7rem; }
+        .cw-entry-evaluation { color: var(--cw-teal-dark); }
+        .cw-entry-market { color: var(--cw-navy-2); }
+        .cw-info-panel { background: #F0F7F7; border: 1px solid #D7E9E8; border-left: 4px solid var(--cw-teal-dark); color: var(--cw-body); border-radius: 8px; padding: 0.85rem 1rem; line-height: 1.5; margin: 0.25rem 0 1rem 0; }
+        .cw-sidebar-context { display: flex; flex-direction: column; gap: 0.35rem; background: #203A56; border: 1px solid #2C4A6B; border-radius: 8px; padding: 0.8rem; color: #CBD5E1; font-size: var(--cw-text-xs); }
+        .cw-sidebar-context strong { color: #FFFFFF; font-size: var(--cw-text-sm); line-height: 1.3; }
+        .cw-sidebar-context-label { color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem; font-weight: 700; }
+        .cw-sidebar-scope { margin-top: 1rem; border-top: 1px solid #2C4A6B; padding-top: 0.75rem; font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
+        @media (max-width: 1100px) {
+            .main .block-container { padding-left: 1.15rem; padding-right: 1.15rem; }
+            .cw-page-heading h1 { font-size: 1.9rem; }
+            .cw-landing-intro h2 { font-size: 1.9rem; }
         }
 
         @media (max-width: 850px) {
@@ -333,6 +371,7 @@ def inject_global_styles() -> None:
             .cw-hero { padding: 1.15rem 1.05rem; }
             .cw-kpi-value { font-size: 1.4rem; }
             .cw-hero-title { font-size: 1.6rem; }
+            .cw-app-brand svg { width: min(220px, 100%); }
         }
         </style>
         """,

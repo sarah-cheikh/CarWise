@@ -78,30 +78,30 @@ def render() -> None:
         st.info("No vehicle families are currently available in the listing data.")
         return
 
-    # Section 1: Core Valuation & Comparable-Matching Inputs
+    # Core listing fields stay visible, with matching refinements clearly optional.
     with st.container(border=True):
         render_section_header(
-            "1. Vehicle Specifications (Used for Price Estimate & Comparable Search)",
-            "Required fields are marked with *. Providing Power, Fuel, Transmission, and Body type enables confirmed comparable matching.",
+            "Vehicle specifications",
+            "Enter the details shown in the listing. Add any known details to improve comparable-vehicle matching.",
         )
 
-        c1, c2, c3 = st.columns([1.2, 1.4, 1.0])
+        identity = st.columns(2)
         requested_make = str(st.session_state.get("form_make", prefill.get("make", ""))).strip().casefold()
-        default_make = next((value for value in makes if value.casefold() == requested_make), makes[0])
-        make_idx = makes.index(default_make)
-        if st.session_state.get("form_make") not in makes:
+        default_make = next((value for value in makes if value.casefold() == requested_make), None)
+        make_options = [None, *makes]
+        if st.session_state.get("form_make") not in make_options:
             st.session_state["form_make"] = default_make
-        with c1:
+        with identity[0]:
             make = st.selectbox(
                 "Make *",
-                options=makes,
-                index=make_idx,
-                format_func=display_make,
+                options=make_options,
+                index=make_options.index(default_make),
+                format_func=lambda value: "Choose a make" if value is None else display_make(value),
                 key="form_make",
                 on_change=_reset_model_selection,
             )
 
-        model_families = list(model_families_for_make(catalog, make))
+        model_families = list(model_families_for_make(catalog, make)) if make else []
         model_options = [None, *model_families]
         requested_model = str(prefill.get("model", "")).strip().casefold()
         default_model = next((value for value in model_families if value.casefold() == requested_model), None)
@@ -109,129 +109,133 @@ def render() -> None:
         if current_model not in model_options:
             st.session_state["form_model"] = default_model
         model_idx = model_options.index(default_model) if default_model in model_options else 0
-        with c2:
+        with identity[1]:
             model = st.selectbox(
                 "Model family *",
                 options=model_options,
                 index=model_idx,
                 format_func=lambda value: "Choose a model family" if value is None else display_model(value),
                 disabled=not model_families,
-                help="Canonical model family observed in the CarWise dataset. Trim badges are not part of the family key.",
+                help="Choose the model family shown in the listing.",
                 key="form_model",
             )
             if not model_families:
-                st.info("No model families are available for this make in the listing data.")
-        with c3:
+                if make:
+                    st.info("No model families are available for this make in the listing data.")
+                else:
+                    st.caption("Select a make first.")
+
+        usage = st.columns(2)
+        with usage[0]:
             reg_year = st.number_input(
                 "Registration year *",
                 min_value=1990,
                 max_value=2026,
-                value=int(prefill.get("year", 2022)),
+                value=int(prefill["year"]) if prefill.get("year") is not None else None,
                 step=1,
                 help="Year of first registration (used to compute vehicle age).",
                 key="form_year",
             )
-
-        t1, t2, t3 = st.columns(3)
-        with t1:
+        with usage[1]:
             mileage_km = st.number_input(
                 "Mileage (km) *",
                 min_value=0,
                 max_value=950000,
-                value=prefill.get("mileage_km", 54200),
+                value=prefill.get("mileage_km"),
                 step=1000,
                 help="Current odometer reading in kilometres.",
                 key="form_mileage",
             )
-        with t2:
-            fuels = FORM_OPTIONS["fuel_types"]
-            fuel_default = prefill.get("fuel", fuels[0])
+
+        attributes = st.columns(3)
+        with attributes[0]:
+            fuels = [None, *[item for item in FORM_OPTIONS["fuel_types"] if item != "Not specified"]]
+            fuel_default = prefill.get("fuel")
+            if fuel_default not in fuels:
+                fuel_default = None
             fuel = st.selectbox(
-                "Fuel type *",
+                "Fuel type (optional)",
                 options=fuels,
-                index=fuels.index(fuel_default) if fuel_default in fuels else 0,
-                help="Primary powertrain fuel category.",
+                index=fuels.index(fuel_default),
+                format_func=lambda value: "Select if known" if value is None else value,
+                help="Helps confirm similar vehicles.",
                 key="form_fuel",
             )
-        with t3:
-            trans = FORM_OPTIONS["transmissions"]
-            trans_default = prefill.get("transmission", trans[0])
+        with attributes[1]:
+            trans = [None, *[item for item in FORM_OPTIONS["transmissions"] if item != "Not specified"]]
+            trans_default = prefill.get("transmission")
+            if trans_default not in trans:
+                trans_default = None
             transmission = st.selectbox(
-                "Transmission *",
+                "Transmission (optional)",
                 options=trans,
-                index=trans.index(trans_default) if trans_default in trans else 0,
+                index=trans.index(trans_default),
+                format_func=lambda value: "Select if known" if value is None else value,
+                help="Helps confirm similar vehicles.",
                 key="form_transmission",
             )
-
-        m1, m2, m3 = st.columns(3)
-        with m1:
+        with attributes[2]:
             _optional_integer_text("form_power", prefill.get("power_hp"), 30)
             power_hp_text = st.text_input(
-                "Power (hp)",
-                placeholder="e.g., 150 (recommended)",
-                help="Engine output in horsepower (30–1,500 hp). Required to retrieve confirmed comparable listings.",
+                "Power (hp, optional)",
+                placeholder="e.g., 150",
+                help="Used to confirm similar vehicles. Enter 30–1,500 hp.",
                 key="form_power",
             )
-        with m2:
+
+        match_details = st.columns(2)
+        with match_details[0]:
             bodies = FORM_OPTIONS["body_types"]
-            body_default = prefill.get("body_type", bodies[0])
+            body_default = prefill.get("body_type", "Not specified")
             body_type = st.selectbox(
-                "Body type",
+                "Body type (optional)",
                 options=bodies,
                 index=bodies.index(body_default) if body_default in bodies else 0,
-                help="Vehicle body style. Required for confirmed comparable matching.",
+                help="Helps confirm similar vehicles.",
                 key="form_body",
             )
-        with m3:
+        with match_details[1]:
             countries = FORM_OPTIONS["countries"]
-            c_default = prefill.get("country", "Germany")
+            c_default = prefill.get("country", "Not specified")
             country = st.selectbox(
-                "Seller country",
+                "Seller country (optional)",
                 options=countries,
                 index=countries.index(c_default) if c_default in countries else 0,
-                help="European market country of the listing (mapped to ISO country code for pricing and similarity).",
+                help="Choose the country where the car is advertised.",
                 key="form_country",
             )
 
-    # Section 2: Seller Asking Price (Explicitly Separated and Optional)
+    # Asking price is separate from the vehicle estimate and always visible.
     with st.container(border=True):
-        st.markdown(
-            """
-            <div style="border-left:3.5px solid #14B8A6;padding-left:0.75rem;margin-bottom:0.65rem;">
-                <div style="font-size:1.05rem;font-weight:700;color:#14263D;">
-                    2. Seller Asking Price (Optional · Assessed Separately)
-                </div>
-                <div style="font-size:0.84rem;color:#64748B;">
-                    Leave blank for vehicle-only analysis. A supplied asking price is not passed into M1–M4; M5 and full M6 require it.
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        render_section_header(
+            "Seller asking price",
+            "Optional. It adds context to Deal Assessment and Negotiation Assistant.",
         )
         l1, l2 = st.columns([2.2, 1.0])
         with l1:
             asking_price_text = st.text_input(
-                "Seller asking price (EUR, optional)",
+                "Asking price (optional)",
                 value="" if prefill.get("asking_price") is None else str(prefill.get("asking_price")),
-                placeholder="Leave blank for vehicle-only analysis",
-                help="A valid positive EUR asking price enables M5 Deal Assessment and M6 Negotiation Assistant.",
+                placeholder="Enter the price shown in the listing",
+                help="This price is not used by Price Estimation or Price Scenarios.",
                 key="form_asking_price",
             )
-        currency = None
-        if str(asking_price_text or "").strip():
-            with l2:
-                currency = st.selectbox(
-                    "Currency (EUR only)",
-                    options=["EUR"],
-                    index=0,
-                    key="form_currency",
-                )
+        with l2:
+            currency_choice = st.selectbox(
+                "Currency",
+                options=["EUR"],
+                index=0,
+                disabled=not str(asking_price_text or "").strip(),
+                help="CareWise currently supports EUR asking prices.",
+                key="form_currency",
+            )
+        currency = currency_choice if str(asking_price_text or "").strip() else None
 
-    # Section 3: Additional Technical & Ownership Notes (Saved for Record Only)
+    # Optional record-only information is grouped after the matching inputs.
     with st.container(border=True):
         render_section_header(
-            "3. Additional Technical & Ownership Details (Optional · Record Only)",
-            "Saved with your evaluation summary for buyer reference; these fields do not alter the model estimate.",
+            "Additional details (optional)",
+            "These details are saved with the session analysis; they do not change the price estimate.",
         )
         t_left, t_right = st.columns(2)
         with t_left:
@@ -362,5 +366,6 @@ def render() -> None:
             mark_analysis_submission_failed(st.session_state, str(exc))
             st.error(f"This vehicle could not be analyzed. {exc}")
             return
-        st.session_state["cw_current_page"] = "price_estimation"
+        st.session_state["cw_current_page"] = "analysis_overview"
+        st.session_state["cw_active_area"] = "vehicle_evaluation"
         st.rerun()

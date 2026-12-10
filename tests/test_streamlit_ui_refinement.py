@@ -7,7 +7,7 @@ import pandas as pd
 from app.pages import similar_vehicles
 from app.pages import new_analysis
 from app.components import sidebar, workflow_navigation
-from app.utils.navigation import MAIN_EXPERIENCES, PAGES
+from app.utils.navigation import AREA_HOME, AREA_NAV, PAGES, VEHICLE_ANALYSIS_NAV
 from app.utils.vehicle_catalog import display_model, model_families_for_make
 
 
@@ -18,7 +18,10 @@ def test_navigation_uses_product_language_without_module_labels():
 
     assert all("module " not in label.casefold() and "module1" not in label.casefold() for label in visible_labels)
     assert PAGES["market_patterns"]["title"] == "Vehicle Market Matches"
-    assert PAGES["market_associations"]["title"] == "Market Insights"
+    assert PAGES["landing"]["title"] == "CareWise"
+    assert PAGES["market_overview"]["title"] == "Market Overview"
+    assert PAGES["market_associations"]["title"] == "Market Associations"
+    assert PAGES["research_methodology"]["title"] == "Research & Methodology"
     assert PAGES["depreciation_forecast"]["title"] == "Price Scenarios"
     assert PAGES["deal_intelligence"]["title"] == "Deal Assessment"
     assert PAGES["negotiation"]["title"] == "Negotiation Assistant"
@@ -108,7 +111,7 @@ class _FormStreamlit:
         return options[index]
 
     def number_input(self, _label, **kwargs):
-        return kwargs.get("value")
+        return self.session_state.get(kwargs.get("key"), kwargs.get("value"))
 
     def text_input(self, _label, **kwargs):
         key = kwargs.get("key")
@@ -138,7 +141,21 @@ class _FormStreamlit:
         return None
 
 
-def test_sidebar_has_exact_four_ordered_experiences_and_routes(monkeypatch):
+def test_primary_areas_have_clear_home_and_direct_routes():
+    assert AREA_HOME == {
+        "vehicle_evaluation": "dashboard",
+        "market_intelligence": "market_overview",
+    }
+    assert [label for _target, label in AREA_NAV["vehicle_evaluation"]] == [
+        "Evaluation Home", "New Vehicle Analysis", "Session History",
+    ]
+    assert [label for _target, label in AREA_NAV["market_intelligence"]] == [
+        "Market Overview", "Market Associations", "Research & Methodology",
+    ]
+    assert all(target in PAGES for routes in AREA_NAV.values() for target, _label in routes)
+
+
+def test_sidebar_has_the_two_product_areas(monkeypatch):
     class SidebarFake:
         def __init__(self, clicked=None):
             self.sidebar = self
@@ -154,15 +171,16 @@ def test_sidebar_has_exact_four_ordered_experiences_and_routes(monkeypatch):
         def markdown(self, *_args, **_kwargs):
             return None
 
+        def info(self, *_args, **_kwargs):
+            return None
+
         def button(self, label, **_kwargs):
             self.labels.append(label)
             return label == self.clicked
 
-    expected = ["Market Insights", "Vehicle Evaluation", "Negotiation Assistant", "Price Scenarios"]
-    assert [label for _target, label, _key in MAIN_EXPERIENCES] == expected
-    assert all(target in PAGES for target, _label, _key in MAIN_EXPERIENCES)
+    expected = ["Vehicle Evaluation", "Market Intelligence"]
 
-    for target, label, _key in MAIN_EXPERIENCES:
+    for target, label in (("vehicle_evaluation", expected[0]), ("market_intelligence", expected[1])):
         fake = SidebarFake(clicked=label)
         routed = []
         monkeypatch.setattr(sidebar, "st", fake)
@@ -170,11 +188,11 @@ def test_sidebar_has_exact_four_ordered_experiences_and_routes(monkeypatch):
         monkeypatch.setattr(sidebar, "get_current_page", lambda: "dashboard")
         monkeypatch.setattr(sidebar, "navigate_to", routed.append)
         sidebar.render_sidebar()
-        assert fake.labels == expected
-        assert routed == [target]
+        assert fake.labels[1:3] == expected
+        assert routed == [AREA_HOME[target]]
 
 
-def test_vehicle_evaluation_strip_excludes_m4_and_m6(monkeypatch):
+def test_vehicle_evaluation_strip_links_all_direct_destinations(monkeypatch):
     class StripFake:
         def __init__(self):
             self.labels = []
@@ -197,13 +215,12 @@ def test_vehicle_evaluation_strip_excludes_m4_and_m6(monkeypatch):
 
     fake = StripFake()
     monkeypatch.setattr(workflow_navigation, "st", fake)
-    monkeypatch.setattr(workflow_navigation, "get_active_analysis", lambda: None)
-    monkeypatch.setattr(workflow_navigation, "get_current_page", lambda: "dashboard")
+    monkeypatch.setattr(workflow_navigation, "get_active_analysis", lambda: {"id": "vehicle-1"})
+    monkeypatch.setattr(workflow_navigation, "get_current_page", lambda: "analysis_overview")
 
     workflow_navigation.render_workflow_strip()
 
-    assert len(fake.labels) == 4  # Overview plus M1, M3, and M5.
-    assert not any("Future Value" in label or "Negotiation" in label for label in fake.labels)
+    assert fake.labels == [label for _route, label in VEHICLE_ANALYSIS_NAV]
 
 
 def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch):
@@ -218,7 +235,7 @@ def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch
 
     make = next(item for item in fake.selectboxes if item[0] == "Make *")
     model = next(item for item in fake.selectboxes if item[0] == "Model family *")
-    assert make[1] == ["bmw", "ford"]
+    assert make[1] == [None, "bmw", "ford"]
     assert model[1] == [None, "fiesta", "focus"]
     assert model[2]["key"] == "form_model"
     assert fake.session_state["form_model"] is None  # stale trim text was not fuzzy-matched
@@ -229,7 +246,7 @@ def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch
 
 def test_ford_focus_submission_keeps_canonical_family_key(monkeypatch):
     fake = _FormStreamlit()
-    fake.session_state = {"cw_form_prefill": {"make": "ford", "model": "focus"}, "form_asking_price": "27000"}
+    fake.session_state = {"cw_form_prefill": {"make": "ford", "model": "focus", "year": 2020, "mileage_km": 45000}, "form_asking_price": "27000"}
     fake.submit_analysis = True
     monkeypatch.setattr(new_analysis, "st", fake)
     monkeypatch.setattr(new_analysis, "get_vehicle_catalog", lambda: {
@@ -254,6 +271,8 @@ def test_new_analysis_form_submits_feature_only_when_asking_price_is_blank(monke
     fake = _FormStreamlit()
     fake.session_state = {
         "cw_form_prefill": {"make": "ford", "model": "focus"},
+        "form_year": 2020,
+        "form_mileage": 45000,
         "form_asking_price": "",
     }
     fake.submit_analysis = True

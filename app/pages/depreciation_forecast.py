@@ -10,12 +10,20 @@ from app.components.metric_cards import render_kpi_card, render_section_header
 from app.utils.backend import get_active_live_analysis, get_carwise_service, render_module_state_notice
 from app.utils.constants import COLORS, REASON_LABELS
 from app.utils.formatting import format_currency, format_delta_currency, format_status_label
+from app.utils.navigation import navigate_to
 
 
 def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
-        st.info("Select or create a vehicle analysis to view future-value scenarios.")
+        st.info("Price Scenarios are calculated for a selected vehicle analysis. Start a new analysis or reopen one from this browser session.")
+        c1, c2 = st.columns(2)
+        with c1:
+            if st.button("New Vehicle Analysis", key="scenarios_start", type="primary", use_container_width=True):
+                navigate_to("new_analysis")
+        with c2:
+            if st.button("Open Session History", key="scenarios_history", use_container_width=True):
+                navigate_to("analysis_history")
         return
     if render_module_state_notice(record, "depreciation_forecast"):
         return
@@ -35,7 +43,7 @@ def render() -> None:
     with st.container(border=True):
         render_section_header(
             "Scenario Assumptions",
-            "Choose how much you drive per year and for how many years. These are estimates, not a guaranteed resale value.",
+            "Choose annual mileage and a projection horizon. Outputs are conditional advertised-price scenarios, not guaranteed future resale prices.",
         )
         c1, c2 = st.columns(2)
         with c1:
@@ -67,7 +75,7 @@ def render() -> None:
             horizons=tuple(range(1, horizon + 1)),
         )
     except Exception:
-        st.error("A future-value scenario could not be produced for these details. Please review the assumptions and try again.")
+        st.error("A Price Scenario could not be produced for these details. Review the assumptions and try again.")
         return
 
     status = str(forecast.get("status", "unavailable"))
@@ -152,8 +160,8 @@ def render() -> None:
 
         with st.container(border=True):
             render_section_header(
-                "Estimated Price Over the Years",
-                "How the asking price of similar cars changes as they get older and drive more kilometres.",
+                "Conditional Advertised-Price Scenarios",
+                "How estimated listing prices vary under your selected age and mileage assumptions.",
             )
             fig = build_depreciation_forecast_chart(
                 current_price=float(current),

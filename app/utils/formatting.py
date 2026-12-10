@@ -160,9 +160,9 @@ def format_status_label(value: Any, fallback: str = "Unavailable") -> str:
         return STATUS_LABELS[key]
     for source, target in {
         "module1": "estimated price",
-        "module2": "market insights",
+        "module2": "vehicle market matches",
         "module3": "similar listing",
-        "module4": "future value",
+        "module4": "price scenarios",
         "module5": "deal assessment",
         "module6": "negotiation guidance",
         "prediction_interval": "estimated price range",

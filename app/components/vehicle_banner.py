@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import base64
 import html
+import logging
 from pathlib import Path
 import re
 from typing import Any
@@ -16,6 +16,7 @@ from app.utils.vehicle_catalog import display_make, display_model
 
 PLACEHOLDER_SVG = Path(__file__).resolve().parent.parent / "assets" / "images" / "vehicle_placeholder.svg"
 MAKE_IMAGES_DIR = PLACEHOLDER_SVG.parent / "makes"
+LOGGER = logging.getLogger(__name__)
 
 
 def vehicle_title(vehicle: dict[str, Any]) -> str:
@@ -55,12 +56,16 @@ def render_vehicle_photo(
         and image_result.get("image_url")
     )
     if available:
-        st.image(image_result["image_url"], use_container_width=True)
-        st.markdown(
-            '<div class="cw-photo-caption">Representative photo of this model, not the car for sale.</div>',
-            unsafe_allow_html=True,
-        )
-        return
+        try:
+            st.image(image_result["image_url"], use_container_width=True)
+            st.markdown(
+                '<div class="cw-photo-caption">Representative photo of this model, not the car for sale.</div>',
+                unsafe_allow_html=True,
+            )
+            return
+        except Exception:
+            # A failed/expired CDN URL should not make the whole analysis page fail.
+            LOGGER.info("Could not render the reference image; showing local illustration instead")
 
     make = vehicle.get("make") if isinstance(vehicle, dict) else None
     if make is not None:
@@ -78,16 +83,8 @@ def render_vehicle_photo(
                     return
 
     if PLACEHOLDER_SVG.exists():
-        svg_data = base64.b64encode(PLACEHOLDER_SVG.read_bytes()).decode("ascii")
-        title = vehicle_title(vehicle) if vehicle is not None else "Car illustration placeholder"
-        st.markdown(
-            '<div style="max-width:260px;margin:0 auto;">'
-            f'<img src="data:image/svg+xml;base64,{svg_data}" '
-            f'alt="{html.escape(title, quote=True)}" '
-            'style="display:block;width:100%;height:auto;" />'
-            '</div>',
-            unsafe_allow_html=True,
-        )
+        st.image(str(PLACEHOLDER_SVG), use_container_width=True)
+        st.caption("Vehicle illustration · a vehicle-specific photo is unavailable.")
     else:
         title = vehicle_title(vehicle) if vehicle is not None else "Car photo"
         st.markdown(

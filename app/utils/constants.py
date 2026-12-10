@@ -36,8 +36,8 @@ WORKFLOW_STAGES: list[dict[str, str]] = [
     {
         "step": "2",
         "key": "market_patterns",
-        "label": "Market Insights",
-        "full_name": "Market Insights",
+        "label": "Vehicle Market Matches",
+        "full_name": "Vehicle Market Matches",
         "description": "Observed listing co-occurrence patterns (non-causal context)",
     },
     {
@@ -50,14 +50,14 @@ WORKFLOW_STAGES: list[dict[str, str]] = [
     {
         "step": "4",
         "key": "depreciation_forecast",
-        "label": "Future Value",
-        "full_name": "Future Value",
+        "label": "Price Scenarios",
+        "full_name": "Price Scenarios",
         "description": "Conditional cross-sectional scenarios under mileage assumptions",
     },
     {
         "step": "5",
         "key": "deal_intelligence",
-        "label": "Deal Check",
+        "label": "Deal Assessment",
         "full_name": "Deal Assessment",
         "description": "Asking price assessed against model and comparable evidence",
     },

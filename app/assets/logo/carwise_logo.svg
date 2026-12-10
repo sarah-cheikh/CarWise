@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
-  <rect x="2" y="4" width="40" height="40" rx="10" fill="#203A56" stroke="#14B8A6" stroke-width="2"/>
-  <path d="M11 27.5L14.8 18.8C15.4 17.4 16.8 16.5 18.3 16.5H25.7C27.2 16.5 28.6 17.4 29.2 18.8L33 27.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M10 27.5H34C35.1 27.5 36 28.4 36 29.5V31.5C36 32.1 35.5 32.5 35 32.5H9C8.5 32.5 8 32.1 8 31.5V29.5C8 28.4 8.9 27.5 10 27.5Z" fill="#14B8A6"/>
-  <circle cx="14.5" cy="33" r="3.2" fill="#14263D" stroke="#FFFFFF" stroke-width="1.8"/>
-  <circle cx="29.5" cy="33" r="3.2" fill="#14263D" stroke="#FFFFFF" stroke-width="1.8"/>
-  <path d="M29 12L31 14L35 10" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="52" y="25" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3">Car<tspan fill="#14B8A6">Wise</tspan></text>
-  <text x="53" y="39" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="500" fill="#CBD5E1">Market &amp; Deal Intelligence</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 58" fill="none" role="img" aria-labelledby="cw-title">
+  <title id="cw-title">CareWise — Used-Car Market Intelligence and Decision Support</title>
+  <rect x="3" y="5" width="48" height="48" rx="13" fill="#203A56"/>
+  <path d="M12 32.5 16 24c.7-1.5 2.1-2.4 3.8-2.4h13.4c1.7 0 3.1.9 3.8 2.4l4 8.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.5 32.5h34v3.2c0 1.2-1 2.2-2.2 2.2H13.7c-1.2 0-2.2-1-2.2-2.2v-3.2Z" fill="#14B8A6"/>
+  <circle cx="18" cy="38" r="3.5" fill="#14263D" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="39" cy="38" r="3.5" fill="#14263D" stroke="#fff" stroke-width="1.8"/>
+  <path d="m15 17 6-3.8 5 2.6 7-5 5 2.3" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="17" r="1.7" fill="#14B8A6"/>
+  <circle cx="38" cy="13.1" r="1.7" fill="#14B8A6"/>
+  <text x="63" y="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#14263D" letter-spacing="-0.65">Care<tspan fill="#0D9488">Wise</tspan></text>
+  <text x="64" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B6B80" letter-spacing="1.05">USED-CAR MARKET INTELLIGENCE</text>
 </svg>

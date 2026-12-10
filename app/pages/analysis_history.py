@@ -37,7 +37,7 @@ def render() -> None:
                 key="live_hist_sort",
             )
         with c4:
-            if st.button("New Analysis", key="live_hist_new", type="primary", use_container_width=True):
+            if st.button("New Vehicle Analysis", key="live_hist_new", type="primary", use_container_width=True):
                 navigate_to("new_analysis")
 
     q = query.strip().casefold()
@@ -79,8 +79,8 @@ def render() -> None:
 
     with st.container(border=True):
         render_section_header(
-            "Session Vehicle Evaluations",
-            "Open an evaluation to review its available charts, comparables, deal check, and reports. Stored for this browser session only.",
+            "Vehicle Evaluations in This Session",
+            "Open an evaluation to review its available evidence and reports. This list is held in the current browser session only.",
         )
         if filtered:
             render_analyses_action_table(
@@ -89,7 +89,7 @@ def render() -> None:
                 key_prefix="live_history",
             )
         else:
-            st.info("No completed analyses match this search. Start a New Analysis to evaluate a vehicle.")
+            st.info("No analyses in this session match these filters. Start a New Vehicle Analysis to evaluate a listing.")
 
 
 def _status(record: dict) -> str:
