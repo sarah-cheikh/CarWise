@@ -30,6 +30,7 @@ def render() -> None:
     verified = _frame(comparison.get("verified_neighbors"))
     exploratory = _frame(comparison.get("exploratory_neighbors"))
     evidence = comparison.get("evidence") if isinstance(comparison.get("evidence"), dict) else {}
+    price_evidence = comparison.get("price_evidence") if isinstance(comparison.get("price_evidence"), dict) else {}
     stats = comparison.get("price_stats") if isinstance(comparison.get("price_stats"), dict) else {}
     vehicle = record.get("display_vehicle") or {}
 
@@ -69,6 +70,13 @@ def render() -> None:
             "Missing-Detail Listings",
             str(len(exploratory)),
             "Context only; excluded from price stats",
+        )
+
+    if price_evidence.get("status") == "insufficient":
+        st.info(
+            "Cross-list price statistics are withheld because "
+            "compatible currency and market provenance have not been verified. Seller country alone "
+            "does not establish currency compatibility."
         )
 
     # Evidence completeness & funnel explanation

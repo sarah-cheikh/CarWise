@@ -45,8 +45,8 @@ class _Conformal:
 
 
 def _similarity_result(*, status="moderate evidence", status_code="moderate"):
-    verified = pd.DataFrame({"id": ["verified-1"]})
-    exploratory = pd.DataFrame({"id": ["exploratory-1"]})
+    verified = pd.DataFrame({"id": ["verified-1"], "price_eur": [22_500.0]})
+    exploratory = pd.DataFrame({"id": ["exploratory-1"], "price_eur": [23_000.0]})
     return SimpleNamespace(
         status=status,
         status_code=status_code,
@@ -129,8 +129,12 @@ def test_normal_vehicle_returns_median_prediction_interval_and_comparables(servi
     assert regression["point_prediction_eur"] == pytest.approx(24_000.0)
     assert regression["point_prediction_kind"] == "conditional_median"
     assert regression["prediction_interval_90_eur"] == {"lower": 18_000.0, "upper": 32_000.0}
-    assert result["comparative_result"]["similarity_result"] is state["finder"].result
-    assert result["comparative_result"]["price_stats"]["median"] == 22_500.0
+    assert result["comparative_result"]["similarity_result"] is not state["finder"].result
+    assert result["comparative_result"]["similarity_result"].status == state["finder"].result.status
+    assert result["comparative_result"]["price_stats"] is None
+    assert result["comparative_result"]["price_evidence"]["status"] == "insufficient"
+    assert result["comparative_result"]["verified_neighbors"]["id"].tolist() == ["verified-1"]
+    assert result["comparative_result"]["verified_neighbors"]["price_eur"].isna().all()
     assert result["market_patterns_result"] == {"status": "matched", "test_marker": True}
     assert result["depreciation_result"]["methodology"] == "cross_sectional_conditional_projection"
     assert result["deal_intelligence_result"]["current_deal_assessment"]["status"] == result["deal_intelligence_result"]["status"]
@@ -213,8 +217,10 @@ def test_seller_asking_price_is_separate_and_never_passed_to_modules(service_fac
     result = service.evaluate_vehicle(vehicle, seller_asking_price_eur=25_000.0)
 
     assert result["seller_asking_price_eur"] == 25_000.0
-    for query in (state["builder"].inputs[-1], state["finder"].queries[-1][0]):
-        assert not {"price_eur", "asking_price_eur", "seller_asking_price_eur"}.intersection(query)
+    for query in (state["builder"].inputs[-1], state["finder"].queries[-1][0], state["market_inputs"][-1]):
+        assert not {
+            "price_eur", "asking_price_eur", "seller_asking_price_eur", "asking_price", "currency",
+        }.intersection(query)
 
 
 def test_outputs_remain_independent_and_exclude_group_is_forwarded(service_factory):
@@ -225,8 +231,9 @@ def test_outputs_remain_independent_and_exclude_group_is_forwarded(service_facto
     result = service.evaluate_vehicle(_vehicle(), exclude_group_id="known-group")
 
     assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
-    assert result["comparative_result"]["price_stats"]["median"] == 22_500.0
-    assert result["regression_result"]["point_prediction_eur"] != result["comparative_result"]["price_stats"]["median"]
+    assert result["comparative_result"]["price_stats"] is None
+    assert result["comparative_result"]["price_evidence"]["eligible"] is False
+    assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
     assert state["finder"].queries[-1][1]["exclude_group_id"] == "known-group"
 
 
@@ -238,7 +245,7 @@ def test_market_patterns_error_does_not_change_module1_or_module3_results(servic
     result = service.evaluate_vehicle(_vehicle())
 
     assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
-    assert result["comparative_result"]["similarity_result"] is state["finder"].result
+    assert result["comparative_result"]["similarity_result"] is not state["finder"].result
     assert result["market_patterns_result"]["status"] == "error"
     assert "saved rule read failed" in result["market_patterns_result"]["error"]
 
@@ -250,10 +257,22 @@ def test_deal_intelligence_is_added_after_existing_module_results(service_factor
     result = service.evaluate_vehicle(_vehicle(), seller_asking_price_eur=17_000.0)
 
     assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
-    assert result["comparative_result"]["similarity_result"] is state["finder"].result
+    assert result["comparative_result"]["similarity_result"] is not state["finder"].result
     assert result["seller_asking_price_eur"] == 17_000.0
-    assert result["deal_intelligence_result"]["status"] == "underpriced"
-    assert result["deal_intelligence_result"]["decision_basis"] == ["module1_prediction_interval"]
+    assert result["deal_intelligence_result"]["status"] == "insufficient_evidence"
+    assert result["deal_intelligence_result"]["current_deal_assessment"]["price_evidence_status"] == "insufficient"
+
+
+def test_missing_seller_ask_keeps_feature_analysis_and_marks_m5_insufficient(service_factory):
+    create, state = service_factory
+    result = create().evaluate_vehicle(_vehicle())
+
+    assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
+    assert result["comparative_result"]["status_code"] == "moderate"
+    assert result["seller_asking_price_eur"] is None
+    assert result["deal_intelligence_result"]["status"] == "insufficient_evidence"
+    assert "seller_asking_price_missing_or_invalid" in result["deal_intelligence_result"]["current_deal_assessment"]["reasons"]
+    assert state["market_inputs"][-1]["seller_country"] == "DE"
 
 
 def test_deal_intelligence_exception_does_not_crash_carwise_evaluation(service_factory):
@@ -264,6 +283,6 @@ def test_deal_intelligence_exception_does_not_crash_carwise_evaluation(service_f
     result = service.evaluate_vehicle(_vehicle(), seller_asking_price_eur=25_000.0)
 
     assert result["regression_result"]["point_prediction_eur"] == pytest.approx(24_000.0)
-    assert result["comparative_result"]["similarity_result"] is state["finder"].result
+    assert result["comparative_result"]["similarity_result"] is not state["finder"].result
     assert result["deal_intelligence_result"]["status"] == "insufficient_evidence"
     assert "synthetic Module 4 failure" in result["deal_intelligence_result"]["error"]

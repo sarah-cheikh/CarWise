@@ -10,7 +10,13 @@ import streamlit as st
 from app.components.status_badges import render_badge_html
 from app.utils.backend import summarize_live_analysis
 from app.utils.formatting import format_currency, format_delta_currency, format_status_label
-from app.utils.navigation import get_active_analysis, get_current_page, navigate_to
+from app.utils.navigation import (
+    experience_for_page,
+    get_active_analysis,
+    get_current_page,
+    navigate_to,
+    MAIN_EXPERIENCES,
+)
 
 LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo" / "carwise_logo.svg"
 
@@ -58,15 +64,9 @@ def render_sidebar() -> None:
 
         st.markdown('<div class="cw-sidebar-section-label">Workspace</div>', unsafe_allow_html=True)
 
-        nav_items = [
-            ("dashboard", "◈  Dashboard", "nav_dashboard"),
-            ("new_analysis", "⊕  New Analysis", "nav_new_analysis"),
-            ("market_associations", "⇄  Market Associations", "nav_market_associations"),
-            ("analysis_history", "▤  Analysis History", "nav_my_analyses"),
-        ]
-
-        for target_key, label, btn_key in nav_items:
-            is_active = current_page == target_key
+        current_experience = experience_for_page(current_page)
+        for target_key, label, btn_key in MAIN_EXPERIENCES:
+            is_active = current_experience == label
             if st.button(
                 label,
                 key=btn_key,
@@ -113,13 +113,6 @@ def render_sidebar() -> None:
                 """,
                 unsafe_allow_html=True,
             )
-            if st.button(
-                "◎  Open Overview",
-                key="wf_overview",
-                type="primary" if current_page == "analysis_overview" else "secondary",
-                use_container_width=True,
-            ):
-                navigate_to("analysis_overview")
         else:
             st.markdown(
                 """

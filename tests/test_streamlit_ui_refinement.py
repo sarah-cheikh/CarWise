@@ -6,7 +6,8 @@ import pandas as pd
 
 from app.pages import similar_vehicles
 from app.pages import new_analysis
-from app.utils.navigation import PAGES
+from app.components import sidebar, workflow_navigation
+from app.utils.navigation import MAIN_EXPERIENCES, PAGES
 from app.utils.vehicle_catalog import display_model, model_families_for_make
 
 
@@ -17,8 +18,8 @@ def test_navigation_uses_product_language_without_module_labels():
 
     assert all("module " not in label.casefold() and "module1" not in label.casefold() for label in visible_labels)
     assert PAGES["market_patterns"]["title"] == "Vehicle Market Matches"
-    assert PAGES["market_associations"]["title"] == "Market Associations"
-    assert PAGES["depreciation_forecast"]["title"] == "Future Value"
+    assert PAGES["market_associations"]["title"] == "Market Insights"
+    assert PAGES["depreciation_forecast"]["title"] == "Price Scenarios"
     assert PAGES["deal_intelligence"]["title"] == "Deal Assessment"
     assert PAGES["negotiation"]["title"] == "Negotiation Assistant"
 
@@ -137,6 +138,74 @@ class _FormStreamlit:
         return None
 
 
+def test_sidebar_has_exact_four_ordered_experiences_and_routes(monkeypatch):
+    class SidebarFake:
+        def __init__(self, clicked=None):
+            self.sidebar = self
+            self.clicked = clicked
+            self.labels = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def markdown(self, *_args, **_kwargs):
+            return None
+
+        def button(self, label, **_kwargs):
+            self.labels.append(label)
+            return label == self.clicked
+
+    expected = ["Market Insights", "Vehicle Evaluation", "Negotiation Assistant", "Price Scenarios"]
+    assert [label for _target, label, _key in MAIN_EXPERIENCES] == expected
+    assert all(target in PAGES for target, _label, _key in MAIN_EXPERIENCES)
+
+    for target, label, _key in MAIN_EXPERIENCES:
+        fake = SidebarFake(clicked=label)
+        routed = []
+        monkeypatch.setattr(sidebar, "st", fake)
+        monkeypatch.setattr(sidebar, "get_active_analysis", lambda: None)
+        monkeypatch.setattr(sidebar, "get_current_page", lambda: "dashboard")
+        monkeypatch.setattr(sidebar, "navigate_to", routed.append)
+        sidebar.render_sidebar()
+        assert fake.labels == expected
+        assert routed == [target]
+
+
+def test_vehicle_evaluation_strip_excludes_m4_and_m6(monkeypatch):
+    class StripFake:
+        def __init__(self):
+            self.labels = []
+
+        def columns(self, count):
+            return [self] * count
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def button(self, label, **_kwargs):
+            self.labels.append(label)
+            return False
+
+        def markdown(self, *_args, **_kwargs):
+            return None
+
+    fake = StripFake()
+    monkeypatch.setattr(workflow_navigation, "st", fake)
+    monkeypatch.setattr(workflow_navigation, "get_active_analysis", lambda: None)
+    monkeypatch.setattr(workflow_navigation, "get_current_page", lambda: "dashboard")
+
+    workflow_navigation.render_workflow_strip()
+
+    assert len(fake.labels) == 4  # Overview plus M1, M3, and M5.
+    assert not any("Future Value" in label or "Negotiation" in label for label in fake.labels)
+
+
 def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch):
     fake = _FormStreamlit()
     monkeypatch.setattr(new_analysis, "st", fake)
@@ -160,7 +229,7 @@ def test_new_analysis_renders_make_dependent_canonical_model_choices(monkeypatch
 
 def test_ford_focus_submission_keeps_canonical_family_key(monkeypatch):
     fake = _FormStreamlit()
-    fake.session_state = {"cw_form_prefill": {"make": "ford", "model": "focus"}}
+    fake.session_state = {"cw_form_prefill": {"make": "ford", "model": "focus"}, "form_asking_price": "27000"}
     fake.submit_analysis = True
     monkeypatch.setattr(new_analysis, "st", fake)
     monkeypatch.setattr(new_analysis, "get_vehicle_catalog", lambda: {
@@ -179,3 +248,23 @@ def test_ford_focus_submission_keeps_canonical_family_key(monkeypatch):
     assert payload["model_display"] == "Focus"
     assert payload["currency"] == "EUR"
     assert payload["asking_price"] == 27_000
+
+
+def test_new_analysis_form_submits_feature_only_when_asking_price_is_blank(monkeypatch):
+    fake = _FormStreamlit()
+    fake.session_state = {
+        "cw_form_prefill": {"make": "ford", "model": "focus"},
+        "form_asking_price": "",
+    }
+    fake.submit_analysis = True
+    monkeypatch.setattr(new_analysis, "st", fake)
+    monkeypatch.setattr(new_analysis, "get_vehicle_catalog", lambda: {"ford": ("focus",)})
+    monkeypatch.setattr(new_analysis, "render_section_header", lambda *_args, **_kwargs: None)
+    calls = []
+    monkeypatch.setattr(new_analysis, "start_live_analysis_job", lambda payload, *, state: calls.append(payload) or "job-1")
+
+    new_analysis.render()
+
+    assert len(calls) == 1
+    assert calls[0]["asking_price"] is None
+    assert calls[0]["currency"] is None

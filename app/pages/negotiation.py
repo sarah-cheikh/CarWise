@@ -40,6 +40,12 @@ def render() -> None:
         manager = NegotiationSessionManager()
         st.session_state["cw_negotiation_manager"] = manager
     ids = st.session_state.setdefault("cw_negotiation_session_ids", {})
+    reset_notice_for = st.session_state.get("cw_negotiation_reset_analysis_id")
+    if reset_notice_for == record["id"]:
+        st.info("The previous negotiation session was reset. Its offers and draft message were cleared.")
+        if not st.button("Start a new negotiation session", key=f"neg_start_after_reset_{record['id']}"):
+            return
+        st.session_state.pop("cw_negotiation_reset_analysis_id", None)
     session_id = ids.get(record["id"])
     try:
         session = manager.get_session(session_id) if session_id else None
@@ -52,9 +58,51 @@ def render() -> None:
                 vehicle_features=record["vehicle_features"],
                 seller_asking_price_eur=asking,
             )
-            ids[record["id"]] = session["session_id"]
+            session_id = session["session_id"]
+            ids[record["id"]] = session_id
         except Exception:
             st.error("The Negotiation Assistant could not be started for this vehicle.")
+            return
+
+    if session.get("status") == "closed":
+        st.info("This negotiation session is closed and read-only. Its history remains available for this browser session.")
+        history = session.get("offer_history", []) or []
+        if history:
+            st.dataframe(pd.DataFrame([
+                {"#": item.get("sequence"), "Offer type": _humanize(item.get("offer_kind")),
+                 "Offer (EUR)": item.get("offer_eur")}
+                for item in history
+            ]), use_container_width=True, hide_index=True)
+        confirmed = st.checkbox(
+            "Confirm clearing this closed session, offer history, and draft message",
+            key=f"neg_reset_closed_confirm_{record['id']}",
+        )
+        if st.button(
+            "Reset closed session",
+            key=f"neg_reset_closed_{record['id']}",
+            disabled=not confirmed,
+        ):
+            _reset_negotiation_session(manager, record["id"], session_id, ids)
+        return
+
+    st.caption("Session status: Active · stored for this browser session only")
+    close_col, reset_col = st.columns(2)
+    with close_col:
+        if st.button("Close session", key=f"neg_close_{record['id']}"):
+            manager.close_session(session_id)
+            st.rerun()
+            return
+    with reset_col:
+        confirmed = st.checkbox(
+            "Confirm reset and clear offers and draft",
+            key=f"neg_reset_confirm_{record['id']}",
+        )
+        if st.button(
+            "Reset session",
+            key=f"neg_reset_{record['id']}",
+            disabled=not confirmed,
+        ):
+            _reset_negotiation_session(manager, record["id"], session_id, ids)
             return
 
     report = session.get("negotiation_report", {})
@@ -385,6 +433,15 @@ def _humanize(value) -> str:
     }.items():
         text = text.replace(source, target)
     return text[:1].upper() + text[1:]
+
+
+def _reset_negotiation_session(manager, analysis_id: str, session_id: str, ids: dict) -> None:
+    """Reset only after the page has captured explicit user confirmation."""
+    manager.reset_session(session_id, confirmed=True)
+    ids.pop(analysis_id, None)
+    st.session_state.pop(f"neg_draft_{analysis_id}", None)
+    st.session_state["cw_negotiation_reset_analysis_id"] = analysis_id
+    st.rerun()
 
 # --- plain-language helpers (added by wording fix) ---
 from app.utils.plain_language import simplify_text

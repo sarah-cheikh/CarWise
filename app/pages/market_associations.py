@@ -13,6 +13,8 @@ import plotly.graph_objects as go
 import streamlit as st
 from mlxtend.frequent_patterns import association_rules
 
+from app.utils.backend import get_active_live_analysis
+from app.utils.navigation import navigate_to
 from src.association_rules.mine_rules import prune_redundant_rules
 from src.services.market_patterns_service import DEFAULT_M2_RUN_DIR, RULE_FILES
 
@@ -479,6 +481,10 @@ def render() -> None:
         "characteristics that frequently occur together in the used-car market. It identifies recurring patterns "
         "without requiring predefined target labels. Price segments are descriptive transaction items, not supervised training targets."
     )
+    active = get_active_live_analysis(st.session_state)
+    if active and st.button("View patterns for the selected vehicle", key="market_insights_vehicle_patterns"):
+        navigate_to("market_patterns")
+        return
 
     try:
         data = load_association_results()

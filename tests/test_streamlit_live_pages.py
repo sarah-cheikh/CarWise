@@ -24,6 +24,8 @@ class FakeStreamlit:
     def __init__(self, state=None):
         self.session_state = state or {}
         self.messages = []
+        self.button_overrides = {}
+        self.checkbox_value = False
 
     def __enter__(self):
         return self
@@ -31,13 +33,18 @@ class FakeStreamlit:
     def __exit__(self, *args):
         return False
 
+    def rerun(self):
+        return None
+
     def __getattr__(self, name):
         if name in {"container", "expander", "form", "tabs", "sidebar"}:
             return lambda *args, **kwargs: _Context(self)
         if name == "columns":
             return lambda spec, **kwargs: [self] * (spec if isinstance(spec, int) else len(spec))
         if name in {"button", "form_submit_button", "toggle"}:
-            return lambda *args, **kwargs: False
+            return lambda label, *args, **kwargs: bool(self.button_overrides.get(label, False)) and not kwargs.get("disabled", False)
+        if name == "checkbox":
+            return lambda *args, **kwargs: self.checkbox_value
         if name in {"selectbox", "radio"}:
             return lambda *args, **kwargs: (kwargs.get("options") or (args[1] if len(args) > 1 else [None]))[kwargs.get("index", 0)]
         if name == "slider":
@@ -72,7 +79,7 @@ def live_record():
         "seller_asking_price_eur": 50000,
         "backend_result": {
             "regression_result": {"point_prediction_eur": 47000, "prediction_interval_90_eur": {"lower": 40000, "upper": 56000}},
-            "comparative_result": {"status": "insufficient evidence", "status_code": "insufficient", "price_estimate_eligible": False, "verified_neighbors": pd.DataFrame(), "exploratory_neighbors": pd.DataFrame(), "price_stats": None, "evidence": {}, "reasons": ["not_enough_verified_neighbors"]},
+            "comparative_result": {"status": "insufficient evidence", "status_code": "insufficient", "price_estimate_eligible": False, "verified_neighbors": pd.DataFrame(), "exploratory_neighbors": pd.DataFrame(), "price_stats": None, "price_evidence": {"status": "insufficient", "reasons": ["price_currency_market_provenance_unverified"]}, "evidence": {}, "reasons": ["not_enough_verified_neighbors"]},
             "market_patterns_result": {"status": "no_match", "global_price_patterns": [], "global_non_price_patterns": [], "within_brand_price_patterns": [], "within_brand_non_price_patterns": [], "matched_attributes": []},
             "depreciation_result": {"status": "available", "methodology": "cross_sectional_conditional_projection", "current_estimated_advertised_price_eur": 47000, "assumptions": {"annual_mileage_km": 15000}, "forecasts": [], "limitations": ["No future interval"]},
             "deal_intelligence_result": {"status": "insufficient_evidence", "current_deal_assessment": {"status": "insufficient_evidence", "model_comparison": {"available": True, "point_prediction_eur": 47000, "signal": "within", "prediction_interval_90_eur": {"lower": 40000, "upper": 56000}}, "comparable_comparison": {"available": False, "signal": "unavailable", "price_stats": None}, "decision_basis": ["module1_prediction_interval"], "reasons": ["module3_price_reference_ineligible"]}, "future_ownership_outlook": {"status": "available", "forecasts": [], "limitations": ["No future interval"]}, "seller_asking_price_eur": 50000},
@@ -101,6 +108,28 @@ def test_all_live_analysis_pages_render_without_mock_data(monkeypatch):
         assert not any("Demo Data" in str(args) for _, args, _ in fake.messages)
 
 
+def test_similar_vehicle_page_explains_withheld_cross_list_price_evidence(monkeypatch):
+    fake = attach(monkeypatch, similar_vehicles)
+
+    similar_vehicles.render()
+
+    assert any(
+        name == "info" and "currency and market provenance" in str(args)
+        for name, args, _ in fake.messages
+    )
+
+
+def test_vehicle_market_patterns_links_back_to_population_insights(monkeypatch):
+    fake = attach(monkeypatch, market_patterns)
+    fake.button_overrides["Explore all Market Insights"] = True
+    routes = []
+    monkeypatch.setattr(market_patterns, "navigate_to", routes.append)
+
+    market_patterns.render()
+
+    assert routes == ["market_associations"]
+
+
 def test_depreciation_page_calls_existing_forecast_service_only(monkeypatch):
     fake = attach(monkeypatch, depreciation_forecast)
     calls = []
@@ -114,6 +143,35 @@ def test_depreciation_page_calls_existing_forecast_service_only(monkeypatch):
     assert calls[0][1]["horizons"] == (1, 2)
     assert calls[0][1]["annual_mileage_km"] == 22000
     assert not any("evaluate_vehicle" in str(item) for item in calls)
+
+
+def test_negotiation_page_close_keeps_session_read_only(monkeypatch):
+    fake = attach(monkeypatch, negotiation)
+    fake.button_overrides["Close session"] = True
+
+    negotiation.render()
+
+    manager = fake.session_state["cw_negotiation_manager"]
+    session_id = fake.session_state["cw_negotiation_session_ids"]["live_test"]
+    assert manager.get_session(session_id)["status"] == "closed"
+
+
+def test_negotiation_page_confirmed_reset_does_not_recreate_session(monkeypatch):
+    fake = attach(monkeypatch, negotiation)
+    fake.checkbox_value = True
+    fake.button_overrides["Reset session"] = True
+
+    negotiation.render()
+
+    manager = fake.session_state["cw_negotiation_manager"]
+    assert "live_test" not in fake.session_state["cw_negotiation_session_ids"]
+    assert fake.session_state["cw_negotiation_reset_analysis_id"] == "live_test"
+    assert manager._sessions == {}
+
+    fake.button_overrides.clear()
+    negotiation.render()
+    assert manager._sessions == {}
+    assert "live_test" not in fake.session_state["cw_negotiation_session_ids"]
 
 
 def test_dashboard_and_history_use_only_live_session_records(monkeypatch):

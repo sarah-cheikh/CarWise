@@ -193,16 +193,16 @@ def render() -> None:
                 key="form_country",
             )
 
-    # Section 2: Seller Asking Price (Explicitly Separated)
+    # Section 2: Seller Asking Price (Explicitly Separated and Optional)
     with st.container(border=True):
         st.markdown(
             """
             <div style="border-left:3.5px solid #14B8A6;padding-left:0.75rem;margin-bottom:0.65rem;">
                 <div style="font-size:1.05rem;font-weight:700;color:#14263D;">
-                    2. Seller Asking Price (Assessed Separately)
+                    2. Seller Asking Price (Optional · Assessed Separately)
                 </div>
                 <div style="font-size:0.84rem;color:#64748B;">
-                    Never passed into the valuation model or comparable retrieval—used only to evaluate the deal afterward.
+                    Leave blank for vehicle-only analysis. A supplied asking price is not passed into M1–M4; M5 and full M6 require it.
                 </div>
             </div>
             """,
@@ -210,21 +210,22 @@ def render() -> None:
         )
         l1, l2 = st.columns([2.2, 1.0])
         with l1:
-            asking_price = st.number_input(
-                "Seller asking price (EUR) *",
-                min_value=0,
-                max_value=2000000,
-                value=prefill.get("asking_price", 27000),
-                step=250,
+            asking_price_text = st.text_input(
+                "Seller asking price (EUR, optional)",
+                value="" if prefill.get("asking_price") is None else str(prefill.get("asking_price")),
+                placeholder="Leave blank for vehicle-only analysis",
+                help="A valid positive EUR asking price enables M5 Deal Assessment and M6 Negotiation Assistant.",
                 key="form_asking_price",
             )
-        with l2:
-            currency = st.selectbox(
-                "Currency * (EUR supported)",
-                options=["EUR"],
-                index=0,
-                key="form_currency",
-            )
+        currency = None
+        if str(asking_price_text or "").strip():
+            with l2:
+                currency = st.selectbox(
+                    "Currency (EUR only)",
+                    options=["EUR"],
+                    index=0,
+                    key="form_currency",
+                )
 
     # Section 3: Additional Technical & Ownership Notes (Saved for Record Only)
     with st.container(border=True):
@@ -302,6 +303,16 @@ def render() -> None:
         st.session_state["cw_active_live_analysis_id"] = None
         st.session_state["cw_live_submission_error"] = None
         errors: list[str] = []
+        asking_price = None
+        asking_price_value = str(asking_price_text or "").strip()
+        if asking_price_value:
+            try:
+                asking_price = float(asking_price_value)
+            except (TypeError, ValueError, OverflowError):
+                errors.append("Seller asking price must be a valid EUR amount.")
+            else:
+                if not 0 < asking_price <= 2_000_000:
+                    errors.append("Seller asking price must be greater than 0 and no more than 2,000,000 EUR.")
         power_hp = _parse_optional_integer(power_hp_text, "Power", 30, 1500, errors)
         displacement_cc = _parse_optional_integer(displacement_cc_text, "Engine capacity", 600, 8000, errors)
         doors = _parse_optional_integer(doors_text, "Doors", 2, 6, errors)
@@ -315,9 +326,7 @@ def render() -> None:
             errors.append("Please provide a valid non-negative mileage.")
         if reg_year is None or int(reg_year) <= 0:
             errors.append("Please provide a valid registration year.")
-        if asking_price is None or asking_price <= 0:
-            errors.append("Please enter a seller asking price greater than 0 EUR.")
-        if currency != "EUR":
+        if asking_price is not None and currency != "EUR":
             errors.append("This analysis currently accepts EUR only.")
 
         if errors:
@@ -344,7 +353,7 @@ def render() -> None:
             "accident_history": None if accident_history == "Not specified" else accident_history,
             "service_history": None if service_history == "Not specified" else service_history,
             "country": None if country == "Not specified" else country,
-            "asking_price": int(asking_price),
+            "asking_price": asking_price,
             "currency": currency,
         }
         try:

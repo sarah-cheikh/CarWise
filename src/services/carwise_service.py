@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import logging
 from pathlib import Path
 from typing import Any, Mapping
@@ -23,7 +24,10 @@ from src.services.depreciation_forecasting_service import DepreciationForecastin
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "hgbr_primary.joblib"
 DEFAULT_POOL_PATH = PROJECT_ROOT / "data" / "processed" / "similarity_pool.parquet"
-PRICE_INPUT_KEYS = {"price_eur", "asking_price_eur", "seller_asking_price_eur"}
+PRICE_INPUT_KEYS = {
+    "price_eur", "asking_price_eur", "seller_asking_price_eur", "asking_price", "currency",
+}
+PRICE_PROVENANCE_UNVERIFIED = "price_currency_market_provenance_unverified"
 LOGGER = logging.getLogger(__name__)
 
 
@@ -95,15 +99,28 @@ class CarWiseService:
             raise TypeError("vehicle must be a mapping of feature names to values")
         features = self._feature_only_vehicle(vehicle)
         regression_result = self.estimate_price(features)
+        regression_result["price_comparison_eligible"] = False
+        regression_result["price_comparison_reasons"] = (PRICE_PROVENANCE_UNVERIFIED,)
         comparative_result = self.find_comparables(features, k=k, exclude_group_id=exclude_group_id)
         depreciation_result = self.forecast_depreciation(
             features, regression_result["point_prediction_eur"], depreciation_assumptions
         )
         market_patterns_result = self.get_market_patterns(vehicle)
-        deal_intelligence_result = self.assess_deal(
-            seller_asking_price_eur, regression_result, comparative_result,
-            market_patterns_result, depreciation_result,
-        )
+        if seller_asking_price_eur is None:
+            deal_intelligence_result = self._missing_ask_deal_result(depreciation_result)
+        else:
+            deal_intelligence_result = self.assess_deal(
+                seller_asking_price_eur, regression_result, comparative_result,
+                market_patterns_result, depreciation_result,
+            )
+        price_evidence_eligibility = {
+            "status": "insufficient",
+            "module1": False,
+            "module3": False,
+            "reasons": (PRICE_PROVENANCE_UNVERIFIED,),
+        }
+        deal_intelligence_result["price_evidence_eligibility"] = copy.deepcopy(price_evidence_eligibility)
+        deal_intelligence_result["price_evidence_status"] = "insufficient"
         return {
             "regression_result": regression_result,
             "comparative_result": comparative_result,
@@ -111,6 +128,21 @@ class CarWiseService:
             "depreciation_result": depreciation_result,
             "deal_intelligence_result": deal_intelligence_result,
             "seller_asking_price_eur": seller_asking_price_eur,
+            "price_evidence_eligibility": price_evidence_eligibility,
+        }
+
+    @staticmethod
+    def _missing_ask_deal_result(depreciation_result: Mapping[str, Any]) -> dict[str, Any]:
+        reason = "seller_asking_price_missing_or_invalid"
+        return {
+            "status": "insufficient_evidence",
+            "current_deal_assessment": {
+                "status": "insufficient_evidence",
+                "decision_basis": [],
+                "reasons": [reason],
+                "price_evidence_status": "insufficient",
+            },
+            "future_ownership_outlook": dict(depreciation_result),
         }
 
     def estimate_price(self, vehicle: Mapping[str, Any]) -> dict[str, Any]:
@@ -133,6 +165,8 @@ class CarWiseService:
                 "lower": float(np.asarray(lo_eur).reshape(-1)[0]),
                 "upper": float(np.asarray(hi_eur).reshape(-1)[0]),
             },
+            "price_comparison_eligible": False,
+            "price_comparison_reasons": (PRICE_PROVENANCE_UNVERIFIED,),
         }
 
     def find_comparables(self, vehicle: Mapping[str, Any], *, k: int = 20, exclude_group_id: Any = None) -> dict[str, Any]:
@@ -144,12 +178,43 @@ class CarWiseService:
             LOGGER.exception("Module 3 similarity query failed")
             return {"similarity_result": None, "status_code": "error", "status": f"Module 3 comparison failed: {exc}",
                     "verified_neighbors": pd.DataFrame(), "exploratory_neighbors": pd.DataFrame(),
-                    "price_stats": None, "price_estimate_eligible": False, "evidence": {},
+                    "price_stats": None, "price_estimate_eligible": False,
+                    "price_evidence": {"status": "insufficient", "eligible": False,
+                                       "reasons": (PRICE_PROVENANCE_UNVERIFIED,)}, "evidence": {},
                     "reasons": ("module3_query_failed",)}
-        return {"similarity_result": result, "status": result.status, "status_code": result.status_code,
-                "verified_neighbors": result.verified_neighbors, "exploratory_neighbors": result.exploratory_neighbors,
-                "price_stats": result.price_stats, "price_estimate_eligible": result.price_estimate_eligible,
-                "evidence": result.evidence, "reasons": result.reasons}
+        # Keep M3's non-price retrieval output, but suppress its cross-list
+        # prices until the source provides independently verified currency and
+        # market provenance. Country alone is not proof of currency.
+        safe_result = copy.copy(result)
+        redacted_verified = self._redact_listing_prices(result.verified_neighbors)
+        safe_result.neighbors = redacted_verified
+        # SimilarityResult exposes verified_neighbors as a read-only alias of
+        # neighbors. Accept compatible result doubles that store it separately.
+        if not hasattr(type(result), "verified_neighbors"):
+            safe_result.verified_neighbors = redacted_verified
+        safe_result.exploratory_neighbors = self._redact_listing_prices(result.exploratory_neighbors)
+        safe_result.price_stats = None
+        safe_result.price_estimate_eligible = False
+        safe_evidence = dict(result.evidence or {})
+        safe_evidence["price_evidence_status"] = "insufficient"
+        safe_evidence["price_evidence_reasons"] = (PRICE_PROVENANCE_UNVERIFIED,)
+        safe_result.evidence = safe_evidence
+        price_evidence = {
+            "status": "insufficient",
+            "eligible": False,
+            "reasons": (PRICE_PROVENANCE_UNVERIFIED,),
+        }
+        return {"similarity_result": safe_result, "status": result.status, "status_code": result.status_code,
+                "verified_neighbors": safe_result.verified_neighbors, "exploratory_neighbors": safe_result.exploratory_neighbors,
+                "price_stats": None, "price_estimate_eligible": False,
+                "price_evidence": price_evidence, "evidence": safe_evidence, "reasons": result.reasons}
+
+    @staticmethod
+    def _redact_listing_prices(frame: pd.DataFrame) -> pd.DataFrame:
+        safe = frame.copy(deep=True) if isinstance(frame, pd.DataFrame) else pd.DataFrame()
+        if "price_eur" in safe.columns:
+            safe["price_eur"] = np.nan
+        return safe
 
     def forecast_depreciation(self, vehicle: Mapping[str, Any], current_price: float,
                               assumptions: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -172,7 +237,8 @@ class CarWiseService:
         try:
             if self.market_patterns_service is None:
                 raise RuntimeError(f"MarketPatternsService initialization failed: {self._market_patterns_error}")
-            return self.market_patterns_service.retrieve_patterns(vehicle)
+            features = {key: value for key, value in dict(vehicle).items() if key not in PRICE_INPUT_KEYS}
+            return self.market_patterns_service.retrieve_patterns(features)
         except Exception as exc:
             LOGGER.exception("Module 2 market-pattern retrieval failed")
             return {"status": "error", "global_price_patterns": [], "global_non_price_patterns": [],
@@ -183,12 +249,35 @@ class CarWiseService:
                     comparative_result: Mapping[str, Any], market_patterns_result: Mapping[str, Any],
                     depreciation_result: Mapping[str, Any]) -> dict[str, Any]:
         """Combine completed evidence into Module 5 without altering its decision rules."""
+        # M5 can only compare a seller ask with upstream prices whose unit and
+        # market provenance is explicitly verified. Current artifacts have no
+        # such provenance, so do not pass unsupported price references through.
+        safe_regression = dict(regression_result) if isinstance(regression_result, Mapping) else {}
+        if safe_regression.get("price_comparison_eligible") is not True:
+            safe_regression = {}
+        safe_comparative = dict(comparative_result) if isinstance(comparative_result, Mapping) else {}
+        if safe_comparative.get("price_estimate_eligible") is not True:
+            safe_comparative["price_estimate_eligible"] = False
+            safe_comparative["price_stats"] = None
         try:
-            return self.deal_intelligence_service.evaluate_deal(
-                seller_asking_price_eur=asking_price, regression_result=regression_result,
-                comparative_result=comparative_result, market_patterns_result=market_patterns_result,
+            result = self.deal_intelligence_service.evaluate_deal(
+                seller_asking_price_eur=asking_price, regression_result=safe_regression,
+                comparative_result=safe_comparative, market_patterns_result=market_patterns_result,
                 depreciation_result=depreciation_result,
             )
+            assessment = result.get("current_deal_assessment")
+            if isinstance(assessment, dict):
+                reasons = list(assessment.get("reasons", ()))
+                if PRICE_PROVENANCE_UNVERIFIED not in reasons:
+                    reasons.append(PRICE_PROVENANCE_UNVERIFIED)
+                assessment["reasons"] = reasons
+                assessment["price_evidence_status"] = "insufficient"
+            result["price_evidence_status"] = "insufficient"
+            result["price_evidence_eligibility"] = {
+                "status": "insufficient", "module1": False, "module3": False,
+                "reasons": (PRICE_PROVENANCE_UNVERIFIED,),
+            }
+            return result
         except Exception as exc:
             LOGGER.exception("Module 5 deal evaluation failed")
             return {"status": "insufficient_evidence", "current_deal_assessment": {"status": "insufficient_evidence"},

@@ -92,10 +92,18 @@ def test_non_eur_currency_is_rejected(currency):
         backend.prepare_vehicle_submission(_ui_input(currency=currency))
 
 
-@pytest.mark.parametrize("asking_price", [None, 0, -1, float("nan"), float("inf"), "bad"])
+@pytest.mark.parametrize("asking_price", [0, -1, float("nan"), float("inf"), "bad"])
 def test_invalid_asking_price_is_rejected(asking_price):
     with pytest.raises(ValueError, match="asking price"):
         backend.prepare_vehicle_submission(_ui_input(asking_price=asking_price))
+
+
+def test_feature_only_submission_is_accepted_without_price_fields():
+    prepared = backend.prepare_vehicle_submission(_ui_input(asking_price=None, currency=None))
+
+    assert prepared["seller_asking_price_eur"] is None
+    assert "asking_price" not in prepared["vehicle_features"]
+    assert "currency" not in prepared["vehicle_features"]
 
 
 def test_not_specified_optional_features_become_missing_but_display_info_is_preserved():
@@ -134,6 +142,11 @@ def test_successful_analysis_is_persisted_as_a_live_session_record():
     features, ask = fake.calls[0]
     assert ask == 27_000.0
     assert "asking_price" not in features and "currency" not in features
+    snapshot = record["evaluation_snapshot"]
+    assert snapshot["schema_version"] == backend.EVALUATION_SNAPSHOT_SCHEMA_VERSION
+    assert snapshot["modules"]["M3"]["price_evidence"]["status"] == "insufficient"
+    assert snapshot["modules"]["M5"]["evidence_status"] == "insufficient"
+    assert snapshot["modules"]["M5"]["orchestration_status"] == "completed"
 
 
 def test_failed_analysis_clears_active_live_result_and_does_not_fall_back_to_mock():
@@ -248,7 +261,7 @@ def test_missing_backend_sections_default_to_unavailable_not_demo_values():
     assert summary["deal_status"] == "unavailable"
 
 
-def test_analysis_publishes_price_first_and_commits_partial_modules(monkeypatch):
+def test_analysis_runs_feature_stages_independently_and_commits_partial_modules(monkeypatch):
     manager = _ControlledManager()
     monkeypatch.setattr(backend, "_get_analysis_job_manager", lambda: manager)
     state = {}
@@ -256,7 +269,7 @@ def test_analysis_publishes_price_first_and_commits_partial_modules(monkeypatch)
 
     assert backend.get_active_live_analysis(state)["module_status"]["price_estimation"] == "processing"
     assert backend.poll_live_analysis_job(state) is False
-    assert list(manager.futures) == [(job_id, "price_estimation")]
+    assert set(manager.futures) == {(job_id, "price_estimation"), (job_id, "similar_vehicles"), (job_id, "market_patterns")}
     manager.finish(job_id, "price_estimation", {
         "regression_result": {"point_prediction_eur": 25_000, "prediction_interval_90_eur": {"lower": 20_000, "upper": 30_000}}
     })
@@ -264,7 +277,7 @@ def test_analysis_publishes_price_first_and_commits_partial_modules(monkeypatch)
     partial = backend.get_active_live_analysis(state)
     assert partial["backend_result"]["regression_result"]["point_prediction_eur"] == 25_000
     assert partial["module_status"]["price_estimation"] == "completed"
-    assert all(partial["module_status"][key] == "processing" for key in ("similar_vehicles", "market_patterns", "depreciation_forecast"))
+    assert all(partial["module_status"][key] == "processing" for key in ("similar_vehicles", "market_patterns"))
     assert backend.poll_live_analysis_job(state) is False
     assert len(manager.futures) == 4  # reruns poll existing futures; they do not enqueue duplicate stages
 
@@ -281,11 +294,12 @@ def test_analysis_publishes_price_first_and_commits_partial_modules(monkeypatch)
     manager.finish(job_id, "deal_intelligence", {"deal_intelligence_result": {"status": "insufficient_evidence"}})
     assert backend.poll_live_analysis_job(state) is True
     final = backend.get_active_live_analysis(state)
-    assert state["cw_live_submission_status"] == "succeeded"
+    assert state["cw_live_submission_status"] == "partial"
     assert state["cw_live_pending_analysis"] is None
     assert final["backend_result"]["regression_result"]["point_prediction_eur"] == 25_000
     assert final["module_status"]["market_patterns"] == "failed"
     assert final["module_status"]["deal_intelligence"] == "completed"
+    assert final["module_status"]["negotiation"] == "not_started"
 
 
 def test_primary_estimation_failure_marks_dependents_without_losing_session(monkeypatch):
@@ -297,7 +311,34 @@ def test_primary_estimation_failure_marks_dependents_without_losing_session(monk
 
     assert backend.poll_live_analysis_job(state) is True
     record = backend.get_active_live_analysis(state)
-    assert state["cw_live_submission_status"] == "failed"
+    assert state["cw_live_submission_status"] == "running"
     assert record["module_status"]["price_estimation"] == "failed"
-    assert record["module_status"]["similar_vehicles"] == "failed"
-    assert "model unavailable" in state["cw_live_submission_error"]
+    assert record["module_status"]["similar_vehicles"] == "processing"
+    assert record["module_status"]["depreciation_forecast"] == "skipped"
+    assert record["module_errors"]["price_estimation"] == "model unavailable"
+
+
+def test_feature_only_async_job_completes_without_m5_or_m6(monkeypatch):
+    manager = _ControlledManager()
+    monkeypatch.setattr(backend, "_get_analysis_job_manager", lambda: manager)
+    state = {}
+    job_id = backend.start_live_analysis_job(_ui_input(asking_price=None, currency=None), state=state)
+
+    for stage in ("price_estimation", "similar_vehicles", "market_patterns"):
+        manager.finish(job_id, stage, {
+            "regression_result": {"point_prediction_eur": 25_000},
+            "comparative_result": {"status_code": "moderate", "price_stats": {"median": 22_000}},
+            "market_patterns_result": {"status": "matched"},
+        })
+    assert backend.poll_live_analysis_job(state) is True
+    assert manager.get(job_id, "depreciation_forecast") is not None
+    manager.finish(job_id, "depreciation_forecast", {"depreciation_result": {"status": "available"}})
+    assert backend.poll_live_analysis_job(state) is True
+
+    record = backend.get_active_live_analysis(state)
+    assert state["cw_live_submission_status"] == "succeeded"
+    assert (job_id, "deal_intelligence") not in manager.futures
+    assert record["module_status"]["deal_intelligence"] == "skipped"
+    assert record["module_status"]["negotiation"] == "unavailable"
+    assert record["backend_result"]["deal_intelligence_result"]["status"] == "insufficient_evidence"
+    assert record["evaluation_snapshot"]["overall_status"] == "succeeded"

@@ -211,6 +211,14 @@ class NegotiationSessionManager:
         state["status"] = "closed"
         return _copy_snapshot(state)
 
+    def reset_session(self, session_id: str, *, confirmed: bool = False) -> dict[str, Any]:
+        """Delete one session and its events after explicit caller confirmation."""
+        if confirmed is not True:
+            raise ValueError("confirmed=True is required to reset a negotiation session")
+        self._get(session_id)
+        del self._sessions[session_id]
+        return {"session_id": session_id, "status": "reset", "offer_history": []}
+
     def _get(self, session_id: str) -> dict[str, Any]:
         try:
             return self._sessions[session_id]

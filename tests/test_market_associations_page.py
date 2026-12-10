@@ -14,6 +14,7 @@ class _FakeStreamlit:
         self.figures = []
         self.messages = []
         self.selection_override = {}
+        self.button_result = False
 
     def __enter__(self):
         return self
@@ -44,6 +45,9 @@ class _FakeStreamlit:
 
     def text_input(self, *_args, **_kwargs):
         return ""
+
+    def button(self, *_args, **_kwargs):
+        return self.button_result
 
     def metric(self, *args, **kwargs):
         self.messages.append(("metric", args, kwargs))
@@ -134,6 +138,19 @@ def test_market_associations_page_renders_real_rule_and_itemset_views(monkeypatc
     assert "Combination" in fake.frames[5].columns
     assert any("975,463" in str(args) for name, args, _ in fake.messages if name == "metric")
     assert any("584 generated rules" in str(args) for name, args, _ in fake.messages if name == "caption")
+
+
+def test_market_insights_links_to_selected_vehicle_patterns(monkeypatch):
+    fake = _FakeStreamlit()
+    fake.button_result = True
+    routes = []
+    monkeypatch.setattr(market_associations, "st", fake)
+    monkeypatch.setattr(market_associations, "get_active_live_analysis", lambda _state: {"id": "live-1"})
+    monkeypatch.setattr(market_associations, "navigate_to", routes.append)
+
+    market_associations.render()
+
+    assert routes == ["market_patterns"]
 
 
 def test_experiment_history_verifies_saved_counts_and_selection():

@@ -85,6 +85,21 @@ def test_ineligible_or_insufficient_comparables_suppress_strategy(service, analy
     assert strategy["evidence_ceiling_eur"] is None
 
 
+def test_explicit_price_eligibility_gate_suppresses_direct_module3_price_payload(service):
+    analysis = _analysis(n=5)
+    analysis["price_evidence_eligibility"] = {
+        "status": "insufficient", "module1": False, "module3": False,
+        "reasons": ["price_currency_market_provenance_unverified"],
+    }
+    report = service.build_report(analysis, vehicle_features=_vehicle())
+
+    assert report["status"] == "insufficient_evidence"
+    assert report["negotiation_position"]["module3"]["median_eur"] is None
+    assert report["offer_strategy"]["opening_reference_eur"] is None
+    assert not any(arg.get("type") == "lower_priced_verified_listing" for arg in report["negotiation_arguments"])
+    assert any("price_currency_market_provenance_unverified" in reason for reason in report["evidence_limitations"])
+
+
 def test_exploratory_listing_prices_never_enter_statistics_or_arguments(service):
     report = service.build_report(_analysis(), vehicle_features=_vehicle())
     assert report["negotiation_position"]["module3"]["median_eur"] == 25_000.0

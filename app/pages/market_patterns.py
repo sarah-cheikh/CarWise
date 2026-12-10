@@ -11,6 +11,7 @@ from app.components.data_tables import _plain_market_value, render_association_r
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.utils.backend import get_active_live_analysis, render_module_state_notice
 from app.utils.formatting import format_status_label
+from app.utils.navigation import navigate_to
 from app.utils.vehicle_catalog import display_make
 
 _GROUPS = (
@@ -27,6 +28,9 @@ def render() -> None:
         st.info("Select or create a vehicle analysis to view market insights.")
         return
     if render_module_state_notice(record, "market_patterns"):
+        return
+    if st.button("Explore all Market Insights", key="vehicle_patterns_market_insights"):
+        navigate_to("market_associations")
         return
 
     result = record.get("backend_result", {})

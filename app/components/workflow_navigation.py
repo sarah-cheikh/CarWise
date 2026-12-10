@@ -7,7 +7,9 @@ import html
 import streamlit as st
 
 from app.utils.constants import WORKFLOW_STAGES
-from app.utils.navigation import get_active_analysis, get_current_page, navigate_to
+from app.utils.navigation import experience_for_page, get_active_analysis, get_current_page, navigate_to
+
+_VEHICLE_EVALUATION_STAGES = frozenset({"price_estimation", "similar_vehicles", "deal_intelligence"})
 
 
 def render_workflow_strip(
@@ -15,18 +17,14 @@ def render_workflow_strip(
     key_prefix: str = "wf_strip",
     include_overview: bool = True,
 ) -> None:
-    """Render the horizontal module navigation strip with Overview + 6 stages."""
+    """Render Vehicle Evaluation's contextual navigation, not the main navigation."""
     current_page = get_current_page()
     active = get_active_analysis()
     module_status = active.get("module_status", {}) if active else {}
 
-    # Keep the horizontal module bar visible across analysis pages and whenever an
-    # active evaluation is loaded (except mid-form on New Analysis, to avoid distraction).
+    # Keep contextual evaluation navigation out of the other three experiences.
     if key_prefix == "wf_strip":
-        is_analysis_page = current_page == "analysis_overview" or any(
-            s["key"] == current_page for s in WORKFLOW_STAGES
-        )
-        if not is_analysis_page and (active is None or current_page == "new_analysis"):
+        if experience_for_page(current_page) != "Vehicle Evaluation":
             return
 
     if active is not None and key_prefix == "wf_strip":
@@ -48,7 +46,7 @@ def render_workflow_strip(
             "label": "Overview",
             "description": "Executive summary across all evidence modules",
         })
-    items.extend(WORKFLOW_STAGES)
+    items.extend(stage for stage in WORKFLOW_STAGES if stage["key"] in _VEHICLE_EVALUATION_STAGES)
 
     cols = st.columns(len(items))
     for col, stage in zip(cols, items):

@@ -9,20 +9,42 @@ import streamlit as st
 from app.utils.backend import get_active_live_analysis, select_live_analysis, submit_live_analysis
 from app.utils.constants import WORKFLOW_STAGES
 
+MAIN_EXPERIENCES: tuple[tuple[str, str, str], ...] = (
+    ("market_associations", "Market Insights", "nav_market_insights"),
+    ("dashboard", "Vehicle Evaluation", "nav_vehicle_evaluation"),
+    ("negotiation", "Negotiation Assistant", "nav_negotiation_assistant"),
+    ("depreciation_forecast", "Price Scenarios", "nav_price_scenarios"),
+)
+
+EXPERIENCE_PAGES: dict[str, frozenset[str]] = {
+    "Market Insights": frozenset({"market_associations", "market_patterns"}),
+    "Vehicle Evaluation": frozenset({
+        "dashboard", "new_analysis", "analysis_overview", "analysis_history",
+        "price_estimation", "similar_vehicles", "deal_intelligence",
+    }),
+    "Negotiation Assistant": frozenset({"negotiation"}),
+    "Price Scenarios": frozenset({"depreciation_forecast"}),
+}
+
+
+def experience_for_page(page_key: str) -> str | None:
+    """Return the primary experience that contains an existing page route."""
+    return next((name for name, pages in EXPERIENCE_PAGES.items() if page_key in pages), None)
+
 PAGES: dict[str, dict[str, Any]] = {
     "dashboard": {
-        "title": "Dashboard",
-        "subtitle": "Workspace overview and recent session evaluations",
-        "breadcrumb": "CarWise / Dashboard",
+        "title": "Vehicle Evaluation",
+        "subtitle": "Start or reopen a vehicle evaluation and review its available evidence",
+        "breadcrumb": "CarWise / Vehicle Evaluation",
         "group": "main",
         "icon": "◈",
         "cta_label": "New Analysis",
         "cta_target": "new_analysis",
     },
     "new_analysis": {
-        "title": "New Vehicle Analysis",
-        "subtitle": "Enter vehicle specifications and seller asking price separately",
-        "breadcrumb": "CarWise / New Vehicle Analysis",
+        "title": "Vehicle Evaluation · New Analysis",
+        "subtitle": "Enter vehicle specifications; seller asking price is optional",
+        "breadcrumb": "CarWise / Vehicle Evaluation / New Analysis",
         "group": "main",
         "icon": "⊕",
         "cta_label": "View Saved History",
@@ -47,9 +69,9 @@ PAGES: dict[str, dict[str, Any]] = {
         "cta_target": "new_analysis",
     },
     "market_associations": {
-        "title": "Market Associations",
+        "title": "Market Insights",
         "subtitle": "Discover recurring relationships between vehicle characteristics and used-car market segments",
-        "breadcrumb": "CarWise / Market Associations",
+        "breadcrumb": "CarWise / Market Insights",
         "group": "main",
         "icon": "⇄",
         "cta_label": "Start a Vehicle Analysis",
@@ -62,8 +84,8 @@ PAGES: dict[str, dict[str, Any]] = {
         "group": "workflow",
         "stage": 1,
         "icon": "01",
-        "cta_label": "Next: Market Insights",
-        "cta_target": "market_patterns",
+        "cta_label": "Next: Similar Vehicles",
+        "cta_target": "similar_vehicles",
     },
     "market_patterns": {
         "title": "Vehicle Market Matches",
@@ -82,18 +104,18 @@ PAGES: dict[str, dict[str, Any]] = {
         "group": "workflow",
         "stage": 3,
         "icon": "03",
-        "cta_label": "Next: Future Value",
-        "cta_target": "depreciation_forecast",
+        "cta_label": "Next: Deal Assessment",
+        "cta_target": "deal_intelligence",
     },
     "depreciation_forecast": {
-        "title": "Future Value",
+        "title": "Price Scenarios",
         "subtitle": "Conditional advertised-price scenarios under explicit mileage and age assumptions",
-        "breadcrumb": "CarWise / Future Value",
+        "breadcrumb": "CarWise / Price Scenarios",
         "group": "workflow",
         "stage": 4,
         "icon": "04",
-        "cta_label": "Next: Deal Assessment",
-        "cta_target": "deal_intelligence",
+        "cta_label": "Back to Vehicle Evaluation",
+        "cta_target": "dashboard",
     },
     "deal_intelligence": {
         "title": "Deal Assessment",
@@ -112,8 +134,8 @@ PAGES: dict[str, dict[str, Any]] = {
         "group": "workflow",
         "stage": 6,
         "icon": "06",
-        "cta_label": "Back to Overview",
-        "cta_target": "analysis_overview",
+        "cta_label": "Vehicle Evaluation",
+        "cta_target": "dashboard",
     },
 }
 

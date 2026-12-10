@@ -251,6 +251,22 @@ def test_closed_session_rejects_offers_and_constraint_updates(manager):
         manager.update_buyer_constraints(state["session_id"], {"max_budget_eur": 26_000})
 
 
+def test_reset_requires_confirmation_and_clears_session_and_events(manager):
+    state = _create(manager)
+    sid = state["session_id"]
+    manager.submit_offer(sid, 24_000, "buyer_initial_offer")
+
+    with pytest.raises(ValueError, match="confirmed=True"):
+        manager.reset_session(sid)
+    assert manager.get_session(sid)["offer_history"]
+
+    assert manager.reset_session(sid, confirmed=True) == {
+        "session_id": sid, "status": "reset", "offer_history": []
+    }
+    with pytest.raises(KeyError, match="unknown negotiation session"):
+        manager.get_session(sid)
+
+
 def test_asking_price_change_requires_a_fresh_analysis(manager):
     with pytest.raises(ValueError, match="fresh CarWise analysis"):
         manager.create_session(_analysis(28_000), vehicle_features=_vehicle(), seller_asking_price_eur=27_000)

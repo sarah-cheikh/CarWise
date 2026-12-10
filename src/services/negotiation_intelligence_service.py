@@ -184,6 +184,7 @@ class NegotiationIntelligenceService:
         regression = _mapping(analysis.get("regression_result"))
         comparative = _mapping(analysis.get("comparative_result"))
         deal = _mapping(analysis.get("deal_intelligence_result"))
+        price_eligibility = _mapping(analysis.get("price_evidence_eligibility"))
         patterns = _mapping(analysis.get("market_patterns_result"))
         depreciation = _mapping(analysis.get("depreciation_result"))
         if not depreciation:
@@ -207,12 +208,17 @@ class NegotiationIntelligenceService:
             top_level_ask is not None and deal_ask is not None
             and not math.isclose(top_level_ask, deal_ask, rel_tol=0.0, abs_tol=0.01)
         )
+        module1_price_eligible = (
+            price_eligibility.get("module1") is True
+            if "module1" in price_eligibility else True
+        )
         point = _finite_number(regression.get("point_prediction_eur"), positive=True)
         interval = _mapping(regression.get("prediction_interval_90_eur"))
         lower = _finite_number(interval.get("lower"), positive=True)
         upper = _finite_number(interval.get("upper"), positive=True)
         model_valid = (
-            point is not None and lower is not None and upper is not None
+            module1_price_eligible
+            and point is not None and lower is not None and upper is not None
             and lower <= point <= upper
         )
         if not model_valid:
@@ -240,8 +246,13 @@ class NegotiationIntelligenceService:
             neighbor_count_consistent and median is not None and p25 is not None and p75 is not None
             and p25 <= median <= p75
         )
+        module3_price_eligible = (
+            price_eligibility.get("module3") is True
+            if "module3" in price_eligibility else True
+        )
         comparable_eligible = (
-            comparative.get("price_estimate_eligible") is True
+            module3_price_eligible
+            and comparative.get("price_estimate_eligible") is True
             and comparative.get("status_code") == "moderate"
             and stats_valid
         )
@@ -260,6 +271,14 @@ class NegotiationIntelligenceService:
         disagreement = ranges_disjoint or module5_conflict
 
         evidence_reasons: list[str] = []
+        if price_eligibility and (
+            price_eligibility.get("module1") is not True
+            or price_eligibility.get("module3") is not True
+        ):
+            evidence_reasons.extend(
+                str(reason) for reason in price_eligibility.get("reasons", ())
+                if isinstance(reason, str)
+            )
         if not asking:
             evidence_reasons.append("seller_asking_price_missing_or_invalid")
         if not model_valid:
@@ -301,9 +320,12 @@ class NegotiationIntelligenceService:
             strategy_status = "references_conflict" if disagreement else "insufficient_evidence"
 
         normalized_vehicle_features = _normalize_vehicle_comparison_features(vehicle_features)
+        argument_neighbors = verified
+        if not module3_price_eligible:
+            argument_neighbors = [dict(row, price_eur=None) for row in verified]
         arguments = self._build_arguments(
             asking=asking,
-            verified_neighbors=verified,
+            verified_neighbors=argument_neighbors,
             normalized_vehicle_features=(
                 normalized_vehicle_features if vehicle_features is not None else None
             ),

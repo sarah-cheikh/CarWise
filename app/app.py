@@ -67,14 +67,12 @@ PAGE_RENDERERS = {
     "analysis_history": analysis_history.render,
 }
 
-# The six analysis steps show the vehicle bar (photo + key specs) on top.
+# Vehicle-specific analysis pages show the selected vehicle context.
 STEP_PAGES = {
     "price_estimation",
     "market_patterns",
     "similar_vehicles",
-    "depreciation_forecast",
     "deal_intelligence",
-    "negotiation",
 }
 
 

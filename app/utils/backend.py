@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from collections.abc import Mapping, MutableMapping
 from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -20,6 +21,7 @@ from src.services.carwise_service import CarWiseService, DEFAULT_MODEL_PATH
 
 LOGGER = logging.getLogger(__name__)
 _MISSING_TEXT = {"", "not specified", "unknown", "n/a", "na", "none"}
+EVALUATION_SNAPSHOT_SCHEMA_VERSION = "1.0"
 
 
 class BackendInitializationError(RuntimeError):
@@ -114,20 +116,23 @@ def _optional_text(value: Any) -> str | None:
 
 
 def prepare_vehicle_submission(ui_input: Mapping[str, Any]) -> dict[str, Any]:
-    """Separate backend features, EUR asking price, and display-only form values."""
+    """Separate required vehicle features, an optional EUR ask, and display values."""
     if not isinstance(ui_input, Mapping):
         raise TypeError("Vehicle form input must be a mapping.")
 
-    currency = str(ui_input.get("currency", "")).strip().upper()
-    if currency != "EUR":
-        raise ValueError("The integrated analysis currently supports EUR asking prices only.")
-
-    try:
-        asking_price = float(ui_input.get("asking_price"))
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("Enter a valid seller asking price in EUR.") from exc
-    if not math.isfinite(asking_price) or asking_price <= 0:
-        raise ValueError("Enter a seller asking price greater than zero in EUR.")
+    raw_asking_price = ui_input.get("asking_price")
+    if raw_asking_price is None or (isinstance(raw_asking_price, str) and not raw_asking_price.strip()):
+        asking_price = None
+    else:
+        currency = str(ui_input.get("currency", "")).strip().upper()
+        if currency != "EUR":
+            raise ValueError("The integrated analysis currently supports EUR asking prices only.")
+        try:
+            asking_price = float(raw_asking_price)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("Enter a valid seller asking price in EUR.") from exc
+        if not math.isfinite(asking_price) or asking_price <= 0:
+            raise ValueError("Enter a seller asking price greater than zero in EUR.")
 
     make = _optional_text(ui_input.get("make"))
     model = _optional_text(ui_input.get("model"))
@@ -203,6 +208,122 @@ def mark_analysis_submission_failed(state: MutableMapping[str, Any], error: str)
     state["cw_live_submission_error"] = str(error)
 
 
+def _result_reasons(value: Any) -> list[str]:
+    if not isinstance(value, Mapping):
+        return []
+    reasons = value.get("reasons", ())
+    if isinstance(reasons, str):
+        return [reasons]
+    if isinstance(reasons, (list, tuple, set)):
+        return [str(reason) for reason in reasons if reason]
+    return []
+
+
+def _evidence_state(
+    module: str,
+    job_status: str,
+    output: Any,
+    *,
+    errors: Mapping[str, Any],
+    has_asking_price: bool,
+) -> dict[str, Any]:
+    result = output if isinstance(output, Mapping) else {}
+    reasons = _result_reasons(result)
+    if job_status == "failed":
+        status = "failed"
+        reasons = [str(errors.get(module, "module_execution_failed"))]
+    elif module == "M5" and not has_asking_price:
+        status = "insufficient"
+        reasons = ["seller_asking_price_missing_or_invalid"]
+    elif module == "M6" and not has_asking_price:
+        status = "unavailable"
+        reasons = ["seller_asking_price_missing_or_invalid"]
+    elif job_status in {"waiting", "processing"}:
+        status = "pending"
+    elif module == "M1":
+        status = "available" if result.get("point_prediction_eur") is not None else "unavailable"
+        if status == "unavailable" and not reasons:
+            reasons = ["module1_result_unavailable"]
+    elif module == "M2":
+        result_status = str(result.get("status", "unavailable")).casefold()
+        status = "failed" if result_status == "error" else "no_match" if result_status == "no_match" else "available"
+        if status == "failed" and not reasons:
+            reasons = ["module2_result_error"]
+    elif module == "M3":
+        result_status = str(result.get("status_code", "unavailable")).casefold()
+        status = "failed" if result_status == "error" else "insufficient" if result_status in {"insufficient", "unavailable"} else "available"
+        if status == "failed" and not reasons:
+            reasons = ["module3_result_error"]
+    elif module == "M4":
+        result_status = str(result.get("status", "unavailable")).casefold()
+        status = "available" if result_status == "available" else "insufficient" if result_status == "unsupported_extrapolation" else "unavailable"
+        if status in {"unavailable", "insufficient"} and not reasons:
+            reasons = [f"module4_{result_status}"]
+    elif module == "M5":
+        result_status = str(result.get("status", "unavailable")).casefold()
+        status = (
+            "failed" if result_status == "error"
+            else "insufficient" if result_status in {"unavailable", "insufficient_evidence"} or not result
+            else "available"
+        )
+        if status == "insufficient" and not reasons:
+            reasons = ["module5_price_evidence_insufficient"]
+    else:  # M6 is not started by the analysis job; the page creates its session.
+        status = "not_started" if has_asking_price else "unavailable"
+        reasons = [] if has_asking_price else ["seller_asking_price_missing_or_invalid"]
+    return {"orchestration_status": job_status, "evidence_status": status, "reasons": reasons}
+
+
+def build_vehicle_evaluation_snapshot(record: Mapping[str, Any]) -> dict[str, Any]:
+    """Build the versioned, session-scoped contract without replacing legacy fields."""
+    backend_result = record.get("backend_result")
+    backend_result = backend_result if isinstance(backend_result, Mapping) else {}
+    orchestration = record.get("module_status")
+    orchestration = orchestration if isinstance(orchestration, Mapping) else {}
+    errors = record.get("module_errors")
+    errors = errors if isinstance(errors, Mapping) else {}
+    has_asking_price = record.get("seller_asking_price_eur") is not None
+    stages = {
+        "M1": ("price_estimation", "regression_result"),
+        "M2": ("market_patterns", "market_patterns_result"),
+        "M3": ("similar_vehicles", "comparative_result"),
+        "M4": ("depreciation_forecast", "depreciation_result"),
+        "M5": ("deal_intelligence", "deal_intelligence_result"),
+        "M6": ("negotiation", "negotiation_result"),
+    }
+    modules = {}
+    for module, (stage, output_key) in stages.items():
+        modules[module] = _evidence_state(
+            module,
+            str(orchestration.get(stage, "unavailable")),
+            backend_result.get(output_key),
+            errors=errors,
+            has_asking_price=has_asking_price,
+        )
+        modules[module]["output"] = copy.deepcopy(backend_result.get(output_key))
+        if module == "M3":
+            price_evidence = backend_result.get("comparative_result", {})
+            price_evidence = price_evidence.get("price_evidence", {}) if isinstance(price_evidence, Mapping) else {}
+            modules[module]["price_evidence"] = {
+                "status": price_evidence.get("status", "insufficient"),
+                "reasons": list(price_evidence.get("reasons", ("price_provenance_unverified",))),
+            }
+    return {
+        "schema_version": EVALUATION_SNAPSHOT_SCHEMA_VERSION,
+        "analysis_id": record.get("id"),
+        "created_at": record.get("created_at"),
+        "source": record.get("source", "live_backend"),
+        "overall_status": record.get("cw_live_submission_status", "pending"),
+        "vehicle_features": copy.deepcopy(record.get("vehicle_features", {})),
+        "seller_asking_price_eur": record.get("seller_asking_price_eur"),
+        "modules": modules,
+    }
+
+
+def _refresh_vehicle_evaluation_snapshot(record: MutableMapping[str, Any]) -> None:
+    record["evaluation_snapshot"] = build_vehicle_evaluation_snapshot(record)
+
+
 def submit_live_analysis(
     ui_input: Mapping[str, Any],
     *,
@@ -231,13 +352,26 @@ def submit_live_analysis(
             comparative.pop("similarity_result", None)
             stored_result["comparative_result"] = comparative
         analysis_id = f"live_{uuid4().hex}"
+        created_at = datetime.now(timezone.utc).isoformat()
+        job_statuses = {
+            "price_estimation": "completed",
+            "similar_vehicles": "completed",
+            "market_patterns": "completed",
+            "depreciation_forecast": "completed",
+            "deal_intelligence": "completed" if prepared["seller_asking_price_eur"] is not None else "skipped",
+            "negotiation": "not_started" if prepared["seller_asking_price_eur"] is not None else "unavailable",
+        }
         record = {
             "id": analysis_id,
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": created_at,
             **prepared,
             "backend_result": stored_result,
+            "module_status": job_statuses,
+            "module_errors": {},
             "source": "live_backend",
+            "cw_live_submission_status": "succeeded",
         }
+        _refresh_vehicle_evaluation_snapshot(record)
         state["cw_live_analyses"][analysis_id] = record
         state["cw_active_live_analysis_id"] = analysis_id
         state["cw_live_submission_status"] = "succeeded"
@@ -260,7 +394,10 @@ def start_live_analysis_job(
     prepared = prepare_vehicle_submission(ui_input)
     job_id = f"live_{uuid4().hex}"
     created_at = datetime.now(timezone.utc).isoformat()
-    _get_analysis_job_manager().submit(job_id, "price_estimation", prepared)
+    manager = _get_analysis_job_manager()
+    manager.submit(job_id, "price_estimation", prepared)
+    manager.submit(job_id, "similar_vehicles", prepared)
+    manager.submit(job_id, "market_patterns", prepared)
     state.setdefault("cw_live_analyses", {})
     state["cw_active_live_analysis_id"] = job_id
     state["cw_live_analyses"][job_id] = {
@@ -270,14 +407,15 @@ def start_live_analysis_job(
         "backend_result": {},
         "module_status": {
             "price_estimation": "processing",
-            "similar_vehicles": "waiting",
-            "market_patterns": "waiting",
+            "similar_vehicles": "processing",
+            "market_patterns": "processing",
             "depreciation_forecast": "waiting",
             "deal_intelligence": "waiting",
-            "negotiation": "waiting",
+            "negotiation": "not_started" if prepared["seller_asking_price_eur"] is not None else "unavailable",
         },
         "module_errors": {},
         "source": "live_backend",
+        "cw_live_submission_status": "running",
     }
     state["cw_live_pending_analysis"] = {
         "id": job_id,
@@ -286,11 +424,12 @@ def start_live_analysis_job(
     }
     state["cw_live_submission_status"] = "running"
     state["cw_live_submission_error"] = None
+    _refresh_vehicle_evaluation_snapshot(state["cw_live_analyses"][job_id])
     return job_id
 
 
 def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
-    """Collect completed stages and schedule their dependents on the UI thread."""
+    """Collect isolated stage results and schedule only genuinely dependent work."""
     pending = state.get("cw_live_pending_analysis")
     if not isinstance(pending, Mapping):
         return False
@@ -320,6 +459,14 @@ def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
             continue
         try:
             stage_result = future.result()
+            if not isinstance(stage_result, Mapping):
+                raise TypeError(f"{stage} returned a non-mapping result")
+            stage_result = dict(stage_result)
+            comparative = stage_result.get("comparative_result")
+            if isinstance(comparative, Mapping) and "similarity_result" in comparative:
+                comparative = dict(comparative)
+                comparative.pop("similarity_result", None)
+                stage_result["comparative_result"] = comparative
             backend_result.update(stage_result)
             statuses[stage] = "completed"
         except Exception as exc:
@@ -328,52 +475,61 @@ def poll_live_analysis_job(state: MutableMapping[str, Any]) -> bool:
             errors[stage] = str(exc)
         changed = True
 
-    # A successful primary result unlocks the other independent analyses.
-    if statuses.get("price_estimation") == "completed":
-        for stage in ("similar_vehicles", "market_patterns", "depreciation_forecast"):
-            if statuses.get(stage) != "waiting":
-                continue
-            statuses[stage] = "processing"
+    # Module 4 depends on M1. M2 and M3 are feature-only work and continue if M1 fails.
+    if statuses.get("price_estimation") in {"completed", "failed"} and statuses.get("depreciation_forecast") == "waiting":
+        if statuses.get("price_estimation") == "completed":
+            statuses["depreciation_forecast"] = "processing"
             stage_payload = dict(pending)
             stage_payload.update(backend_result)
-            manager.submit(job_id, stage, stage_payload)
-            changed = True
-        # The price result is immediately available on its own; keep polling for comparables.
-    elif statuses.get("price_estimation") == "failed":
-        state["cw_live_submission_status"] = "failed"
-        state["cw_live_submission_error"] = errors.get("price_estimation", "Price estimation failed.")
-        for stage in ("similar_vehicles", "market_patterns", "depreciation_forecast", "deal_intelligence", "negotiation"):
-            if statuses.get(stage) == "waiting":
-                statuses[stage] = "failed"
-                errors[stage] = "This stage needs a completed price estimate."
-        state["cw_live_pending_analysis"] = None
-        manager.discard(job_id)
-        return True
+            manager.submit(job_id, "depreciation_forecast", stage_payload)
+        else:
+            statuses["depreciation_forecast"] = "skipped"
+            backend_result["depreciation_result"] = {
+                "status": "unavailable",
+                "reasons": ["module1_price_estimate_required_for_module4_scenario"],
+            }
+        changed = True
 
-    # Deal assessment uses the same established service rule after all evidence inputs finish.
     dependencies = ("price_estimation", "similar_vehicles", "market_patterns", "depreciation_forecast")
-    if all(statuses.get(key) in {"completed", "failed"} for key in dependencies) and statuses.get("deal_intelligence") == "waiting":
-        if statuses.get("price_estimation") != "completed":
-            statuses["deal_intelligence"] = "failed"
-            errors["deal_intelligence"] = "Deal assessment needs a completed price estimate."
+    terminal = {"completed", "failed", "skipped"}
+    if all(statuses.get(key) in terminal for key in dependencies) and statuses.get("deal_intelligence") == "waiting":
+        asking = pending.get("seller_asking_price_eur")
+        if asking is None:
+            statuses["deal_intelligence"] = "skipped"
+            backend_result["deal_intelligence_result"] = {
+                "status": "insufficient_evidence",
+                "current_deal_assessment": {
+                    "status": "insufficient_evidence",
+                    "decision_basis": [],
+                    "reasons": ["seller_asking_price_missing_or_invalid"],
+                },
+                "reasons": ["seller_asking_price_missing_or_invalid"],
+            }
         else:
             stage_payload = dict(pending)
             stage_payload.update(backend_result)
-            for source, target in (("similar_vehicles", "comparative_result"),
-                                   ("market_patterns", "market_patterns_result"),
-                                   ("depreciation_forecast", "depreciation_result")):
+            for target in ("regression_result", "comparative_result", "market_patterns_result", "depreciation_result"):
                 stage_payload.setdefault(target, {})
             statuses["deal_intelligence"] = "processing"
             manager.submit(job_id, "deal_intelligence", stage_payload)
         changed = True
 
-    if statuses.get("deal_intelligence") in {"completed", "failed"}:
-        statuses["negotiation"] = "completed" if statuses.get("deal_intelligence") == "completed" else "failed"
-        state["cw_live_submission_status"] = "succeeded"
+    if statuses.get("deal_intelligence") in {"completed", "failed", "skipped"}:
+        statuses["negotiation"] = (
+            "not_started" if pending.get("seller_asking_price_eur") is not None else "unavailable"
+        )
+        failed = any(status == "failed" for status in statuses.values())
+        state["cw_live_submission_status"] = "partial" if failed else "succeeded"
         state["cw_live_submission_error"] = None
+        record["cw_live_submission_status"] = state["cw_live_submission_status"]
+        record["cw_live_pending_analysis"] = False
         state["cw_live_pending_analysis"] = None
         manager.discard(job_id)
+        _refresh_vehicle_evaluation_snapshot(record)
         return True
+    if changed:
+        record["cw_live_submission_status"] = "running"
+        _refresh_vehicle_evaluation_snapshot(record)
     return changed
 
 
