@@ -1,0 +1,14 @@
+{
+  "candidate_rows_compared": 238336,
+  "max_absolute_difference": 0.0,
+  "mean_absolute_difference": 0.0,
+  "exact_match_count": 238336,
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "passed": true,
+  "score_semantics": "negative Isolation Forest score_samples; larger means more unusual; not probabilities",
+  "artifact_smoke_test_score": 0.3198658125302768,
+  "artifact_sha256": "1ced154d3ac15c85f9caea70f672b272524c752841f444c88795ddbdae9f44f7",
+  "artifact_path": "C:\\Users\\Sarah\\Desktop\\CarWise\\models\\module8_configuration_a_v1.joblib",
+  "output_directory": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-inference-artifact-20261210T141340Z"
+}
