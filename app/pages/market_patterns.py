@@ -9,7 +9,7 @@ import streamlit as st
 from app.components.charts import build_association_rules_bar_chart
 from app.components.data_tables import _plain_market_value, render_association_rules_table
 from app.components.metric_cards import render_kpi_card, render_section_header
-from app.utils.backend import get_active_live_analysis
+from app.utils.backend import get_active_live_analysis, render_module_state_notice
 from app.utils.formatting import format_status_label
 from app.utils.vehicle_catalog import display_make
 
@@ -25,6 +25,8 @@ def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
         st.info("Select or create a vehicle analysis to view market insights.")
+        return
+    if render_module_state_notice(record, "market_patterns"):
         return
 
     result = record.get("backend_result", {})

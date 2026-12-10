@@ -353,4 +353,5 @@ def render() -> None:
             mark_analysis_submission_failed(st.session_state, str(exc))
             st.error(f"This vehicle could not be analyzed. {exc}")
             return
+        st.session_state["cw_current_page"] = "price_estimation"
         st.rerun()

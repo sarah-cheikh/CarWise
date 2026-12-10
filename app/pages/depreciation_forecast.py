@@ -7,7 +7,7 @@ import streamlit as st
 
 from app.components.charts import build_depreciation_forecast_chart
 from app.components.metric_cards import render_kpi_card, render_section_header
-from app.utils.backend import get_active_live_analysis, get_carwise_service
+from app.utils.backend import get_active_live_analysis, get_carwise_service, render_module_state_notice
 from app.utils.constants import COLORS, REASON_LABELS
 from app.utils.formatting import format_currency, format_delta_currency, format_status_label
 
@@ -16,6 +16,8 @@ def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
         st.info("Select or create a vehicle analysis to view future-value scenarios.")
+        return
+    if render_module_state_notice(record, "depreciation_forecast"):
         return
 
     result = record.get("backend_result", {})

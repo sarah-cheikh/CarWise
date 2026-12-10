@@ -10,8 +10,6 @@ def inject_global_styles() -> None:
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
         :root {
             --cw-navy: #14263D;
             --cw-navy-2: #203A56;
@@ -33,15 +31,21 @@ def inject_global_styles() -> None:
         html { font-size: 17px; }
 
         html, body, [class*="css"] {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             color: var(--cw-text);
         }
 
-        .stApp { background-color: var(--cw-bg); }
+        .stApp {
+            background-color: var(--cw-bg);
+            background-image:
+                radial-gradient(ellipse at 92% 0%, rgba(20, 184, 166, 0.055), transparent 31rem),
+                linear-gradient(135deg, rgba(255,255,255,0.62) 0%, transparent 44%);
+            background-attachment: fixed;
+        }
 
         .main .block-container {
             max-width: 1400px;
-            padding-top: 1.25rem;
+            padding-top: 1.05rem;
             padding-bottom: 3rem;
             padding-left: 2.2rem;
             padding-right: 2.2rem;
@@ -171,12 +175,12 @@ def inject_global_styles() -> None:
             margin-bottom: 0.9rem;
         }
         .cw-hero {
-            background-color: var(--cw-white);
+            background: linear-gradient(112deg, #FFFFFF 0%, #F9FBFD 72%, #F0F8F7 100%);
             border: 1px solid var(--cw-border);
             border-top: 4px solid var(--cw-navy);
             border-radius: 14px;
             padding: 1.7rem 1.9rem;
-            box-shadow: 0 2px 8px rgba(20, 38, 61, 0.05);
+            box-shadow: 0 8px 24px rgba(20, 38, 61, 0.055);
             margin-bottom: 1rem;
         }
 
@@ -213,6 +217,14 @@ def inject_global_styles() -> None:
             color: var(--cw-muted);
             margin-bottom: 0.85rem;
             line-height: 1.45;
+        }
+
+        .cw-market-kicker {
+            margin: 1.2rem 0 0.25rem 0;
+            color: var(--cw-teal-dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
         }
 
         /* ---------- Badges ---------- */
@@ -312,6 +324,7 @@ def inject_global_styles() -> None:
             background-color: var(--cw-white);
             border-color: var(--cw-border);
             border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(20, 38, 61, 0.035);
         }
 
         @media (max-width: 850px) {

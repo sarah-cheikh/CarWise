@@ -18,6 +18,7 @@ def render_workflow_strip(
     """Render the horizontal module navigation strip with Overview + 6 stages."""
     current_page = get_current_page()
     active = get_active_analysis()
+    module_status = active.get("module_status", {}) if active else {}
 
     # Keep the horizontal module bar visible across analysis pages and whenever an
     # active evaluation is loaded (except mid-form on New Analysis, to avoid distraction).
@@ -57,6 +58,13 @@ def render_workflow_strip(
                 btn_label = "◎ Overview"
             else:
                 btn_label = f"{stage['step']}. {stage['label']}"
+                stage_status = module_status.get(stage["key"])
+                if stage_status == "completed":
+                    btn_label += "  ✓"
+                elif stage_status == "processing":
+                    btn_label += "  ···"
+                elif stage_status == "failed":
+                    btn_label += "  !"
             if st.button(
                 btn_label,
                 key=f"{key_prefix}_{stage['key']}",

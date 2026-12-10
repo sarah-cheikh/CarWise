@@ -10,7 +10,7 @@ import streamlit as st
 from app.components.charts import build_comparables_distribution_chart
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.vehicle_card import render_comparable_vehicle_cards
-from app.utils.backend import get_active_live_analysis, summarize_live_analysis
+from app.utils.backend import get_active_live_analysis, render_module_state_notice, summarize_live_analysis
 from app.utils.constants import REASON_LABELS
 from app.utils.formatting import format_currency, format_currency_range, format_status_label
 from app.utils.vehicle_catalog import display_make, display_model
@@ -20,6 +20,8 @@ def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
         st.info("Select or create a vehicle analysis to view similar listings.")
+        return
+    if render_module_state_notice(record, "similar_vehicles"):
         return
 
     result = record.get("backend_result", {})
@@ -232,9 +234,9 @@ def _display_frame(frame: pd.DataFrame) -> pd.DataFrame:
         ("Body type", "body_type_std"),
         ("Seller country", "seller_country"),
         ("Asking price", "price_eur"),
-        ("Closeness score (lower is closer)", "distance"),
-        ("Info available", "feature_coverage"),
-        ("Technical info available", "technical_coverage"),
+        ("Distance (lower is closer)", "distance"),
+        ("Details recorded", "feature_coverage"),
+        ("Technical details recorded", "technical_coverage"),
     )
     available = [(label, key) for label, key in columns if key in frame.columns]
     shown = pd.DataFrame(index=frame.index)

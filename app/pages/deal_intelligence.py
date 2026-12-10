@@ -10,7 +10,7 @@ import streamlit as st
 from app.components.charts import build_deal_positioning_chart
 from app.components.metric_cards import render_kpi_card, render_section_header
 from app.components.status_badges import render_badge_html
-from app.utils.backend import get_active_live_analysis
+from app.utils.backend import get_active_live_analysis, render_module_state_notice
 from app.utils.constants import REASON_LABELS
 from app.utils.formatting import (
     format_currency,
@@ -24,6 +24,8 @@ def render() -> None:
     record = get_active_live_analysis(st.session_state)
     if record is None:
         st.info("Select or create a vehicle analysis to review the asking price.")
+        return
+    if render_module_state_notice(record, "deal_intelligence"):
         return
 
     result = record.get("backend_result", {})

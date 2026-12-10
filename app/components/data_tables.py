@@ -31,7 +31,7 @@ def render_analyses_action_table(
         return
 
     header_cols = st.columns([2.35, 1.05, 1.05, 1.15, 1.3, 0.9, 0.75])
-    headers = ["Vehicle", "Asking", "Estimate", "Difference", "Deal Status", "Date", "Action"]
+    headers = ["Vehicle", "Asking", "Estimate", "Difference", "Deal / Analysis", "Date", "Action"]
     for col, title in zip(header_cols, headers):
         col.markdown(
             f'<div style="font-size:0.73rem;font-weight:700;text-transform:uppercase;'
@@ -51,7 +51,13 @@ def render_analyses_action_table(
             else "—"
         )
         raw_status = str(summary.get("deal_status") or "unavailable")
-        verdict = format_status_label(raw_status)
+        stages = item.get("module_status") or {}
+        if stages.get("deal_intelligence") in {"waiting", "processing"}:
+            verdict = "Analysis in progress"
+        elif stages.get("deal_intelligence") == "failed":
+            verdict = "Partial results"
+        else:
+            verdict = format_status_label(raw_status)
         make_txt = display_make(v.get("make", "")) if v.get("make") else ""
         model_txt = display_model(v.get("model", "")) if v.get("model") else ""
         vehicle_label = " ".join(str(x) for x in (v.get("year"), make_txt, model_txt) if x)

@@ -492,9 +492,11 @@ def build_depreciation_forecast_chart(
     return _apply_layout(
         fig,
         height=390,
-        margin={"l": 70, "r": 100, "t": 30, "b": 100},
+        margin={"l": 70, "r": 100, "t": 58, "b": 100},
+        title={"text": "Conditional scenarios · no future confidence interval", "x": 0.02, "xanchor": "left",
+               "font": {"size": 14, "color": COLORS["secondary_text"]}},
         hovermode="x unified",
-        xaxis=_axis(grid=False, title="Estimates only: real prices depend on the market"),
+        xaxis=_axis(grid=False, title="Projection horizon · real prices depend on the market"),
         yaxis=_axis(grid=True, title=f"Expected asking price ({currency})", tickprefix=sym, tickformat=",.0f"),
         legend={"orientation": "h", "yanchor": "top", "y": -0.32, "xanchor": "center", "x": 0.5,
                 "font": {"size": 13}},

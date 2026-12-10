@@ -173,7 +173,7 @@ def test_live_charts_render_real_backend_structures():
         {"make_clean": "vw", "model_clean": "golf", "version": "", "reg_year": 2020, "price_eur": 19_800},
     ])
     comp_fig = charts.build_comparables_distribution_chart(verified, exploratory, 24_000, 22_000)
-    assert len(comp_fig.data) == 2
+    assert len(comp_fig.data) >= 4  # two price groups plus one median marker per group
 
     rules_fig = charts.build_association_rules_bar_chart([
         {"antecedents": ["fuel_std=diesel"], "consequent": "price_band=20k-30k", "support": 0.12, "confidence": 0.72, "lift": 1.45},

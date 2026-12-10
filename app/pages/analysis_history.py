@@ -80,7 +80,7 @@ def render() -> None:
     with st.container(border=True):
         render_section_header(
             "Session Vehicle Evaluations",
-            "Open any analysis to inspect its charts, comparables, deal check, negotiation workspace, and PDF export. Stored for this browser session only.",
+            "Open an evaluation to review its available charts, comparables, deal check, and reports. Stored for this browser session only.",
         )
         if filtered:
             render_analyses_action_table(

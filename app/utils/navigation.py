@@ -39,7 +39,7 @@ PAGES: dict[str, dict[str, Any]] = {
     },
     "analysis_history": {
         "title": "Analysis History",
-        "subtitle": "Search, sort, and reopen evaluations saved in this browser session",
+        "subtitle": "Search, sort, and reopen saved evaluations and their current processing state",
         "breadcrumb": "CarWise / Analysis History",
         "group": "main",
         "icon": "▤",

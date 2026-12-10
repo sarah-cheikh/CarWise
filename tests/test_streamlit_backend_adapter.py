@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+from concurrent.futures import Future
 
 from app.utils import backend
 
@@ -28,6 +29,29 @@ def _ui_input(**updates):
     }
     values.update(updates)
     return values
+
+
+class _ControlledManager:
+    def __init__(self):
+        self.futures = {}
+        self.payloads = {}
+
+    def submit(self, job_id, stage, payload):
+        future = Future()
+        self.futures[(job_id, stage)] = future
+        self.payloads[(job_id, stage)] = dict(payload)
+
+    def get(self, job_id, stage):
+        return self.futures.get((job_id, stage))
+
+    def discard(self, job_id):
+        self.futures = {key: value for key, value in self.futures.items() if key[0] != job_id}
+
+    def finish(self, job_id, stage, result):
+        self.futures[(job_id, stage)].set_result(result)
+
+    def fail(self, job_id, stage, error):
+        self.futures[(job_id, stage)].set_exception(error)
 
 
 def test_ui_fields_are_mapped_and_price_fields_are_separate():
@@ -222,3 +246,58 @@ def test_missing_backend_sections_default_to_unavailable_not_demo_values():
     assert summary["market_patterns_status"] == "unavailable"
     assert summary["depreciation_status"] == "unavailable"
     assert summary["deal_status"] == "unavailable"
+
+
+def test_analysis_publishes_price_first_and_commits_partial_modules(monkeypatch):
+    manager = _ControlledManager()
+    monkeypatch.setattr(backend, "_get_analysis_job_manager", lambda: manager)
+    state = {}
+    job_id = backend.start_live_analysis_job(_ui_input(), state=state)
+
+    assert backend.get_active_live_analysis(state)["module_status"]["price_estimation"] == "processing"
+    assert backend.poll_live_analysis_job(state) is False
+    assert list(manager.futures) == [(job_id, "price_estimation")]
+    manager.finish(job_id, "price_estimation", {
+        "regression_result": {"point_prediction_eur": 25_000, "prediction_interval_90_eur": {"lower": 20_000, "upper": 30_000}}
+    })
+    assert backend.poll_live_analysis_job(state) is True
+    partial = backend.get_active_live_analysis(state)
+    assert partial["backend_result"]["regression_result"]["point_prediction_eur"] == 25_000
+    assert partial["module_status"]["price_estimation"] == "completed"
+    assert all(partial["module_status"][key] == "processing" for key in ("similar_vehicles", "market_patterns", "depreciation_forecast"))
+    assert backend.poll_live_analysis_job(state) is False
+    assert len(manager.futures) == 4  # reruns poll existing futures; they do not enqueue duplicate stages
+
+    manager.finish(job_id, "similar_vehicles", {"comparative_result": {"verified_neighbors": "real-listings"}})
+    manager.fail(job_id, "market_patterns", RuntimeError("patterns unavailable"))
+    manager.finish(job_id, "depreciation_forecast", {"depreciation_result": {"status": "available"}})
+    assert backend.poll_live_analysis_job(state) is True
+    partial = backend.get_active_live_analysis(state)
+    assert partial["module_status"]["market_patterns"] == "failed"
+    assert partial["backend_result"]["comparative_result"]["verified_neighbors"] == "real-listings"
+    assert partial["backend_result"]["depreciation_result"]["status"] == "available"
+    assert partial["module_status"]["deal_intelligence"] == "processing"
+
+    manager.finish(job_id, "deal_intelligence", {"deal_intelligence_result": {"status": "insufficient_evidence"}})
+    assert backend.poll_live_analysis_job(state) is True
+    final = backend.get_active_live_analysis(state)
+    assert state["cw_live_submission_status"] == "succeeded"
+    assert state["cw_live_pending_analysis"] is None
+    assert final["backend_result"]["regression_result"]["point_prediction_eur"] == 25_000
+    assert final["module_status"]["market_patterns"] == "failed"
+    assert final["module_status"]["deal_intelligence"] == "completed"
+
+
+def test_primary_estimation_failure_marks_dependents_without_losing_session(monkeypatch):
+    manager = _ControlledManager()
+    monkeypatch.setattr(backend, "_get_analysis_job_manager", lambda: manager)
+    state = {}
+    job_id = backend.start_live_analysis_job(_ui_input(), state=state)
+    manager.fail(job_id, "price_estimation", RuntimeError("model unavailable"))
+
+    assert backend.poll_live_analysis_job(state) is True
+    record = backend.get_active_live_analysis(state)
+    assert state["cw_live_submission_status"] == "failed"
+    assert record["module_status"]["price_estimation"] == "failed"
+    assert record["module_status"]["similar_vehicles"] == "failed"
+    assert "model unavailable" in state["cw_live_submission_error"]

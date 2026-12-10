@@ -27,6 +27,7 @@ def render() -> None:
         return
 
     summary = summarize_live_analysis(record)
+    stage_status = (record.get("module_status") or {}).get("price_estimation")
     vehicle = record.get("display_vehicle") or {}
     estimate = summary["point_prediction_eur"]
     lower = summary["interval_lower_eur"]
@@ -44,6 +45,14 @@ def render() -> None:
         vehicle_title or "Estimated advertised price",
         "Model prediction uses vehicle specifications only; seller asking price is plotted separately for comparison.",
     )
+
+    if estimate is None:
+        error = (record.get("module_errors") or {}).get("price_estimation")
+        if stage_status == "failed":
+            st.error(f"The price estimate failed. {error or 'Other analysis stages may still be available.'}")
+        else:
+            st.info("Price estimate is processing. This page will update as soon as the model returns its estimate and 90% range.")
+        return
 
     # Interval spread & position badge
     width_sub = "90% historical coverage range"
