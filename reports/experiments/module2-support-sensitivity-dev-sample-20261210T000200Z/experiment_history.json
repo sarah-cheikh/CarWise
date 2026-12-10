@@ -1,0 +1,44 @@
+{
+  "experiment_set_id": "module2-support-sensitivity-dev-sample-20261210T000200Z",
+  "algorithm": "FP-Growth",
+  "status": "interrupted",
+  "started_at_utc": "2026-12-10T09:48:32.596782+01:00",
+  "scope": "seeded random sample from frozen Stage 2A v2 eligible development population; held-out partitions excluded",
+  "baseline_run_id": "module2-market-patterns-dev-v2-20261208T155000Z",
+  "support_settings_to_execute": [
+    0.02,
+    0.03,
+    0.05
+  ],
+  "sampling": {
+    "method": "pandas DataFrame.sample without replacement",
+    "random_state": 42,
+    "requested_sample_size": 100000,
+    "actual_sample_size": 100000
+  },
+  "shared_parameters": {
+    "min_confidence": 0.5,
+    "max_itemset_len": 4,
+    "price_rule_min_lift_strictly_greater_than": 1.05,
+    "vehicle_attribute_rule_min_confidence": 0.65,
+    "vehicle_attribute_rule_min_lift": 1.25
+  },
+  "experiments": [
+    {
+      "transactions": 100000,
+      "status": "interrupted",
+      "error": "Mining was stopped before result artifacts were written.",
+      "generated_rules": null,
+      "execution_duration_seconds": null,
+      "min_confidence": 0.5,
+      "algorithm": "FP-Growth",
+      "frequent_itemsets": null,
+      "min_support": 0.02,
+      "experiment_id": "support-02pct",
+      "min_lift": "Price >1.05; attributes >=1.25"
+    }
+  ],
+  "error": "The seeded-sample sensitivity attempt did not complete within the available execution window.",
+  "transactions": 100000,
+  "full_development_transactions": 975463
+}

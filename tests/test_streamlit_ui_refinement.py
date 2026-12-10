@@ -16,7 +16,8 @@ def test_navigation_uses_product_language_without_module_labels():
         visible_labels.extend(str(page.get(key, "")) for key in ("title", "subtitle", "breadcrumb", "cta_label"))
 
     assert all("module " not in label.casefold() and "module1" not in label.casefold() for label in visible_labels)
-    assert PAGES["market_patterns"]["title"] == "Market Insights"
+    assert PAGES["market_patterns"]["title"] == "Vehicle Market Matches"
+    assert PAGES["market_associations"]["title"] == "Market Associations"
     assert PAGES["depreciation_forecast"]["title"] == "Future Value"
     assert PAGES["deal_intelligence"]["title"] == "Deal Assessment"
     assert PAGES["negotiation"]["title"] == "Negotiation Assistant"

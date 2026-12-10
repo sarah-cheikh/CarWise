@@ -37,11 +37,14 @@ def render() -> None:
         unsafe_allow_html=True,
     )
 
-    cta1, cta2, _ = st.columns([1.25, 1.35, 2.4])
+    cta1, cta2, cta3 = st.columns([1.2, 1.55, 1.45])
     with cta1:
         if st.button("Analyze a vehicle", key="dash_analyze_btn", type="primary", use_container_width=True):
             navigate_to("new_analysis")
     with cta2:
+        if st.button("Explore Market Associations", key="dash_market_associations", type="secondary", use_container_width=True):
+            navigate_to("market_associations")
+    with cta3:
         if records:
             if st.button("Open latest analysis", key="dash_latest_btn", type="secondary", use_container_width=True):
                 open_analysis(records[0]["id"], "analysis_overview")

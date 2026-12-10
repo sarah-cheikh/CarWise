@@ -71,8 +71,8 @@ def render() -> None:
     # Matched & Omitted Attribute Chips
     with st.container(border=True):
         render_section_header(
-            "Details of your car used to find patterns",
-            "Patterns are shown only when they match these details. A pattern is not a cause.",
+            "Characteristics from this vehicle",
+            "The IF conditions shown below are the exact encoded characteristics that matched each saved rule. A match is market context, not a price prediction or cause.",
         )
         if matched_attrs:
             chips = "".join(

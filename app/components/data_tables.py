@@ -135,13 +135,22 @@ def render_association_rules_table(rules: list[dict[str, Any]]) -> None:
             scope_text = f"{display_make(brand)} listings"
         else:
             scope_text = scope_raw
+        scope_n = int(rule.get("transactions_in_scope", 0) or 0)
+        support_count = int(rule.get("support_count", round(support * scope_n)))
         rows.append({
             "Cars with": antecedent_text,
             "Often also have": _plain_market_value(rule.get("consequent", "Unavailable")),
-            "How common": f"{support * 100:.1f}%",
-            "How often it holds": f"{confidence * 100:.0f}%",
-            "Times more likely": f"{lift:.2f}×",
+            "Listing groups": f"{support_count:,}" if scope_n else "—",
+            "Support": f"{support * 100:.1f}%",
+            "Confidence": f"{confidence * 100:.0f}%",
+            "Lift": f"{lift:.2f}×",
             "Scope": scope_text,
+            "What this means": (
+                f"Among groups with {antecedent_text}, {confidence:.0%} also had "
+                f"{_plain_market_value(rule.get('consequent', 'Unavailable'))}; this combination appeared in "
+                f"{support:.1%} of the {scope_n:,} groups ({support_count:,}). "
+                f"The THEN item was {lift:.2f}× as common in this group as overall."
+            ),
         })
     df = pd.DataFrame(rows)
     st.dataframe(df, use_container_width=True, hide_index=True)

@@ -1,0 +1,21 @@
+{
+  "experiment_set_id": "module2-support-sensitivity-dev-20261210T000000Z",
+  "algorithm": "FP-Growth",
+  "status": "interrupted",
+  "started_at_utc": "2026-12-10T08:55:31.090388+01:00",
+  "scope": "frozen Stage 2A v2 eligible development population; held-out partitions excluded",
+  "baseline_run_id": "module2-market-patterns-dev-v2-20261208T155000Z",
+  "support_settings_to_execute": [
+    0.03,
+    0.05
+  ],
+  "shared_parameters": {
+    "min_confidence": 0.5,
+    "max_itemset_len": 4,
+    "price_rule_min_lift_strictly_greater_than": 1.05,
+    "vehicle_attribute_rule_min_confidence": 0.65,
+    "vehicle_attribute_rule_min_lift": 1.25
+  },
+  "experiments": [],
+  "error": "Interrupted during frozen data loading before any FP-Growth configuration completed; no experiment result was produced."
+}

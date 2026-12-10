@@ -98,6 +98,8 @@ def test_saved_global_rule_matches_real_vehicle_and_preserves_metrics(service):
         and rule["support"] == pytest.approx(0.026132205937078084)
         and rule["confidence"] == pytest.approx(0.7820284697508897)
         and rule["lift"] == pytest.approx(8.531643465587914)
+        and rule["support_count"] == 25_491
+        and rule["transactions_in_scope"] == 975_463
         for rule in result["global_price_patterns"]
     )
 

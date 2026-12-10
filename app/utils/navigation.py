@@ -46,6 +46,15 @@ PAGES: dict[str, dict[str, Any]] = {
         "cta_label": "New Analysis",
         "cta_target": "new_analysis",
     },
+    "market_associations": {
+        "title": "Market Associations",
+        "subtitle": "Discover recurring relationships between vehicle characteristics and used-car market segments",
+        "breadcrumb": "CarWise / Market Associations",
+        "group": "main",
+        "icon": "⇄",
+        "cta_label": "Start a Vehicle Analysis",
+        "cta_target": "new_analysis",
+    },
     "price_estimation": {
         "title": "Price Estimation",
         "subtitle": "Estimated advertised price and historical 90% prediction interval",
@@ -57,9 +66,9 @@ PAGES: dict[str, dict[str, Any]] = {
         "cta_target": "market_patterns",
     },
     "market_patterns": {
-        "title": "Market Insights",
-        "subtitle": "Observed listing co-occurrence patterns for market context",
-        "breadcrumb": "CarWise / Market Insights",
+        "title": "Vehicle Market Matches",
+        "subtitle": "Saved market associations whose characteristics match this vehicle",
+        "breadcrumb": "CarWise / Vehicle Market Matches",
         "group": "workflow",
         "stage": 2,
         "icon": "02",

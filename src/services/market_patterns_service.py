@@ -260,6 +260,8 @@ class MarketPatternsService:
                 "support": float(row["support"]),
                 "confidence": float(row["confidence"]),
                 "lift": float(row["lift"]),
+                "support_count": int(row.get("support_count", round(float(row["support"]) * float(row.get("transactions_in_scope", 0))))),
+                "transactions_in_scope": int(row.get("transactions_in_scope", 0)),
                 "metric_scope": "global" if scope == "global" else f"within_brand:{brand}",
                 "matched_attributes": list(antecedents),
             })

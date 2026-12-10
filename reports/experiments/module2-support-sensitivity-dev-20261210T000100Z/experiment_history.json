@@ -1,0 +1,35 @@
+{
+  "experiment_set_id": "module2-support-sensitivity-dev-20261210T000100Z",
+  "algorithm": "FP-Growth",
+  "status": "interrupted",
+  "started_at_utc": "2026-12-10T09:00:59.802094+01:00",
+  "scope": "frozen Stage 2A v2 eligible development population; held-out partitions excluded",
+  "baseline_run_id": "module2-market-patterns-dev-v2-20261208T155000Z",
+  "support_settings_to_execute": [
+    0.03,
+    0.05
+  ],
+  "shared_parameters": {
+    "min_confidence": 0.5,
+    "max_itemset_len": 4,
+    "price_rule_min_lift_strictly_greater_than": 1.05,
+    "vehicle_attribute_rule_min_confidence": 0.65,
+    "vehicle_attribute_rule_min_lift": 1.25
+  },
+  "experiments": [
+    {
+      "transactions": 975463,
+      "status": "interrupted",
+      "error": "Mining was stopped before result artifacts were written.",
+      "generated_rules": null,
+      "execution_duration_seconds": null,
+      "min_confidence": 0.5,
+      "algorithm": "FP-Growth",
+      "frequent_itemsets": null,
+      "min_support": 0.03,
+      "experiment_id": "support-03pct",
+      "min_lift": "Price >1.05; attributes >=1.25"
+    }
+  ],
+  "error": "The full-population sensitivity attempt did not complete within the available execution window."
+}

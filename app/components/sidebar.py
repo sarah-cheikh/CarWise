@@ -61,6 +61,7 @@ def render_sidebar() -> None:
         nav_items = [
             ("dashboard", "◈  Dashboard", "nav_dashboard"),
             ("new_analysis", "⊕  New Analysis", "nav_new_analysis"),
+            ("market_associations", "⇄  Market Associations", "nav_market_associations"),
             ("analysis_history", "▤  Analysis History", "nav_my_analyses"),
         ]
 
