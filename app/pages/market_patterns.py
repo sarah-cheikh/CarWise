@@ -69,8 +69,8 @@ def render() -> None:
     # Matched & Omitted Attribute Chips
     with st.container(border=True):
         render_section_header(
-            "Vehicle Attributes Used to Retrieve Patterns",
-            "Rules are retrieved only when all rule conditions match the attributes below. Co-occurrence never implies causation.",
+            "Details of your car used to find patterns",
+            "Patterns are shown only when they match these details. A pattern is not a cause.",
         )
         if matched_attrs:
             chips = "".join(
@@ -91,16 +91,16 @@ def render() -> None:
     # Plain-language metric guide
     with st.container(border=True):
         render_section_header(
-            "How to Read Association Metrics",
-            "These metrics summarize historical listing co-occurrences across the dataset—not price causes or individual probabilities.",
+            "How to read these numbers",
+            "These numbers describe past listings. They do not explain prices and are not a promise for this car.",
         )
         m1, m2, m3 = st.columns(3)
         with m1:
-            st.markdown("**Support**  \nShare of all analyzed listings where both the condition and outcome appear together.")
+            st.markdown("**How common**  \nHow many of all listings have both details together.")
         with m2:
-            st.markdown("**Confidence**  \nAmong listings matching the condition, the share that also show the outcome.")
+            st.markdown("**How often it holds**  \nAmong listings with the first detail, the share that also have the second.")
         with m3:
-            st.markdown("**Lift (> 1.0×)**  \nHow many times more often they co-occur than expected by chance (`1.0×` = independent; not causal).")
+            st.markdown("**Times more likely**  \nHow many times more often they appear together than by chance (1× = no link; not a cause).")
 
     if total == 0:
         st.info("No saved association rules matched this exact combination of vehicle attributes.")
@@ -109,8 +109,8 @@ def render() -> None:
     # Visualization of top rules by Lift
     with st.container(border=True):
         render_section_header(
-            "Strongest Matched Co-occurrence Patterns",
-            "Ranked by Lift relative to the 1.0× independence baseline. Hover a bar to inspect Confidence and Support.",
+            "Strongest patterns found in listings",
+            "Ranked by how much more often two details appear together than on average. Hover a bar for details.",
         )
         st.plotly_chart(
             build_association_rules_bar_chart(all_rules, label_formatter=_plain_market_value),
@@ -130,7 +130,7 @@ def render() -> None:
             conf_pct = float(top.get("confidence", 0)) * 100
             lift_val = float(top.get("lift", 1))
             st.caption(
-                f"Practical reading of top rule: Listings with {ant_txt} also show {con_txt} in "
+                f"Example: listings with {ant_txt} also have {con_txt} in "
                 f"{conf_pct:.0f}% of cases ({lift_val:.2f}× as often as average listings). "
                 "Treat this as market context only—not a pricing rule."
             )

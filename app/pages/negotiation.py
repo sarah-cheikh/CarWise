@@ -83,24 +83,24 @@ def render() -> None:
     with k2:
         if m1.get("available"):
             render_kpi_card(
-                "Model Estimate",
+                "Price Estimate",
                 format_currency(m1.get("point_prediction_eur"), "EUR"),
-                f"90% range: {format_currency_range(m1_interval.get('lower_eur'), m1_interval.get('upper_eur'), 'EUR')}",
+                f"Likely range: {format_currency_range(m1_interval.get('lower_eur'), m1_interval.get('upper_eur'), 'EUR')}",
             )
         else:
-            render_kpi_card("Model Estimate", "Unavailable", "Model reference unavailable")
+            render_kpi_card("Price Estimate", "Unavailable", "Model reference unavailable")
     with k3:
         if not strategy_suppressed and strategy.get("target_reference_eur"):
             render_kpi_card(
-                "Comparable Median Anchor",
+                "Similar Cars: Typical Price",
                 format_currency(strategy.get("target_reference_eur"), "EUR"),
-                f"Opening ref (P25): {format_currency(strategy.get('opening_reference_eur'), 'EUR')}",
+                f"Good opening offer: {format_currency(strategy.get('opening_reference_eur'), 'EUR')}",
             )
         else:
             render_kpi_card(
-                "Comparable Anchor",
+                "Similar Cars Price",
                 "Withheld",
-                "Suppressed when comparables are sparse or conflict with model",
+                "Hidden when similar cars are too few or disagree with the estimate",
             )
     with k4:
         budget_val = constraints.get("max_budget_eur")
@@ -179,25 +179,25 @@ def render() -> None:
             if not strategy_suppressed and strategy.get("comparable_evidence_range_eur"):
                 rng = strategy["comparable_evidence_range_eur"]
                 st.caption(
-                    f"Descriptive comparable range (P25–P75 of verified listings): "
+                    f"Typical range of similar cars: "
                     f"{format_currency_range(rng.get('lower_eur'), rng.get('upper_eur'), 'EUR')}. "
-                    "These are advertised listing quartiles, not a guaranteed settlement price."
+                    "These are asking prices, not a guaranteed final price."
                 )
 
     # 3. Facts, Estimates & Talking Points + Draft Message
     with st.container(border=True):
         render_section_header(
-            "Supporting Facts, Estimates & Talking Points",
-            "Separates verified comparable facts from model estimates, broad context, and suggested seller phrasing.",
+            "Facts and talking points for your negotiation",
+            "What the data says, and what you can say to the seller.",
         )
 
         # Price Evidence summary
         ev_items = [item for item in (explanation.get("price_evidence") or []) if isinstance(item, dict)]
         if ev_items:
-            st.markdown("##### Price Reference Summary")
+            st.markdown("##### Price summary")
             for item in ev_items:
-                src = _humanize(item.get("source", "Evidence"))
-                st.markdown(f"- **{src}:** {item.get('statement', 'Unavailable')}")
+                src = simplify_text(item.get("source", "Evidence"))
+                st.markdown(f"- **{src}:** {simplify_text(item.get('statement', 'Unavailable'))}")
 
         # Categorized Arguments
         raw_args = report.get("negotiation_arguments") or []
@@ -209,7 +209,7 @@ def render() -> None:
         ]
 
         if comp_args:
-            st.markdown("##### Verified Lower-Priced Comparable Listings (Factual Reference)")
+            st.markdown("##### Similar cars that cost less than this one")
             for idx, arg in enumerate(comp_args, start=1):
                 obs_price = arg.get("observed_asking_price_eur")
                 below_by = arg.get("below_seller_ask_by_eur")
@@ -218,21 +218,21 @@ def render() -> None:
                 diffs = arg.get("observed_feature_differences") or []
                 diff_txt = (
                     "; ".join(
-                        f"{str(d.get('attribute', '')).replace('_', ' ')}: yours `{d.get('query_value')}` vs. comp `{d.get('neighbor_value')}`"
+                        f"{_attr_label(d.get('attribute', ''))}: yours {_fmt_val(d.get('query_value'))} vs. this car {_fmt_val(d.get('neighbor_value'))}"
                         for d in diffs
                     )
                     if diffs
-                    else "No differences recorded across compared attributes"
+                    else "No differences found in the compared details"
                 )
                 st.markdown(
-                    f"- **Comparable #{idx}** ({site}) — Advertised at **{format_currency(obs_price, 'EUR')}** "
-                    f"(**{format_currency(below_by, 'EUR')}** below seller ask"
-                    + (f", distance `{float(dist):.3f}`" if dist is not None else "")
-                    + f"). Recorded differences: {diff_txt}."
+                    f"- **Similar car {idx}** ({site}): listed at **{format_currency(obs_price, 'EUR')}** "
+                    f"(**{format_currency(below_by, 'EUR')}** less than the seller asks"
+                    + ""
+                    + f"). Differences: {diff_txt}."
                 )
 
         if pattern_args:
-            with st.expander(f"Market context patterns ({len(pattern_args)} descriptive observations — non-causal)"):
+            with st.expander(f"Market context ({len(pattern_args)} observations, for information only)"):
                 for arg in pattern_args[:6]:
                     pat = arg.get("pattern") or {}
                     ant = _plain_market_value(pat.get("antecedents", ()))
@@ -240,18 +240,18 @@ def render() -> None:
                     conf = pat.get("confidence")
                     lift = pat.get("lift")
                     metric_str = (
-                        f" ({float(conf) * 100:.0f}% confidence, {float(lift):.2f}× lift)"
+                        f" (true for {float(conf) * 100:.0f}% of these listings, {float(lift):.1f}× more often than average)"
                         if conf is not None and lift is not None
                         else ""
                     )
-                    st.markdown(f"- Listings with {ant} often include {con}{metric_str} — *context only, not a price rule.*")
+                    st.markdown(f"- Listings with {ant} often also have {con}{metric_str}. *For information only, not a price rule.*")
 
         if note_args:
             for arg in note_args:
                 st.caption("• " + str(arg.get("statement", "")))
 
         if explanation.get("suggested_message"):
-            st.markdown("##### Adaptable Seller Message")
+            st.markdown("##### Message you can send to the seller")
             st.text_area(
                 "Edit before sending to the seller",
                 value=explanation["suggested_message"],
@@ -314,7 +314,7 @@ def render() -> None:
                     f"**vs. Ask:** {html.escape(move_txt)}",
                     unsafe_allow_html=True,
                 )
-                st.caption(f"Model range check: {m_status} · Comparable check: {c_status}")
+                st.caption(f"Estimate check: {m_status} · Similar cars check: {c_status}")
                 explanations = evaluation.get("explanation", [])
                 for line in explanations if isinstance(explanations, list) else [str(explanations)]:
                     st.markdown(f"- {line}")
@@ -337,8 +337,8 @@ def render() -> None:
                         "Amount": format_currency(amt, "EUR") if amt is not None else "—",
                         "vs. Asking": format_delta_currency(amt, asking, "EUR") if amt is not None else "—",
                         "Budget check": _humanize(ev.get("budget_status", "not evaluated")),
-                        "Comparable check": _humanize(ev.get("comparable_status", "unavailable")),
-                        "Model interval": _humanize(ev.get("module1_interval_status", "unavailable")),
+                        "Similar cars check": _humanize(ev.get("comparable_status", "unavailable")),
+                        "Estimate check": _humanize(ev.get("module1_interval_status", "unavailable")),
                     })
                 st.dataframe(pd.DataFrame(hist_rows), use_container_width=True, hide_index=True)
             else:
@@ -383,3 +383,26 @@ def _humanize(value) -> str:
     }.items():
         text = text.replace(source, target)
     return text[:1].upper() + text[1:]
+
+# --- plain-language helpers (added by wording fix) ---
+from app.utils.plain_language import simplify_text
+
+
+def _fmt_val(value) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if number != number:
+        return "not available"
+    return f"{int(round(number)):,}" if abs(number - round(number)) < 1e-9 else f"{number:,.1f}"
+
+
+def _attr_label(name) -> str:
+    key = str(name or "").strip()
+    labels = {
+        "mileage_km": "mileage (km)", "reg_year": "year", "power_hp": "power (hp)",
+        "fuel_std": "fuel", "transmission_std": "transmission",
+        "body_type_std": "body type", "seller_country": "country",
+    }
+    return labels.get(key, key.replace("_", " "))

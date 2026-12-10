@@ -47,7 +47,7 @@ def render() -> None:
         )
     with k2:
         render_kpi_card(
-            "Comparable Median",
+            "Typical Price of Similar Cars",
             format_currency(stats.get("median"), "EUR") if eligible else "Withheld",
             "Confirmed, priced listings only" if eligible else "Withheld unless >= 5 tight verified prices",
         )
@@ -58,7 +58,7 @@ def render() -> None:
             else "Withheld"
         )
         render_kpi_card(
-            "Middle Half (P25–P75)",
+            "Typical Range of Similar Cars",
             iqr_text,
             f"Full spread: {format_currency_range(stats.get('min'), stats.get('max'), 'EUR')}" if eligible else "Requires eligible verified sample",
         )
@@ -232,9 +232,9 @@ def _display_frame(frame: pd.DataFrame) -> pd.DataFrame:
         ("Body type", "body_type_std"),
         ("Seller country", "seller_country"),
         ("Asking price", "price_eur"),
-        ("Distance (lower is closer)", "distance"),
-        ("Details recorded", "feature_coverage"),
-        ("Technical details recorded", "technical_coverage"),
+        ("Closeness score (lower is closer)", "distance"),
+        ("Info available", "feature_coverage"),
+        ("Technical info available", "technical_coverage"),
     )
     available = [(label, key) for label, key in columns if key in frame.columns]
     shown = pd.DataFrame(index=frame.index)

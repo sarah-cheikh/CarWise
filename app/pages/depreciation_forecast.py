@@ -33,7 +33,7 @@ def render() -> None:
     with st.container(border=True):
         render_section_header(
             "Scenario Assumptions",
-            "Adjust expected annual driving distance and ownership horizon. Projections reuse the cross-sectional model—no confidence interval or resale guarantee is implied.",
+            "Choose how much you drive per year and for how many years. These are estimates, not a guaranteed resale value.",
         )
         c1, c2 = st.columns(2)
         with c1:
@@ -87,7 +87,7 @@ def render() -> None:
         render_kpi_card(
             "Today's Estimate (Yr 0)",
             format_currency(current, "EUR") if current is not None else "Unavailable",
-            "Current conditional median baseline",
+            "Typical price today",
             accent=True,
         )
     with k2:
@@ -150,8 +150,8 @@ def render() -> None:
 
         with st.container(border=True):
             render_section_header(
-                "Conditional Price Trajectory",
-                "Cross-sectional advertised-price curve as age and mileage increase. Confidence intervals are intentionally omitted.",
+                "Estimated Price Over the Years",
+                "How the asking price of similar cars changes as they get older and drive more kilometres.",
             )
             fig = build_depreciation_forecast_chart(
                 current_price=float(current),
@@ -184,7 +184,7 @@ def render() -> None:
                     "Vehicle age": f"{int(row['projected_vehicle_age_years'])} yr" if row.get("projected_vehicle_age_years") is not None else "—",
                     "Projected mileage": f"{int(round(float(row['projected_mileage_km']))):,} km" if row.get("projected_mileage_km") is not None else "—",
                     "Status": format_status_label(row.get("status")),
-                    "Conditional price": format_currency(est_p, "EUR") if est_p is not None else "Unavailable",
+                    "Estimated price": format_currency(est_p, "EUR") if est_p is not None else "Unavailable",
                     "Change vs. today": format_currency(chg, "EUR") if chg is not None else "Unavailable",
                     "% retained": f"{float(ret):.1f}%" if ret is not None else "—",
                     "Support notes": reason_txt,

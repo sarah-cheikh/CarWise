@@ -368,8 +368,8 @@ def get_active_negotiation_session(analysis_id: str) -> dict[str, Any] | None:
 
 
 def get_optional_reference_image(record: Mapping[str, Any]) -> dict[str, Any] | None:
-    """Fetch CarsXE reference image metadata only when CARSXE_API_KEY is configured."""
-    if not os.getenv("CARSXE_API_KEY", "").strip():
+    """Fetch CarImages reference image metadata only when CARIMAGES_API_KEY is configured."""
+    if not os.getenv("CARIMAGES_API_KEY", "").strip():
         return None
     analysis_id = str(record.get("id", ""))
     cache = st.session_state.setdefault("cw_reference_images", {})
@@ -379,11 +379,11 @@ def get_optional_reference_image(record: Mapping[str, Any]) -> dict[str, Any] | 
         from src.services.vehicle_image_service import VehicleImageService
 
         vehicle_features = record.get("vehicle_features") or {}
-        result = VehicleImageService(timeout_seconds=4.0).get_reference_image(vehicle_features)
+        result = VehicleImageService(timeout_seconds=8.0).get_reference_image(vehicle_features)
         cache[analysis_id] = result
         return result
     except Exception:
-        LOGGER.debug("Optional CarsXE reference image retrieval failed", exc_info=True)
+        LOGGER.debug("Optional CarImages reference image retrieval failed", exc_info=True)
         cache[analysis_id] = None
         return None
 

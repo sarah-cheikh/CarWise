@@ -92,7 +92,7 @@ def render() -> None:
             render_kpi_card(
                 "Model Reference",
                 format_currency(model_point, "EUR") if model_point is not None else "Unavailable",
-                f"90% range: {format_currency_range(model_lo, model_hi, 'EUR')}" if model_lo is not None and model_hi is not None else _signal_text(model.get("signal")),
+                f"Likely range: {format_currency_range(model_lo, model_hi, 'EUR')}" if model_lo is not None and model_hi is not None else _signal_text(model.get("signal")),
                 badge=_signal_badge(model.get("signal")),
                 badge_tone=_signal_tone(model.get("signal")),
             )
@@ -148,7 +148,7 @@ def render() -> None:
                 "Years from now": f"Year {row.get('forecast_horizon_years', '—')}",
                 "Projected age": f"{int(row['projected_vehicle_age_years'])} yr" if row.get("projected_vehicle_age_years") is not None else "Unavailable",
                 "Projected mileage": f"{int(round(float(row['projected_mileage_km']))):,} km" if row.get("projected_mileage_km") is not None else "Unavailable",
-                "Conditional advertised price": format_currency(row.get("estimated_future_advertised_price_eur"), "EUR") if row.get("estimated_future_advertised_price_eur") is not None else "Unavailable",
+                "Estimated asking price": format_currency(row.get("estimated_future_advertised_price_eur"), "EUR") if row.get("estimated_future_advertised_price_eur") is not None else "Unavailable",
                 "% of today's estimate": f"{float(row['value_retained_pct']):.1f}%" if row.get("value_retained_pct") is not None else "—",
             } for row in supported]
             st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
@@ -207,3 +207,15 @@ def _plain_reason(value) -> str:
     for source, target in replacements.items():
         text = text.replace(source, target)
     return text.strip().capitalize()
+
+
+# --- plain-language override (added by UI refresh) ---
+from app.utils.plain_language import plain_reason as _cw_plain_reason
+
+
+def _plain_reason(value) -> str:
+    return _cw_plain_reason(value)
+
+
+def _human_reason(code: object) -> str:
+    return _cw_plain_reason(code)

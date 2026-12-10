@@ -19,9 +19,18 @@ sys.path[:] = [
 ]
 sys.path.insert(0, REPO_ROOT_TEXT)
 
+# Streamlit does not read .env by itself: load it so CARSXE_API_KEY is available.
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(REPO_ROOT / ".env", override=False)
+except Exception:
+    pass
+
 from app.components.header import render_header
 from app.components.sidebar import render_sidebar
 from app.components.styles import inject_global_styles
+from app.components.vehicle_banner import render_vehicle_bar
 from app.components.workflow_navigation import render_workflow_strip
 from app.pages import (
     analysis_history,
@@ -35,7 +44,12 @@ from app.pages import (
     price_estimation,
     similar_vehicles,
 )
-from app.utils.backend import render_analysis_job_status
+from app.utils.backend import (
+    get_active_live_analysis,
+    get_optional_reference_image,
+    render_analysis_job_status,
+    summarize_live_analysis,
+)
 from app.utils.navigation import get_current_page, init_session_state
 
 PAGE_RENDERERS = {
@@ -49,6 +63,16 @@ PAGE_RENDERERS = {
     "deal_intelligence": deal_intelligence.render,
     "negotiation": negotiation.render,
     "analysis_history": analysis_history.render,
+}
+
+# The six analysis steps show the vehicle bar (photo + key specs) on top.
+STEP_PAGES = {
+    "price_estimation",
+    "market_patterns",
+    "similar_vehicles",
+    "depreciation_forecast",
+    "deal_intelligence",
+    "negotiation",
 }
 
 
@@ -70,6 +94,15 @@ def main() -> None:
     render_analysis_job_status()
 
     current_page = get_current_page()
+    if current_page in STEP_PAGES:
+        record = get_active_live_analysis(st.session_state)
+        if record is not None:
+            render_vehicle_bar(
+                record,
+                summarize_live_analysis(record),
+                get_optional_reference_image(record),
+            )
+
     renderer = PAGE_RENDERERS.get(current_page, dashboard.render)
     renderer()
 

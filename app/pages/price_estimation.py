@@ -65,14 +65,14 @@ def render() -> None:
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         render_kpi_card(
-            "Estimated Advertised Price",
+            "Estimated Asking Price",
             format_currency(estimate, "EUR") if estimate is not None else "Unavailable",
-            "Conditional median advertised listing price",
+            "Typical asking price for this kind of car",
             accent=True,
         )
     with c2:
         interval = format_currency_range(lower, upper, "EUR") if lower is not None and upper is not None else "Unavailable"
-        render_kpi_card("90% Prediction Interval", interval, width_sub)
+        render_kpi_card("Likely Price Range", interval, width_sub)
     with c3:
         render_kpi_card(
             "Seller Asking Price",
@@ -120,14 +120,14 @@ def render() -> None:
         with e1:
             render_info_card(
                 "What the estimate represents",
-                "The model outputs the conditional median advertised asking price for listings with these core specifications. "
-                "Trim packages, cosmetic condition, and optional equipment are not included in structured model features.",
+                "The model gives the typical asking price for listings with these main specifications. "
+                "Trim, cosmetic condition and optional equipment are not taken into account.",
                 muted=True,
             )
         with e2:
             render_info_card(
                 "What the 90% interval means",
-                "Across past calibration listings, roughly 90% of advertised prices fell within intervals constructed this way. "
+                "In past tests, about 9 in 10 asking prices fell inside ranges built this way. "
                 "It measures historical dispersion—not a guarantee that this exact car's value lies inside the bounds.",
                 muted=True,
             )

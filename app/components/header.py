@@ -19,26 +19,17 @@ def render_header() -> None:
 
     with col_title:
         st.markdown(
-            f"""
-            <div style="margin-bottom:0.15rem;">
-                <div style="font-size:0.74rem;font-weight:600;color:#64748B;letter-spacing:0.02em;margin-bottom:0.18rem;">
-                    {html.escape(meta['breadcrumb'])}
-                </div>
-                <h1 style="font-size:1.55rem;font-weight:700;color:#14263D;margin:0;line-height:1.2;">
-                    {html.escape(meta['title'])}
-                </h1>
-                <div style="font-size:0.88rem;color:#64748B;margin-top:0.18rem;">
-                    {html.escape(meta['subtitle'])}
-                </div>
-            </div>
-            """,
+            '<div style="margin-bottom:0.15rem;">'
+            f'<div style="font-size:0.8rem;font-weight:600;color:#5B6B80;letter-spacing:0.02em;margin-bottom:0.2rem;">{html.escape(meta["breadcrumb"])}</div>'
+            f'<h1 style="font-size:2rem;font-weight:800;color:#14263D;margin:0;line-height:1.15;padding:0;">{html.escape(meta["title"])}</h1>'
+            f'<div style="font-size:1rem;color:#5B6B80;margin-top:0.25rem;">{html.escape(meta["subtitle"])}</div>'
+            "</div>",
             unsafe_allow_html=True,
         )
 
     with col_actions:
         cta_label = meta.get("cta_label")
         cta_target = meta.get("cta_target")
-        # Hide workflow-forward CTA if no active analysis exists on workflow pages.
         is_workflow_target = cta_target in (
             "price_estimation",
             "market_patterns",
@@ -62,6 +53,6 @@ def render_header() -> None:
                 navigate_to(cta_target)
 
     st.markdown(
-        '<hr style="margin:0.65rem 0 0.85rem 0;border:none;border-top:1px solid #E2E8F0;"/>',
+        '<hr style="margin:0.7rem 0 0.9rem 0;border:none;border-top:1px solid #E2E8F0;"/>',
         unsafe_allow_html=True,
     )

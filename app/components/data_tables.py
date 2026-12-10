@@ -130,11 +130,11 @@ def render_association_rules_table(rules: list[dict[str, Any]]) -> None:
         else:
             scope_text = scope_raw
         rows.append({
-            "When listings include": antecedent_text,
-            "They also often include": _plain_market_value(rule.get("consequent", "Unavailable")),
-            "Support (all listings)": f"{support * 100:.1f}%",
-            "Confidence (given match)": f"{confidence * 100:.0f}%",
-            "Lift (vs. baseline)": f"{lift:.2f}×",
+            "Cars with": antecedent_text,
+            "Often also have": _plain_market_value(rule.get("consequent", "Unavailable")),
+            "How common": f"{support * 100:.1f}%",
+            "How often it holds": f"{confidence * 100:.0f}%",
+            "Times more likely": f"{lift:.2f}×",
             "Scope": scope_text,
         })
     df = pd.DataFrame(rows)

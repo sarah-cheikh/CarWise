@@ -207,7 +207,7 @@ def render_comparable_vehicle_cards(
                         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid #F1F5F9;font-size:0.8rem;color:#475569;">
                             <span>{html.escape(yr_str)} · {html.escape(km_str)} · {html.escape(hp_str)} · {html.escape(fuel_str)} · {html.escape(trans_str)}</span>
                             <span>
-                                <span style="font-size:0.75rem;color:#64748B;margin-right:0.35rem;">Dist: <strong>{html.escape(dist_str)}</strong> · Cov: <strong>{html.escape(cov_str)}</strong></span>
+                                <span style="font-size:0.75rem;color:#64748B;margin-right:0.35rem;">Closeness score: <strong>{html.escape(dist_str)}</strong> (lower is closer)</span>
                                 {tier_badge}
                             </span>
                         </div>
