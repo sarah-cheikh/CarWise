@@ -1,0 +1,176 @@
+{
+  "run_id": "module8-dev-isolation-forest-20261210T110152Z",
+  "status": "completed",
+  "started_at_utc": "2026-12-10T11:01:52.446226+00:00",
+  "scope": "development-only M8 proof of concept; no production integration",
+  "seed": 20261210,
+  "fold_roles": {
+    "candidate_test": [
+      0
+    ],
+    "training": [
+      1,
+      2
+    ],
+    "m3_calibration": [
+      3
+    ],
+    "m3_reference": [
+      4
+    ]
+  },
+  "contamination_levels": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "model_configurations": {
+    "specification_only": [
+      "vehicle_age",
+      "mileage_km",
+      "power_hp",
+      "make_clean",
+      "model_clean",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "price_aware": [
+      "vehicle_age",
+      "mileage_km",
+      "power_hp",
+      "make_clean",
+      "model_clean",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country",
+      "log_advertised_price"
+    ]
+  },
+  "score_semantics": "negative Isolation Forest score_samples; larger values indicate more unusual observations; not probabilities",
+  "currency_provenance": "not independently verified; no currency conversion or cross-market price claim",
+  "environment": {
+    "python": "3.15.2 (main, Nov 11 2026, 00:22:41) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1"
+  },
+  "finished_at_utc": "2026-12-10T11:03:24.402049+00:00",
+  "runtime_seconds": 91.956,
+  "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+  "manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+  "split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+  "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+  "population_rows": {
+    "candidate_test": 238336,
+    "training": 476671,
+    "m3_calibration": 238336,
+    "m3_reference": 238336
+  },
+  "population_groups": {
+    "candidate_test": 195091,
+    "training": 390185,
+    "m3_calibration": 195094,
+    "m3_reference": 195093
+  },
+  "feature_count": {
+    "specification_only": 889,
+    "price_aware": 890
+  },
+  "m3_reference_groups": 195093,
+  "m3_reference_source_rows": 238336,
+  "m3_calibration_policy": {
+    "status": "calibrated",
+    "calibration_queries": 300,
+    "same_country_reference_cases": 137,
+    "usable_distance_cases": 137,
+    "usable_coverage_cases": 137,
+    "minimum_similarity_distance": 0.12071742676198483,
+    "minimum_feature_coverage": 1.0,
+    "calibration_scope": "calibration queries matched only against reference listings with the same known seller_country; no mixed-country calibration",
+    "derivation": "distance cap = 90th percentile of per-query median verified-neighbor distance; coverage floor = 10th percentile of per-query minimum verified-neighbor feature coverage; calibration fold only"
+  },
+  "investigated_candidate_count": 100,
+  "investigated_outcomes": {
+    "insufficient_evidence": 69,
+    "evidence_sufficient_currency_provenance_unresolved": 25,
+    "insufficient_evidence_similarity_or_coverage": 6
+  },
+  "source_sha256": {
+    "src/evaluation/module8_dev_isolation_forest.py": "150116e337a9468f811c6ff4d71948587fa6f48b5bd57c425591991a2a10cf24",
+    "src/evaluation/module3_dev_retrieval_diagnostics.py": "ef3307a2c063f23e9047b6ddc83ae570bf5719a33e1b11cbc99838024a3c8ff9",
+    "src/similarity/finder.py": "a58a25084414af9ba21fce5efed8777f2157a5fc8dad8876199507970240f1d5"
+  },
+  "fold_population_counts": [
+    {
+      "fold": 0,
+      "role": "candidate_test",
+      "validation_rows": 238336,
+      "validation_groups": 195091
+    },
+    {
+      "fold": 1,
+      "role": "training",
+      "validation_rows": 238335,
+      "validation_groups": 195094
+    },
+    {
+      "fold": 2,
+      "role": "training",
+      "validation_rows": 238336,
+      "validation_groups": 195091
+    },
+    {
+      "fold": 3,
+      "role": "m3_calibration",
+      "validation_rows": 238336,
+      "validation_groups": 195094
+    },
+    {
+      "fold": 4,
+      "role": "m3_reference",
+      "validation_rows": 238336,
+      "validation_groups": 195093
+    }
+  ],
+  "group_separation_checks": {
+    "method": "frozen grouped-fold loader validation plus runtime pairwise normalized group intersection assertion",
+    "pairwise_role_overlap": {
+      "candidate_test__training": {
+        "intersecting_groups": 0,
+        "passed": true
+      },
+      "candidate_test__m3_calibration": {
+        "intersecting_groups": 0,
+        "passed": true
+      },
+      "candidate_test__m3_reference": {
+        "intersecting_groups": 0,
+        "passed": true
+      },
+      "training__m3_calibration": {
+        "intersecting_groups": 0,
+        "passed": true
+      },
+      "training__m3_reference": {
+        "intersecting_groups": 0,
+        "passed": true
+      },
+      "m3_calibration__m3_reference": {
+        "intersecting_groups": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "m3_candidate_integrity_checks": {
+    "investigated_candidates": 100,
+    "candidate_group_overlaps": 0,
+    "duplicate_groups_in_returned_neighbors": 0
+  }
+}

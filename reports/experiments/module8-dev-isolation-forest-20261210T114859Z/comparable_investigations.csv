@@ -1,0 +1,101 @@
+candidate_id,normalized_listing_group_id,make,model,seller_country,candidate_price_recorded,market_composition,valid_comparable_count,outcome,median,p25,p75,iqr,percentage_deviation_from_median,median_distance,minimum_feature_coverage,group_overlap,duplicate_group_count,country_restricted
+mc_218dab87bc8e,4833,hyundai,i30,ES,18990.0,"{""ES"": 12}",12,evidence_sufficient_currency_provenance_unresolved,17450.0,16457.5,19550.0,3092.5,8.825214899713467,0.05629973355680704,1.0,False,0,True
+mc_f2eebb7e7b36,35450,citroen,berlingo,FR,4500.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_e03c5a0395d8,36428,bmw,i4,DE,58390.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_e32f9b961df8,43911,peugeot,308,FR,12090.0,"{""FR"": 2}",2,insufficient_evidence,,,,,,0.06675070903729648,1.0,False,0,True
+mc_16f7d2263fd6,45482,nissan,juke,IT,4700.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_6da8c0fdcc87,47148,mercedes-benz,amg gt r,AT,179900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+wh_1056360148,55680,hyundai,i30,AT,28000.0,"{""AT"": 1}",1,insufficient_evidence,,,,,,0.1706128776073456,1.0,False,0,True
+wh_1765428790,61834,volkswagen,tiguan,AT,19900.0,"{""AT"": 7}",7,evidence_sufficient_currency_provenance_unresolved,19500.0,18440.0,20850.0,2410.0,2.051282051282051,0.06812080219388009,1.0,False,0,True
+wh_786579468,63218,ford,focus,AT,9900.0,"{""AT"": 13}",13,evidence_sufficient_currency_provenance_unresolved,13800.0,11990.0,16400.0,4410.0,-28.26086956521739,0.11723803281784058,1.0,False,0,True
+wh_1289083871,69950,mini,mini,AT,17490.0,,0,insufficient_evidence,,,,,,,,False,0,True
+wh_1465762101,81266,ford,focus,AT,23990.0,"{""AT"": 14}",14,insufficient_evidence_similarity_or_coverage,,,,,,0.13812948018312454,1.0,False,0,True
+mc_75f5cf0ce902,121080,porsche,911,FR,131900.0,"{""FR"": 2}",2,insufficient_evidence,,,,,,0.10422932961955667,1.0,False,0,True
+wh_1827830725,128655,fiat,500,AT,24598.0,"{""AT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,19090.0,14475.0,19990.0,5515.0,28.852802514405447,0.030423675174824895,1.0,False,0,True
+mp_m2449265285,130761,toyota,yaris,NL,23445.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_a8cd58f3912c,151311,ferrari,portofino,IT,209000.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_ab1c3736acd5,176255,fiat,500,IT,12500.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,12500.0,11967.5,12912.5,945.0,0.0,0.035375486873090264,1.0,False,0,True
+mc_19bc39f442b3,184246,toyota,yaris,DE,11900.0,"{""DE"": 5}",5,insufficient_evidence_similarity_or_coverage,,,,,,0.16297645568847657,1.0,False,0,True
+mc_1033642491cb,194995,fiat,500,DE,10880.0,"{""DE"": 16}",16,evidence_sufficient_currency_provenance_unresolved,13730.0,11139.25,15587.5,4448.25,-20.757465404224327,0.07877594381570815,1.0,False,0,True
+mc_d7811c00a4a2,216655,fiat,ducato,IT,19900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_49466e057aa2,227223,volvo,xc40,DE,40889.0,"{""DE"": 7}",7,evidence_sufficient_currency_provenance_unresolved,26900.0,25470.0,28470.0,3000.0,52.00371747211896,0.1006855309009552,1.0,False,0,True
+mc_cb0cfc3d0e8a,231534,fiat,500,ES,11490.0,"{""ES"": 20}",20,evidence_sufficient_currency_provenance_unresolved,10695.0,10297.5,11990.0,1692.5,7.433380084151473,0.03925357926636934,1.0,False,0,True
+mc_ca26c001fe24,243917,nissan,juke,FR,8400.0,"{""FR"": 2}",2,insufficient_evidence,,,,,,0.11032601040787995,1.0,False,0,True
+mc_131979a31d06,258983,ford,focus,DE,6000.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,8944.5,6740.0,10085.0,3345.0,-32.919671306389404,0.11383398324251176,1.0,False,0,True
+mc_3c167a8179a8,277873,toyota,yaris,NL,26445.0,"{""NL"": 3}",3,insufficient_evidence,,,,,,0.04127928405068815,1.0,False,0,True
+mc_dbc5668502bf,278651,skoda,fabia,FR,24595.0,"{""FR"": 4}",4,insufficient_evidence,,,,,,0.05730828437954187,1.0,False,0,True
+mc_7ed3412056f6,282444,bmw,m4,FR,159890.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_a3e8bc67ae48,285086,volkswagen,t-roc,BE,16950.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_89fcaecae76d,307278,fiat,500,BE,8500.0,"{""BE"": 4}",4,insufficient_evidence,,,,,,0.04390586353838444,1.0,False,0,True
+mc_b82608754df0,311093,hyundai,i30,BE,9990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_9173d7222d51,314165,hyundai,i30,BE,11000.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_d209f21e6dff,324363,mercedes-benz,vito,FR,36000.0,"{""FR"": 1}",1,insufficient_evidence,,,,,,0.15225954218767584,1.0,False,0,True
+mc_03f708be80f4,412829,ford,focus,DE,16989.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,12495.0,11472.5,14097.5,2625.0,35.96638655462185,0.018283942341804506,1.0,False,0,True
+mc_7ef26f7c66ae,467547,ford,focus,IT,16500.0,"{""IT"": 10}",10,evidence_sufficient_currency_provenance_unresolved,15745.0,13962.5,18525.0,4562.5,4.795173070816132,0.039289116859436035,1.0,False,0,True
+mc_e928577737ed,492919,citroen,c3,BE,5500.0,"{""BE"": 12}",12,insufficient_evidence_similarity_or_coverage,,,,,,0.15154905691742898,1.0,False,0,True
+mc_32013962b0a4,506628,volkswagen,t-roc,DE,11750.0,"{""DE"": 1}",1,insufficient_evidence,,,,,,0.08635475039482117,1.0,False,0,True
+mc_f36ded5c4fe9,525616,volkswagen,tiguan,ES,30990.0,"{""ES"": 4}",4,insufficient_evidence,,,,,,0.01779878658708185,1.0,False,0,True
+mc_728141be6472,542231,ford,nugget,BE,49000.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2450939243,542298,hyundai,i30,NL,13400.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_dcf68f78f125,578870,toyota,yaris,DE,19980.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,20694.5,17575.0,22984.25,5409.25,-3.452608180917635,0.059017253830097614,1.0,False,0,True
+mc_fd24fb4fdc55,596121,porsche,992,DE,293930.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_14077e8e4ea8,601275,volkswagen,taigo,IT,21500.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_aeb588dc414e,615360,fiat,500,IT,8900.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,11250.0,10375.0,11825.0,1450.0,-20.88888888888889,0.027725009620189665,1.0,False,0,True
+mc_83287a53a39b,616292,fiat,500,IT,14890.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,14175.0,12999.75,15575.0,2575.25,5.044091710758377,0.03436340801417828,1.0,False,0,True
+mc_262e8ba69a4d,625008,andere,andere,IT,109999.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_991e33bbbc12,672066,ford,transit,DE,52990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_211b71000133,681335,fiat,doblo,BE,6000.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_aa9596850479,682020,mini,aceman e,DE,32700.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_a6115bd9a32a,684955,ford,transit,IT,9999.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_7f8b7713b7bd,693538,volkswagen,t-roc,DE,16900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_d66d4d0edd62,700063,fiat,500,DE,11089.0,"{""DE"": 16}",16,evidence_sufficient_currency_provenance_unresolved,13730.0,11139.25,15587.5,4448.25,-19.23525127458121,0.05928359911777079,1.0,False,0,True
+mc_65dbc6844afc,705718,porsche,panamera,FR,74900.0,"{""FR"": 1}",1,insufficient_evidence,,,,,,0.14110506288707256,1.0,False,0,True
+mc_b178c1263cbc,706725,ford,focus,IT,6490.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,8490.0,7725.0,10500.0,2775.0,-23.557126030624264,0.07585809007287025,1.0,False,0,True
+mc_8f03c0b0323d,734339,ferrari,488,IT,215000.0,"{""IT"": 2}",2,insufficient_evidence,,,,,,0.026450741291046142,1.0,False,0,True
+mc_15d6f243b2df,754405,peugeot,208,IT,7590.0,"{""IT"": 11}",11,evidence_sufficient_currency_provenance_unresolved,7500.0,5999.0,7995.0,1996.0,1.2,0.06938650608062744,1.0,False,0,True
+mc_65c210301c8b,761776,volkswagen,tiguan,BE,24700.0,"{""BE"": 1}",1,insufficient_evidence,,,,,,0.15181543827056884,1.0,False,0,True
+mc_c3cb400162ba,822220,nissan,gt-r,DE,168000.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_e09bbcc04223,850109,volkswagen,polo cross,IT,11900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_9691ddef7071,878270,volkswagen,tiguan,IT,23500.0,"{""IT"": 11}",11,evidence_sufficient_currency_provenance_unresolved,28900.0,22500.0,29445.0,6945.0,-18.685121107266436,0.10095826387405396,1.0,False,0,True
+mc_13b5bd5cb84d,898747,ford,focus,IT,13500.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,12974.5,11875.0,14592.5,2717.5,4.05025241820494,0.08394081965088844,1.0,False,0,True
+mp_m2451793080,927112,fiat,overige modellen,NL,9945.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2452638289,1028843,volvo,xc40,NL,25345.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_c14831a42c02,1070553,hyundai,tucson,FR,14499.0,"{""FR"": 7}",7,insufficient_evidence_similarity_or_coverage,,,,,,0.1598411401733756,1.0,False,0,True
+mp_m2451972855,1076060,fiat,500,NL,23840.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2445792405,1088791,nissan,gt-r,NL,149995.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_c2fdd2ae2638,1121738,renault,captur,IT,19250.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_293f909ca38c,1149918,fiat,500,ES,9990.0,"{""ES"": 20}",20,evidence_sufficient_currency_provenance_unresolved,9990.0,9440.0,10490.0,1050.0,0.0,0.02944069355726242,1.0,False,0,True
+mc_9b67e544389b,1153146,ford,focus,NL,15440.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_3847e10fe7fa,1213160,ford,focus,DE,6800.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,6935.0,5525.0,8210.0,2685.0,-1.9466474405191059,0.03203461365774274,1.0,False,0,True
+mp_m2453318729,1223409,toyota,verso-s,NL,9940.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_8877a9e64286,1248181,volkswagen,tiguan,FR,30950.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_1f88dbb82c15,1249506,volvo,xc60,IT,25800.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_b61f58d58fc1,1277151,fiat,500,IT,11300.0,"{""IT"": 20}",20,evidence_sufficient_currency_provenance_unresolved,11650.0,10775.0,12175.0,1400.0,-3.004291845493562,0.013659394532442092,1.0,False,0,True
+mp_m2446560655,1279305,ford,focus,NL,11445.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_c14cf1c7d436,1290538,nissan,juke,FR,18999.0,"{""FR"": 1}",1,insufficient_evidence,,,,,,0.0721448004245758,1.0,False,0,True
+mp_m2446874653,1290547,bmw,7-serie,NL,119900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_b5cceaaba277,1304676,volkswagen,passat variant,AT,10500.0,"{""AT"": 6}",6,insufficient_evidence_similarity_or_coverage,,,,,,0.24734476804733277,1.0,False,0,True
+mc_5ece29c21d5b,1341663,toyota,yaris,DE,26880.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,20694.5,17575.0,22984.25,5409.25,29.889584189035734,0.04176703244447708,1.0,False,0,True
+mc_b6ee4f45a2a6,1363291,mini,john cooper works clubman,BE,30990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_783ffcffa90d,1433563,land rover,range rover sport,FI,131700.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_aae2e4db5060,1449672,porsche,992,DE,215900.0,"{""DE"": 12}",12,evidence_sufficient_currency_provenance_unresolved,246910.0,202998.0,285139.25,82141.25,-12.55923210886558,0.08303877785801887,1.0,False,0,True
+mc_11e3d02520ec,1481231,porsche,cayenne,DE,119900.0,"{""DE"": 7}",7,insufficient_evidence_similarity_or_coverage,,,,,,0.14227719269692898,1.0,False,0,True
+ch_5044547,1505617,land rover,range rover sport,CH,136395.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2450661084,1510803,mini,mini electric,NL,17990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2451625349,1511857,ford,focus,NL,15900.0,,0,insufficient_evidence,,,,,,,,False,0,True
+ch_5028031,1516279,porsche,cayenne,CH,73395.0,,0,insufficient_evidence,,,,,,,,False,0,True
+ch_4962963,1530339,nissan,nv200,CH,13545.0,,0,insufficient_evidence,,,,,,,,False,0,True
+ch_4940425,1532976,volvo,xc60,CH,57477.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_be66b1881229,1577002,ford,focus,DE,15990.0,"{""DE"": 20}",20,evidence_sufficient_currency_provenance_unresolved,12550.0,11712.5,14097.5,2385.0,27.410358565737052,0.03442532531917095,1.0,False,0,True
+ch_5147497,1584360,mercedes-benz,sl 63 amg,CH,260925.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_1ea4d84df1b4,1609974,ford,,DE,12999.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_b52c0cde6f9a,1611119,nissan,,ES,23800.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_abcc1a35f47a,1611306,ford,,DE,41827.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_0f73cff69e0e,1616243,ford,,DE,33850.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_c40a34a8eaad,1618635,fiat,,AT,24990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_b241e73eb1e0,1622046,peugeot,,FR,13490.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_8b05c3f12dd8,1622184,toyota,,ES,35990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_0e6794edf952,1622207,volkswagen,,ES,33490.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_90dc1e126059,1623342,bmw,,BE,43990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mc_2a87a0954baf,1624945,citroen,,ES,16990.0,,0,insufficient_evidence,,,,,,,,False,0,True
+mp_m2443277986,1632950,volvo,,NL,159900.0,,0,insufficient_evidence,,,,,,,,False,0,True

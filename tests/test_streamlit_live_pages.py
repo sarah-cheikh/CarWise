@@ -6,6 +6,7 @@ from io import BytesIO
 from types import SimpleNamespace
 
 import pandas as pd
+import pytest
 
 from app.pages import (
     analysis_history,
@@ -108,6 +109,38 @@ def test_all_live_analysis_pages_render_without_mock_data(monkeypatch):
         assert not any("Demo Data" in str(args) for _, args, _ in fake.messages)
 
 
+def test_listing_unusualness_section_renders_score_only_with_disclaimer(monkeypatch):
+    record = live_record()
+    record["optional_module_status"] = {"M8": "completed"}
+    record["backend_result"]["m8_unusualness_result"] = {"score": 0.3296}
+    fake = attach(monkeypatch, analysis_overview, record)
+
+    analysis_overview._render_listing_unusualness(record)
+
+    rendered = str(fake.messages)
+    assert "Listing Unusualness (Experimental)" in rendered
+    assert any(name == "metric" and args[0] == "Unusualness score" and args[1] == "0.330" for name, args, _ in fake.messages)
+    assert "Higher scores indicate greater unusualness relative to the reference training population." in rendered
+    assert "not a probability" in rendered
+    assert "threshold" not in rendered.casefold()
+    assert "flag" not in rendered.casefold()
+
+
+@pytest.mark.parametrize("status,expected_message", [
+    ("unavailable", "currently unavailable"),
+    ("error", "could not be produced"),
+])
+def test_listing_unusualness_section_renders_neutral_unavailable_and_error_states(monkeypatch, status, expected_message):
+    record = live_record()
+    record["optional_module_status"] = {"M8": status}
+    fake = attach(monkeypatch, analysis_overview, record)
+
+    analysis_overview._render_listing_unusualness(record)
+
+    assert any(name == "info" and expected_message in str(args) for name, args, _ in fake.messages)
+    assert any("Other vehicle evaluation results remain available" in str(args) for name, args, _ in fake.messages)
+
+
 def test_similar_vehicle_page_explains_withheld_cross_list_price_evidence(monkeypatch):
     fake = attach(monkeypatch, similar_vehicles)
 
@@ -154,6 +187,20 @@ def test_negotiation_page_close_keeps_session_read_only(monkeypatch):
     manager = fake.session_state["cw_negotiation_manager"]
     session_id = fake.session_state["cw_negotiation_session_ids"]["live_test"]
     assert manager.get_session(session_id)["status"] == "closed"
+
+
+def test_negotiation_page_supplies_original_ask_from_live_record(monkeypatch):
+    record = live_record()
+    # Actual live backend records keep the ask beside backend_result.
+    record["backend_result"].pop("seller_asking_price_eur")
+    fake = attach(monkeypatch, negotiation, record)
+
+    negotiation.render()
+
+    assert not any(name == "error" for name, _, _ in fake.messages)
+    manager = fake.session_state["cw_negotiation_manager"]
+    session_id = fake.session_state["cw_negotiation_session_ids"]["live_test"]
+    assert manager.get_session(session_id)["original_seller_asking_price_eur"] == 50_000
 
 
 def test_negotiation_page_confirmed_reset_does_not_recreate_session(monkeypatch):

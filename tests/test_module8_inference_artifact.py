@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
+import sys
 
 import joblib
 import numpy as np
 import pandas as pd
 import pytest
+import sklearn
 
 from src.evaluation.module1_stage2b_runner import load_frozen_development
 from src.evaluation.module8_dev_isolation_forest import EXPERIMENT_COLUMNS, ROLE_FOLDS
@@ -17,7 +20,31 @@ from src.evaluation.module8_inference_artifact import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_PATH = ROOT / "models" / "module8_configuration_a_v1.joblib"
+ARTIFACT_CHOICES = (
+    (
+        ROOT / "models" / "module8_configuration_a_v1_carwise_sklearn_1_9_1.joblib",
+        ROOT / "reports" / "experiments" / "module8-inference-artifact-carwise-sklearn-1.9.1-20261210" / "artifact_metadata.json",
+    ),
+    (
+        ROOT / "models" / "module8_configuration_a_v1.joblib",
+        ROOT / "reports" / "experiments" / "module8-inference-artifact-20261210T141340Z" / "artifact_metadata.json",
+    ),
+)
+
+
+def _runtime_artifact_path() -> Path:
+    python_version = sys.version.split()[0]
+    for artifact_path, metadata_path in ARTIFACT_CHOICES:
+        if not artifact_path.exists() or not metadata_path.exists():
+            continue
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        versions = metadata.get("dependency_versions", {})
+        if versions.get("scikit_learn") == sklearn.__version__ and str(versions.get("python", "")).startswith(python_version):
+            return artifact_path
+    return ARTIFACT_CHOICES[0][0]
+
+
+ARTIFACT_PATH = _runtime_artifact_path()
 EXPERIMENT_DIR = ROOT / "reports" / "experiments" / "module8-dev-isolation-forest-20261210T114859Z"
 
 

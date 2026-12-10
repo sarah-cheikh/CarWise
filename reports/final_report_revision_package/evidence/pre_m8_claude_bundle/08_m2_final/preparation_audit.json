@@ -1,0 +1,178 @@
+{
+  "counts": {
+    "final_transactions": 975463,
+    "source_development_rows": 1191679,
+    "rows_collapsed_by_dedup": 216216
+  },
+  "numeric_validation": {
+    "invalid_negative_or_nonfinite_age": 0,
+    "invalid_mileage": 0,
+    "invalid_power_hp": 0,
+    "invalid_price_eur": 0,
+    "top_makes_global": [
+      "volkswagen",
+      "mercedes-benz",
+      "bmw",
+      "ford",
+      "audi",
+      "opel",
+      "peugeot",
+      "renault",
+      "skoda",
+      "fiat",
+      "hyundai",
+      "kia",
+      "toyota",
+      "citroen",
+      "seat"
+    ],
+    "retained_countries": [
+      "DE",
+      "NL",
+      "IT",
+      "AT",
+      "BE",
+      "CH",
+      "ES",
+      "FR",
+      "DK"
+    ]
+  },
+  "missingness_per_global_attribute": {
+    "make_item": {
+      "count": 1325,
+      "pct": 0.136
+    },
+    "price_band": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age_band": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "mileage_band": {
+      "count": 2345,
+      "pct": 0.24
+    },
+    "power_band": {
+      "count": 66868,
+      "pct": 6.855
+    },
+    "fuel_std": {
+      "count": 17511,
+      "pct": 1.795
+    },
+    "transmission_std": {
+      "count": 4292,
+      "pct": 0.44
+    },
+    "body_type_std": {
+      "count": 298044,
+      "pct": 30.554
+    },
+    "seller_country": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "model_clean": {
+      "count": 18909,
+      "pct": 1.938
+    }
+  },
+  "within_brand_eligible_brands": {
+    "volkswagen": 127896,
+    "mercedes-benz": 112494,
+    "bmw": 78015,
+    "ford": 71227,
+    "audi": 59112,
+    "opel": 53350,
+    "peugeot": 45645,
+    "renault": 42575,
+    "skoda": 39156,
+    "fiat": 33136
+  },
+  "bin_definitions": {
+    "vehicle_age": {
+      "bins": [
+        -0.001,
+        1.0,
+        3.0,
+        5.0,
+        7.0,
+        Infinity
+      ],
+      "labels": [
+        "0-1",
+        "2-3",
+        "4-5",
+        "6-7",
+        "8+"
+      ],
+      "right": true
+    },
+    "mileage_km": {
+      "bins": [
+        -0.001,
+        100.0,
+        10000.0,
+        30000.0,
+        60000.0,
+        100000.0,
+        150000.0,
+        Infinity
+      ],
+      "labels": [
+        "0-100",
+        "101-10k",
+        "10k-30k",
+        "30k-60k",
+        "60k-100k",
+        "100k-150k",
+        ">150k"
+      ],
+      "right": true
+    },
+    "power_hp": {
+      "bins": [
+        0.0,
+        100.0,
+        125.0,
+        150.0,
+        200.0,
+        300.0,
+        Infinity
+      ],
+      "labels": [
+        "<=100",
+        "101-125",
+        "126-150",
+        "151-200",
+        "201-300",
+        ">300"
+      ],
+      "right": true
+    },
+    "price_eur": {
+      "bins": [
+        0.0,
+        10000.0,
+        20000.0,
+        35000.0,
+        60000.0,
+        100000.0,
+        Infinity
+      ],
+      "labels": [
+        "<10k",
+        "10k-20k",
+        "20k-35k",
+        "35k-60k",
+        "60k-100k",
+        ">=100k"
+      ],
+      "right": false
+    }
+  },
+  "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f"
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "module1-stage2b-dev-groupcv-seed42-groupaware-20261208T135643Z",
+  "module": "Module 1 Stage 2B development benchmark",
+  "experiment_date": "2026-12-08",
+  "run_metadata": {
+    "captured_at_utc": "2026-12-08T13:57:38+00:00",
+    "git_commit": "34b0ff07738f054943833cac13f4552447b8e796",
+    "git_dirty": true,
+    "python_version": "3.11.18",
+    "operating_system": "Windows",
+    "package_versions": {
+      "joblib": "1.6.0",
+      "mlxtend": "0.25.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "pyarrow": "26.0.1",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1"
+    },
+    "source_file_sha256": {
+      "src/evaluation/module1_stage2b_runner.py": "3960c84e9e30022f5ed75108de5320d817284379fb7c7bb1f61888cbc4c65ee1",
+      "src/evaluation/experiment_manifest.py": "6c026f2f44cb88fb3d3f99c899313297ffb87095c9f66a575ee20320cae24ff8",
+      "src/evaluation/metrics.py": "5b1c748cb96bba58243b4059060686d19a3268c9308fc52a2a47eb5b65c20d13",
+      "src/evaluation/splits.py": "da63036953db93761e5beaf55e3a237518ec6f0e3365dd93a206b76b141d0670",
+      "src/features/build_features.py": "5460d0ea4a30fe543d65ce1a706a0c31ff8713de555a2cff1a55ca40059252ae",
+      "src/models/baselines.py": "c768754cdab7b722e8912dc85564bfbddfc5c94ef3e679306244f830f2d52b11",
+      "src/models/group_aware_target_encoder.py": "e7f7be988d743e9cf04430a0af76c978d8bcd88813a3becf22923a0c051211e6",
+      "src/data/clean_and_normalize.py": "331bd1783e236998724f0b02025c40fb40d9e7058d0391aa8b14460eb4c055ce",
+      "src/data/schema.py": "d7f64305396f9dc0a28be444fa04d457a16f72b3a735a23e1027fc93d36678c7"
+    },
+    "experiment_provenance": {
+      "candidate_configurations": {
+        "production_rowwise_target_encoder": {
+          "feature_builder": {
+            "include_source_site": false,
+            "include_drive_type": false,
+            "imputation": "native",
+            "min_model_freq": 50
+          },
+          "high_cardinality_encoder": {
+            "class": "sklearn.preprocessing.TargetEncoder",
+            "features": [
+              "make_clean",
+              "model_clean"
+            ],
+            "target_type": "continuous",
+            "smooth": "auto",
+            "cv": 5,
+            "random_state": 42,
+            "shuffle": "scikit-learn default for recorded package version"
+          },
+          "low_cardinality_encoder": {
+            "class": "sklearn.preprocessing.OrdinalEncoder",
+            "handle_unknown": "use_encoded_value",
+            "unknown_value": -1,
+            "encoded_missing_value": -2
+          },
+          "estimator": {
+            "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+            "random_state": 42,
+            "max_iter": 300,
+            "max_leaf_nodes": 127,
+            "min_samples_leaf": 30,
+            "learning_rate": 0.08,
+            "categorical_features": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "group_aware_target_encoder": {
+          "feature_builder": {
+            "include_source_site": false,
+            "include_drive_type": false,
+            "imputation": "native",
+            "min_model_freq": 50
+          },
+          "high_cardinality_encoder": {
+            "class": "src.models.group_aware_target_encoder.GroupAwareTargetEncoder",
+            "features": [
+              "make_clean",
+              "model_clean"
+            ],
+            "target_type": "continuous",
+            "smooth": "auto",
+            "inner_group_folds": 5,
+            "random_state": 42,
+            "inner_grouping_column": "normalized_listing_group_id",
+            "mapping_fit": "outer-training rows only"
+          },
+          "low_cardinality_encoder": {
+            "class": "sklearn.preprocessing.OrdinalEncoder",
+            "handle_unknown": "use_encoded_value",
+            "unknown_value": -1,
+            "encoded_missing_value": -2
+          },
+          "estimator": {
+            "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+            "random_state": 42,
+            "max_iter": 300,
+            "max_leaf_nodes": 127,
+            "min_samples_leaf": 30,
+            "learning_rate": 0.08,
+            "categorical_features": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        }
+      },
+      "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+      "frozen_manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+      "frozen_split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+      "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df"
+    }
+  },
+  "experiment_config": {
+    "dataset_references": [
+      {
+        "path": "data/processed/d2_cleaned.parquet",
+        "sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+        "size_bytes": 129523485
+      }
+    ],
+    "feature_schema": [
+      "vehicle_age",
+      "mileage_km",
+      "power_hp",
+      "make_clean",
+      "model_clean",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "target_definition": "log(price_eur); advertised asking price, EUR assumption unverified",
+    "split_configuration": {
+      "frozen_experiment_id": "module1-dev-groupcv-seed42-v2",
+      "frozen_manifest_path": "reports/experiments/module1-dev-groupcv-seed42-v2/manifest.json",
+      "frozen_manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+      "frozen_split_path": "reports/experiments/module1-dev-groupcv-seed42-v2/split_manifest.json",
+      "frozen_split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+      "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+      "development_cv_folds": 5,
+      "development_cv_seed": 42,
+      "selection_role": "development_only",
+      "final_test_created": false
+    },
+    "group_definition": "normalized_listing_group_id exact tuple proxy; not physical-vehicle identity",
+    "random_seeds": {
+      "outer_fold_assignment": 42,
+      "estimator": 42,
+      "group_encoder": 42
+    },
+    "estimator": {
+      "candidates": [
+        "group_aware_target_encoder"
+      ],
+      "production_parameters": {
+        "random_state": 42,
+        "max_iter": 300,
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 30,
+        "learning_rate": 0.08
+      },
+      "candidate_configurations": {
+        "production_rowwise_target_encoder": {
+          "feature_builder": {
+            "include_source_site": false,
+            "include_drive_type": false,
+            "imputation": "native",
+            "min_model_freq": 50
+          },
+          "high_cardinality_encoder": {
+            "class": "sklearn.preprocessing.TargetEncoder",
+            "features": [
+              "make_clean",
+              "model_clean"
+            ],
+            "target_type": "continuous",
+            "smooth": "auto",
+            "cv": 5,
+            "random_state": 42,
+            "shuffle": "scikit-learn default for recorded package version"
+          },
+          "low_cardinality_encoder": {
+            "class": "sklearn.preprocessing.OrdinalEncoder",
+            "handle_unknown": "use_encoded_value",
+            "unknown_value": -1,
+            "encoded_missing_value": -2
+          },
+          "estimator": {
+            "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+            "random_state": 42,
+            "max_iter": 300,
+            "max_leaf_nodes": 127,
+            "min_samples_leaf": 30,
+            "learning_rate": 0.08,
+            "categorical_features": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "group_aware_target_encoder": {
+          "feature_builder": {
+            "include_source_site": false,
+            "include_drive_type": false,
+            "imputation": "native",
+            "min_model_freq": 50
+          },
+          "high_cardinality_encoder": {
+            "class": "src.models.group_aware_target_encoder.GroupAwareTargetEncoder",
+            "features": [
+              "make_clean",
+              "model_clean"
+            ],
+            "target_type": "continuous",
+            "smooth": "auto",
+            "inner_group_folds": 5,
+            "random_state": 42,
+            "inner_grouping_column": "normalized_listing_group_id",
+            "mapping_fit": "outer-training rows only"
+          },
+          "low_cardinality_encoder": {
+            "class": "sklearn.preprocessing.OrdinalEncoder",
+            "handle_unknown": "use_encoded_value",
+            "unknown_value": -1,
+            "encoded_missing_value": -2
+          },
+          "estimator": {
+            "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+            "random_state": 42,
+            "max_iter": 300,
+            "max_leaf_nodes": 127,
+            "min_samples_leaf": 30,
+            "learning_rate": 0.08,
+            "categorical_features": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        }
+      },
+      "outputs": [
+        "predictions.parquet",
+        "metrics.json"
+      ]
+    },
+    "training_data_references": [
+      "reports/experiments/module1-dev-groupcv-seed42-v2/split_manifest.json"
+    ],
+    "calibration_data_references": [],
+    "evaluation_report_references": [
+      "metrics.json",
+      "predictions.parquet"
+    ],
+    "artifact_paths": [],
+    "known_limitations": [
+      "Development-only grouped cross-validation; no final test partition is created.",
+      "Historical calibration/test rows and seed-20261207 sensitivity-test groups are excluded.",
+      "Group IDs are exact listing tuple proxies, not physical vehicle identities.",
+      "No conformal interval coverage is evaluated because no calibration split is available in v2.",
+      "All targets are advertised listing prices and EUR provenance is not independently verified."
+    ]
+  }
+}

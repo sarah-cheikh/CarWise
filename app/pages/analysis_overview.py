@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import math
 
 import streamlit as st
 
@@ -67,6 +68,31 @@ def _meaning_lines(summary: dict) -> list[str]:
     else:
         lines.append("**Future value:** can only be partly estimated for this car (see step 4).")
     return lines
+
+
+def _render_listing_unusualness(record: dict) -> None:
+    statuses = record.get("optional_module_status")
+    statuses = statuses if isinstance(statuses, dict) else {}
+    status = statuses.get("M8", "unavailable")
+    backend_result = record.get("backend_result")
+    backend_result = backend_result if isinstance(backend_result, dict) else {}
+    result = backend_result.get("m8_unusualness_result")
+    result = result if isinstance(result, dict) else {}
+
+    with st.container(border=True):
+        render_section_header("Listing Unusualness (Experimental)")
+        score = result.get("score")
+        if status == "completed" and isinstance(score, (int, float)) and not isinstance(score, bool) and math.isfinite(float(score)):
+            st.metric("Unusualness score", f"{float(score):.3f}")
+            st.write("Higher scores indicate greater unusualness relative to the reference training population.")
+            st.caption(
+                "Experimental score only. It is not a probability and does not indicate fraud, overpricing, "
+                "incorrect vehicle details, or mechanical problems."
+            )
+        elif status == "error":
+            st.info("The experimental unusualness score could not be produced. Other vehicle evaluation results remain available.")
+        else:
+            st.info("The experimental unusualness score is currently unavailable. Other vehicle evaluation results remain available.")
 
 
 def render() -> None:
@@ -153,6 +179,8 @@ def render() -> None:
     with st.container(border=True):
         render_section_header("What this means for you", "The main points in plain words.")
         st.markdown("\n".join(f"- {line}" for line in _meaning_lines(summary)))
+
+    _render_listing_unusualness(record)
 
     # 5. Next steps
     with st.container(border=True):

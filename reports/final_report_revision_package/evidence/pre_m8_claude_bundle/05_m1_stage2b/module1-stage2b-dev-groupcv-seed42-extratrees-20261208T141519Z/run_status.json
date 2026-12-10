@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "updated_at_utc": "2026-12-08T14:46:46+00:00",
+  "error": "Interrupted at user request before any outer fold completed; no partial predictions or metrics had been saved."
+}

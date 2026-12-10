@@ -53,8 +53,13 @@ def render() -> None:
         session = None
     if session is None:
         try:
+            analysis = dict(record["backend_result"])
+            # The session manager validates the original asking price as part
+            # of the analysis snapshot; the live backend stores it alongside
+            # backend_result to keep it out of feature/model payloads.
+            analysis["seller_asking_price_eur"] = asking
             session = manager.create_session(
-                record["backend_result"],
+                analysis,
                 vehicle_features=record["vehicle_features"],
                 seller_asking_price_eur=asking,
             )

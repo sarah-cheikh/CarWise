@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "exact_command": ".venv\\Scripts\\python.exe scripts\\run_module8_dev_experiment.py --run-id module8-dev-isolation-forest-20261210T114859Z",
+  "execution_log": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-dev-isolation-forest-20261210T114859Z\\execution.log",
+  "output_directory": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-dev-isolation-forest-20261210T114859Z",
+  "recorded_at_utc": "2026-12-10T11:50:46.6633219Z",
+  "exit_code": 0
+}

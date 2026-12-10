@@ -1,0 +1,4 @@
+scope,min_support,min_confidence,max_len,runtime_seconds,n_transactions,n_unique_items,n_frequent_itemsets,n_raw_rules,n_price_rules_retained,n_nonprice_rules_retained,n_price_rules_before_filtering,n_price_rules_removed_for_price_antecedents,n_price_rules_retained_and_exported,n_nonprice_rules_retained_and_exported,n_frequent_itemsets_exported
+global_brand_excluded,0.05,0.5,4,10.284,975463,56,290,223,14,34,14,0,14,34,290
+global_brand_excluded,0.03,0.5,4,9.084,975463,56,632,535,46,75,46,0,46,75,632
+global_brand_excluded,0.02,0.5,4,9.793,975463,56,1165,1085,101,164,101,0,101,164,1165

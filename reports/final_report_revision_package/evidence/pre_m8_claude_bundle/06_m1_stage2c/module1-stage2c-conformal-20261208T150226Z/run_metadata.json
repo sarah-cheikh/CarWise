@@ -1,0 +1,56 @@
+{
+  "run_id": "module1-stage2c-conformal-20261208T150226Z",
+  "status": "completed",
+  "started_at_utc": "2026-12-08T15:02:26.223255+00:00",
+  "evaluation_scope": "exploratory_historical_test; prior model-selection use",
+  "split": {
+    "train_size": 0.7,
+    "cal_size": 0.15,
+    "test_size": 0.15,
+    "random_state": 42,
+    "group_column": "normalized_listing_group_id",
+    "feed_error_rows_removed": true
+  },
+  "method": "split conformal, absolute log-price residuals, alpha=0.10, finite-sample higher quantile",
+  "git_commit": "34b0ff07738f054943833cac13f4552447b8e796",
+  "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit_learn": "1.9.1",
+  "artifact_path": "models\\hgbr_primary.joblib",
+  "artifact_sha256": "44b206568054b11e0de8bdb2e86a5ed89809af2c802f75185f81876162e1aa9a",
+  "dataset_path": "data\\processed\\d2_cleaned.parquet",
+  "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+  "partition_rows": {
+    "train": 1402648,
+    "calibration": 300241,
+    "test": 300663
+  },
+  "partition_groups": {
+    "train": 1147668,
+    "calibration": 245930,
+    "test": 245936,
+    "group_overlap": false
+  },
+  "calibration": {
+    "n": 300241,
+    "order_statistic_k": 270218,
+    "q_hat_log": 0.22899024508031296,
+    "saved_artifact_q_hat_log": 0.22899228629081492,
+    "saved_artifact_q_hat_matches_exact_order_statistic": false,
+    "score_quantiles_log": {
+      "0.5": 0.08126763543562099,
+      "0.9": 0.22899009252624225,
+      "0.95": 0.3050426392502814,
+      "0.99": 0.5770847193316511
+    },
+    "calibration_independent_of_estimator_fit": true,
+    "historical_partition_used_for_original_candidate_comparison": true
+  },
+  "finished_at_utc": "2026-12-08T15:02:50.661497+00:00",
+  "runtime_seconds": 24.364,
+  "metrics_file": "metrics.json",
+  "predictions_file": "prediction_intervals.csv",
+  "subgroup_file": "subgroup_metrics.csv"
+}

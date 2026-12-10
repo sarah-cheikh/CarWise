@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import logging
 import math
 import os
+from pathlib import Path
 from threading import Lock
 from typing import Any
 from uuid import uuid4
@@ -22,6 +23,12 @@ from src.services.carwise_service import CarWiseService, DEFAULT_MODEL_PATH
 LOGGER = logging.getLogger(__name__)
 _MISSING_TEXT = {"", "not specified", "unknown", "n/a", "na", "none"}
 EVALUATION_SNAPSHOT_SCHEMA_VERSION = "1.0"
+M8_ARTIFACT_PATH = Path(__file__).resolve().parents[2] / "models" / "module8_configuration_a_v1_carwise_sklearn_1_9_1.joblib"
+M8_INPUT_FIELDS = (
+    "make", "model", "reg_year", "vehicle_age", "mileage_km", "power_hp",
+    "fuel", "fuel_std", "transmission", "transmission_std", "body_type",
+    "body_type_std", "seller_country",
+)
 
 
 class BackendInitializationError(RuntimeError):
@@ -50,6 +57,56 @@ def get_price_model_bundle() -> dict[str, Any]:
     if missing:
         raise BackendInitializationError(f"Saved price model is missing required components: {sorted(missing)}")
     return bundle
+
+
+@st.cache_resource(show_spinner=False)
+def get_module8_artifact() -> dict[str, Any]:
+    """Load the optional M8 artifact once per Streamlit process."""
+    from src.evaluation.module8_inference_artifact import load_artifact
+
+    return load_artifact(M8_ARTIFACT_PATH)
+
+
+def _run_optional_module8(prepared: Mapping[str, Any]) -> dict[str, Any]:
+    """Run Configuration A without price/currency and convert failures to optional states."""
+    if not M8_ARTIFACT_PATH.is_file():
+        return {"status": "unavailable", "message": "The experimental score is not available right now."}
+    try:
+        from src.evaluation.module8_inference_artifact import score_configuration_a
+
+        features = prepared.get("vehicle_features", {})
+        if not isinstance(features, Mapping):
+            raise TypeError("Vehicle features must be a mapping.")
+        approved_features = {key: features.get(key) for key in M8_INPUT_FIELDS if key in features}
+        score = score_configuration_a(get_module8_artifact(), approved_features)
+        return {"status": "completed", "score": float(score)}
+    except FileNotFoundError:
+        return {"status": "unavailable", "message": "The experimental score is not available right now."}
+    except Exception:
+        LOGGER.exception("Optional Module 8 score could not be produced")
+        return {"status": "error", "message": "The experimental score could not be produced. Other analysis results remain available."}
+
+
+def _store_optional_module8(record: MutableMapping[str, Any], result: Mapping[str, Any]) -> None:
+    """Persist M8 outside core module_status and core error aggregation."""
+    status = str(result.get("status", "error"))
+    if status not in {"completed", "unavailable", "error"}:
+        status = "error"
+    score = result.get("score")
+    valid_score = isinstance(score, (int, float)) and not isinstance(score, bool) and math.isfinite(float(score))
+    if status == "completed" and not valid_score:
+        status = "error"
+    record.setdefault("optional_module_status", {})["M8"] = status
+    backend_result = record.setdefault("backend_result", {})
+    if status == "completed":
+        backend_result["m8_unusualness_result"] = {"score": float(score)}
+        record.setdefault("optional_module_errors", {}).pop("M8", None)
+    else:
+        backend_result.pop("m8_unusualness_result", None)
+        if status == "error":
+            record.setdefault("optional_module_errors", {})["M8"] = str(result.get("message") or "The experimental score could not be produced.")
+        else:
+            record.setdefault("optional_module_errors", {}).pop("M8", None)
 
 
 class _AnalysisJobManager:
@@ -87,6 +144,8 @@ def _get_analysis_job_manager() -> _AnalysisJobManager:
 
 def _run_analysis_job(stage: str, prepared: Mapping[str, Any]) -> dict[str, Any]:
     """Run one existing analytical stage off the Streamlit script thread."""
+    if stage == "module8_unusualness":
+        return _run_optional_module8(prepared)
     features = prepared["vehicle_features"]
     if stage == "price_estimation":
         return {"regression_result": CarWiseService.estimate_price_from_bundle(features, get_price_model_bundle())}
@@ -274,6 +333,25 @@ def _evidence_state(
     return {"orchestration_status": job_status, "evidence_status": status, "reasons": reasons}
 
 
+def _optional_module8_snapshot_state(record: Mapping[str, Any], backend_result: Mapping[str, Any]) -> dict[str, Any]:
+    statuses = record.get("optional_module_status")
+    statuses = statuses if isinstance(statuses, Mapping) else {}
+    errors = record.get("optional_module_errors")
+    errors = errors if isinstance(errors, Mapping) else {}
+    status = str(statuses.get("M8", "unavailable"))
+    result = backend_result.get("m8_unusualness_result")
+    result = result if isinstance(result, Mapping) else {}
+    state: dict[str, Any] = {"status": status}
+    if status == "completed" and isinstance(result.get("score"), (int, float)) and math.isfinite(float(result["score"])):
+        state["score"] = float(result["score"])
+    elif status == "error":
+        state["message"] = str(errors.get("M8", "The experimental score could not be produced."))
+    else:
+        state["status"] = "unavailable"
+        state["message"] = "The experimental score is not available for this analysis."
+    return state
+
+
 def build_vehicle_evaluation_snapshot(record: Mapping[str, Any]) -> dict[str, Any]:
     """Build the versioned, session-scoped contract without replacing legacy fields."""
     backend_result = record.get("backend_result")
@@ -317,6 +395,8 @@ def build_vehicle_evaluation_snapshot(record: Mapping[str, Any]) -> dict[str, An
         "vehicle_features": copy.deepcopy(record.get("vehicle_features", {})),
         "seller_asking_price_eur": record.get("seller_asking_price_eur"),
         "modules": modules,
+        # Additive optional field: existing M1-M6 module keys and schema version stay stable.
+        "optional_modules": {"M8": _optional_module8_snapshot_state(record, backend_result)},
     }
 
 
@@ -368,9 +448,12 @@ def submit_live_analysis(
             "backend_result": stored_result,
             "module_status": job_statuses,
             "module_errors": {},
+            "optional_module_status": {},
+            "optional_module_errors": {},
             "source": "live_backend",
             "cw_live_submission_status": "succeeded",
         }
+        _store_optional_module8(record, _run_analysis_job("module8_unusualness", prepared))
         _refresh_vehicle_evaluation_snapshot(record)
         state["cw_live_analyses"][analysis_id] = record
         state["cw_active_live_analysis_id"] = analysis_id
@@ -414,9 +497,14 @@ def start_live_analysis_job(
             "negotiation": "not_started" if prepared["seller_asking_price_eur"] is not None else "unavailable",
         },
         "module_errors": {},
+        "optional_module_status": {"M8": "processing"},
+        "optional_module_errors": {},
         "source": "live_backend",
         "cw_live_submission_status": "running",
     }
+    # Queue M1/M2/M3 first. M8 runs independently and cannot gate their work.
+    m8_result = _run_analysis_job("module8_unusualness", prepared)
+    _store_optional_module8(state["cw_live_analyses"][job_id], m8_result)
     state["cw_live_pending_analysis"] = {
         "id": job_id,
         "created_at": created_at,

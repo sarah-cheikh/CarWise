@@ -1,0 +1,25 @@
+{
+  "n": 300663,
+  "target_coverage": 0.9,
+  "empirical_coverage": 0.9004067677100275,
+  "mean_width_eur": 14275.607242377304,
+  "median_width_eur": 10922.560931107295,
+  "mean_lower_bound_eur": 24575.90631462626,
+  "mean_upper_bound_eur": 38851.51355700356,
+  "mean_prediction_eur": 30900.01872747574,
+  "q_hat_log": 0.22899024508031296,
+  "point_metrics_conditional_median_eur": {
+    "MAE_log": 0.11031152016396134,
+    "RMSE_log": 0.1612716860513821,
+    "R2_log": 0.9408541178883292,
+    "MdAE_eur": 1828.8338076778018,
+    "MAE_eur": 3684.9333419696645,
+    "RMSE_eur": 20997.152415951477,
+    "MAPE_pct": 11.301535633781091,
+    "MdAPE_pct": 8.078639732136034,
+    "smearing_factor": 1.0,
+    "MAE_eur_smear": 3684.9333419696645,
+    "RMSE_eur_smear": 20997.152415951477,
+    "MdAE_eur_smear": 1828.8338076778018
+  }
+}

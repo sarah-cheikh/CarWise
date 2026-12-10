@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "updated_at_utc": "2026-12-08T13:46:48+00:00",
+  "error": "ValueError: Out of range float values are not JSON compliant: nan"
+}

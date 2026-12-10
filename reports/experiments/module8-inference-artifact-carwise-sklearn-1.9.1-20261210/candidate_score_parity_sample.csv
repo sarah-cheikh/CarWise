@@ -1,0 +1,33 @@
+make,model,reg_year,vehicle_age,mileage_km,power_hp,fuel,fuel_std,transmission,transmission_std,body_type,body_type_std,seller_country,expected_experiment_score
+Land Rover,Range Rover Evoque,2019,7.0,165194.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3198658125302768
+KGM / SsangYong,Rexton,2023,3.0,47875.0,203.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3154750156753841
+Mercedes-Benz,C-Klasse,2021,5.0,181119.0,194.0,HYBRID-DIESEL,hybrid,Automatic_Transmission,automatic,,,DE,0.3166960220744033
+Audi,Q5,2020,6.0,192285.0,286.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3232309393705222
+Ford,Transit,2019,7.0,49618.0,120.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.32311676577453013
+Audi,A3,2020,6.0,131646.0,184.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.31604601479428124
+BMW,1er,2022,4.0,143313.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3259688171355116
+BMW,X1,2020,6.0,155388.0,190.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.32814199010343426
+Mercedes-Benz,GLC,2020,6.0,137278.0,194.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.31562342681446365
+Mercedes-Benz,C-Klasse,2020,6.0,14219.0,258.0,BENZIN,petrol,Automatic_Transmission,automatic,,,DE,0.31106471395158297
+Volkswagen,T-Cross,2024,2.0,57705.0,95.0,BENZIN,petrol,Manual_Gearbox,manual,,,DE,0.31865418618981817
+Audi,A4,2021,5.0,99348.0,204.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3170850577730029
+Mercedes-Benz,A-Klasse,2020,6.0,46277.0,190.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.31655975549641024
+Ford,Kuga,2021,5.0,106206.0,190.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3271451492373161
+Skoda,Octavia,2022,4.0,148938.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3167844282284054
+Mercedes-Benz,C-Klasse,2021,5.0,139446.0,194.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3126032417752332
+Ford,Focus,2021,5.0,116171.0,125.0,BENZIN,petrol,Manual_Gearbox,manual,,,DE,0.33266963718553905
+Volvo,XC40,2019,7.0,182946.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3205860223358941
+Ford,Mondeo,2022,4.0,158587.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.32446722658536664
+Mercedes-Benz,E-Klasse,2020,6.0,147221.0,194.0,HYBRID-DIESEL,hybrid,Automatic_Transmission,automatic,,,DE,0.31692528809422194
+Volkswagen,Passat Variant,2020,6.0,159771.0,200.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3251997717146642
+Audi,A4,2022,4.0,144387.0,204.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.31747904873359106
+Volkswagen,Tiguan,2023,3.0,185548.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3320839485066969
+Volkswagen,Passat Variant,2020,6.0,145361.0,190.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3251997717146642
+Renault,Talisman,2019,7.0,121506.0,150.0,DIESEL,diesel,Manual_Gearbox,manual,,,DE,0.3143589052133204
+Audi,A4,2023,3.0,184006.0,163.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.31754635416162735
+Mercedes-Benz,CLA,2023,3.0,146659.0,190.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3125403390780512
+Volkswagen,Golf,2020,6.0,125870.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.3247705373623058
+Volkswagen,Taigo,2022,4.0,76517.0,110.0,BENZIN,petrol,Manual_Gearbox,manual,,,DE,0.3159368214720494
+Jaguar,XE,2022,4.0,60508.0,250.0,BENZIN,petrol,Automatic_Transmission,automatic,,,DE,0.30767306090774466
+Ford,Mondeo,2020,6.0,164906.0,150.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.32503354300241777
+Volkswagen,Golf,2023,3.0,152387.0,116.0,DIESEL,diesel,Automatic_Transmission,automatic,,,DE,0.32460856543270505

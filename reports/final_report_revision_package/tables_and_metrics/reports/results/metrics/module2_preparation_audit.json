@@ -1,0 +1,233 @@
+{
+  "counts": {
+    "original_rows": 2003635,
+    "verified_feed_errors_excluded": 83,
+    "filtered_rows_before_dedup": 2003552,
+    "final_transactions": 1639534,
+    "rows_collapsed_by_dedup": 364018,
+    "dedup_reduction_pct": 18.1686
+  },
+  "representative_selection": {
+    "group_key": "normalized_listing_group_id",
+    "completeness_columns": [
+      "power_hp",
+      "body_type_std",
+      "fuel_std",
+      "transmission_std",
+      "seller_country"
+    ],
+    "tie_breaker": "ascending unique id",
+    "excluded_from_selection": [
+      "price_eur",
+      "source_site",
+      "doors",
+      "seats",
+      "accident_free"
+    ],
+    "methodological_note": "normalized_listing_group_id identifies candidate near-duplicate groups (identical make_clean, model_clean, reg_year, mileage_km, price_eur), not confirmed identical physical vehicles; missing keys remain singletons."
+  },
+  "bin_definitions": {
+    "vehicle_age": {
+      "bins": [
+        -0.001,
+        1.0,
+        3.0,
+        5.0,
+        7.0,
+        Infinity
+      ],
+      "labels": [
+        "0-1",
+        "2-3",
+        "4-5",
+        "6-7",
+        "8+"
+      ],
+      "right": true
+    },
+    "mileage_km": {
+      "bins": [
+        -0.001,
+        100.0,
+        10000.0,
+        30000.0,
+        60000.0,
+        100000.0,
+        150000.0,
+        Infinity
+      ],
+      "labels": [
+        "0-100",
+        "101-10k",
+        "10k-30k",
+        "30k-60k",
+        "60k-100k",
+        "100k-150k",
+        ">150k"
+      ],
+      "right": true
+    },
+    "power_hp": {
+      "bins": [
+        0.0,
+        100.0,
+        125.0,
+        150.0,
+        200.0,
+        300.0,
+        Infinity
+      ],
+      "labels": [
+        "<=100",
+        "101-125",
+        "126-150",
+        "151-200",
+        "201-300",
+        ">300"
+      ],
+      "right": true
+    },
+    "price_eur": {
+      "bins": [
+        0.0,
+        10000.0,
+        20000.0,
+        35000.0,
+        60000.0,
+        100000.0,
+        Infinity
+      ],
+      "labels": [
+        "<10k",
+        "10k-20k",
+        "20k-35k",
+        "35k-60k",
+        "60k-100k",
+        ">=100k"
+      ],
+      "right": false
+    }
+  },
+  "schema": {
+    "global_item_columns": [
+      "make_item",
+      "price_band",
+      "age_band",
+      "mileage_band",
+      "power_band",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "within_brand_item_columns": [
+      "model_clean",
+      "price_band",
+      "age_band",
+      "mileage_band",
+      "power_band",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "metadata_columns": [
+      "normalized_listing_group_id",
+      "make_clean",
+      "model_clean"
+    ],
+    "missing_value_policy": "omit missing attributes; never emit Missing items"
+  },
+  "numeric_validation": {
+    "invalid_negative_or_nonfinite_age": 0,
+    "invalid_mileage": 0,
+    "invalid_power_hp": 0,
+    "invalid_price_eur": 0,
+    "top_makes_global": [
+      "volkswagen",
+      "mercedes-benz",
+      "bmw",
+      "ford",
+      "audi",
+      "opel",
+      "peugeot",
+      "renault",
+      "skoda",
+      "fiat",
+      "hyundai",
+      "toyota",
+      "kia",
+      "citroen",
+      "seat"
+    ],
+    "retained_countries": [
+      "DE",
+      "NL",
+      "IT",
+      "AT",
+      "BE",
+      "CH",
+      "ES",
+      "FR",
+      "DK",
+      "LU",
+      "CZ"
+    ]
+  },
+  "missingness_per_global_attribute": {
+    "make_item": {
+      "missing_count": 2244,
+      "missing_pct": 0.1369
+    },
+    "price_band": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "age_band": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "mileage_band": {
+      "missing_count": 3882,
+      "missing_pct": 0.2368
+    },
+    "power_band": {
+      "missing_count": 112242,
+      "missing_pct": 6.846
+    },
+    "fuel_std": {
+      "missing_count": 29276,
+      "missing_pct": 1.7856
+    },
+    "transmission_std": {
+      "missing_count": 7222,
+      "missing_pct": 0.4405
+    },
+    "body_type_std": {
+      "missing_count": 500723,
+      "missing_pct": 30.5406
+    },
+    "seller_country": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "within_brand_eligible_brands": {
+    "volkswagen": 215065,
+    "mercedes-benz": 188523,
+    "bmw": 131383,
+    "ford": 120064,
+    "audi": 99526,
+    "opel": 89778,
+    "peugeot": 76767,
+    "renault": 71280,
+    "skoda": 65751,
+    "fiat": 55739,
+    "hyundai": 44599,
+    "toyota": 43149,
+    "kia": 43033,
+    "citroen": 39534,
+    "seat": 39097,
+    "volvo": 34258
+  }
+}

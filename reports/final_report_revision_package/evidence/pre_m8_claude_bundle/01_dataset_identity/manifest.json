@@ -1,0 +1,74 @@
+{
+  "experiment_config": {
+    "artifact_paths": [],
+    "calibration_data_references": [],
+    "dataset_references": [
+      {
+        "path": "data/processed/d2_cleaned.parquet",
+        "sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+        "size_bytes": 129523485
+      }
+    ],
+    "estimator": {
+      "note": "No candidate or baseline training was performed.",
+      "status": "not_run"
+    },
+    "evaluation_report_references": [],
+    "feature_schema": [
+      "vehicle_age",
+      "mileage_km",
+      "power_hp",
+      "make_clean",
+      "model_clean",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "group_definition": "normalized_listing_group_id exact tuple proxy; price is used only to construct this group and never as an estimator feature",
+    "known_limitations": [
+      "Development-only CV: no final test partition is created.",
+      "Historical seed-42 calibration and test rows are excluded.",
+      "All filtered groups in the seed-20261207 sensitivity test partition are excluded from development rows.",
+      "The underlying normalized group is an exact make/model/year/mileage/asking-price duplicate proxy, not physical-vehicle identity.",
+      "This is the prior seed-42 training population and does not establish independent or future-market validation."
+    ],
+    "random_seeds": {
+      "development_fold_assignment": 42,
+      "historical_group_split": 42
+    },
+    "split_configuration": {
+      "development_cv_folds": 5,
+      "development_cv_seed": 42,
+      "final_test_created": false,
+      "historical_partition_replay_seed": 42,
+      "selection_role": "development_only",
+      "split_manifest": "reports/experiments/module1-dev-groupcv-seed42-v2/split_manifest.json"
+    },
+    "target_definition": "log(price_eur); advertised asking price, EUR assumption not independently verified",
+    "training_data_references": [
+      "historical_seed42_filtered_train; folds provide fit/validation row references"
+    ]
+  },
+  "experiment_date": "2026-12-08",
+  "experiment_id": "module1-dev-groupcv-seed42-v2",
+  "module": "Module 1 development evaluation infrastructure",
+  "run_metadata": {
+    "captured_at_utc": "2026-12-08T12:18:45+00:00",
+    "git_commit": "7edde346b256d0f7b0eb6b780a4ee7505ec6134b",
+    "git_dirty": true,
+    "operating_system": "Windows",
+    "package_versions": {
+      "joblib": "1.6.0",
+      "mlxtend": null,
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "26.0.1",
+      "pytest": null,
+      "scikit-learn": "1.9.1",
+      "scipy": "1.16.3"
+    },
+    "python_version": "3.11.9"
+  },
+  "schema_version": "1.0"
+}

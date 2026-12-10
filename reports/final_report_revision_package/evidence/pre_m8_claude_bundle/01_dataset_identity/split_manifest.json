@@ -1,0 +1,87 @@
+{
+  "assignment_reproduction": "regenerate from the dataset in original row order using src/evaluation/splits.py with this config; no final-test rows are included",
+  "created_at_utc": "2026-12-08T12:18:41+00:00",
+  "creates_final_test": false,
+  "dataset": {
+    "path": "data/processed/d2_cleaned.parquet",
+    "sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f"
+  },
+  "development_only": true,
+  "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+  "folds": [
+    {
+      "fit_groups": 780372,
+      "fit_rows": 953343,
+      "fold": 0,
+      "validation_groups": 195091,
+      "validation_rows": 238336
+    },
+    {
+      "fit_groups": 780369,
+      "fit_rows": 953344,
+      "fold": 1,
+      "validation_groups": 195094,
+      "validation_rows": 238335
+    },
+    {
+      "fit_groups": 780372,
+      "fit_rows": 953343,
+      "fold": 2,
+      "validation_groups": 195091,
+      "validation_rows": 238336
+    },
+    {
+      "fit_groups": 780369,
+      "fit_rows": 953343,
+      "fold": 3,
+      "validation_groups": 195094,
+      "validation_rows": 238336
+    },
+    {
+      "fit_groups": 780370,
+      "fit_rows": 953343,
+      "fold": 4,
+      "validation_groups": 195093,
+      "validation_rows": 238336
+    }
+  ],
+  "group_count": 975463,
+  "group_definition": "normalized_listing_group_id exact tuple proxy; not physical-vehicle identity",
+  "limitations": [
+    "Development-only CV: no final test partition is created.",
+    "Historical seed-42 calibration and test rows are excluded.",
+    "All filtered groups in the seed-20261207 sensitivity test partition are excluded from development rows.",
+    "The underlying normalized group is an exact make/model/year/mileage/asking-price duplicate proxy, not physical-vehicle identity.",
+    "This is the prior seed-42 training population and does not establish independent or future-market validation."
+  ],
+  "missing_group_policy": "each missing value is assigned a unique singleton group",
+  "n_splits": 5,
+  "partition_reconstruction": {
+    "development_fold_groups": 975463,
+    "development_fold_rows": 1191679,
+    "development_rows_removed_for_sensitivity_test_exclusion": 210969,
+    "excluded_partitions": [
+      "historical_calibration_seed42",
+      "historical_test_seed42",
+      "sensitivity_test_seed20261207"
+    ],
+    "historical_filtered_row_counts": {
+      "calibration": 300241,
+      "test": 300663,
+      "train": 1402648
+    },
+    "historical_group_overlap_asserted_zero": true,
+    "historical_split_seed": 42,
+    "sensitivity_filtered_test_rows": 300718,
+    "sensitivity_split_seed": 20261207,
+    "sensitivity_test_group_count": 245936,
+    "sensitivity_test_groups_removed_from_historical_train": 172205,
+    "sensitivity_test_use": "recreated only to exclude its groups; no labels/predictions/metrics enter development selection"
+  },
+  "partition_role": "development_train",
+  "random_state": 42,
+  "row_count": 1191679,
+  "schema_version": "1.0",
+  "split_id": "module1-dev-groupcv-seed42-v2",
+  "strategy": "seeded_greedy_group_k_fold_by_row_count"
+}

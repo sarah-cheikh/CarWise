@@ -1,0 +1,21 @@
+{
+  "candidate_rows_compared": 238336,
+  "max_absolute_difference": 0.0,
+  "mean_absolute_difference": 0.0,
+  "exact_match_count": 238336,
+  "spearman_rank_correlation": 0.9999999999999998,
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "passed": true,
+  "score_differences_allowed_for_runtime_compatibility": true,
+  "score_semantics": "negative Isolation Forest score_samples; larger means more unusual; not probabilities",
+  "validation_method": "full candidate fold scored after artifact serialization and reload",
+  "artifact_smoke_test_score": 0.3198658125302768,
+  "public_inference_sample_rows": 32,
+  "public_inference_sample_max_absolute_difference": 0.0,
+  "public_inference_sample_mean_absolute_difference": 0.0,
+  "public_inference_sample_allclose": true,
+  "artifact_sha256": "0e11ccdf4a18c23714c3b8aae4a61974eb3c3306a226610a26bad7a5bc46b186",
+  "artifact_path": "C:\\Users\\Sarah\\Desktop\\CarWise\\models\\module8_configuration_a_v1_carwise_sklearn_1_9_1.joblib",
+  "output_directory": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-inference-artifact-carwise-sklearn-1.9.1-20261210"
+}

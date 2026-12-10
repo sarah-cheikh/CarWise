@@ -1,0 +1,3 @@
+COMMAND: .venv\Scripts\python.exe scripts\run_module8_dev_experiment.py --run-id module8-dev-isolation-forest-20261210T114859Z
+C:\Users\Sarah\Desktop\CarWise\reports\experiments\module8-dev-isolation-forest-20261210T114859Z
+EXIT_CODE: 0

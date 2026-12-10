@@ -1,0 +1,173 @@
+{
+  "run_id": "module2-market-patterns-dev-v2-sensitivity-20261209T194000Z",
+  "status": "completed",
+  "started_at_utc": "2026-12-09T18:56:28.473858+00:00",
+  "scope": "support sensitivity on the frozen Stage 2A v2 eligible development population",
+  "method": "FP-Growth; association_rules; descriptive associations only",
+  "support_values": [
+    0.05,
+    0.03,
+    0.02
+  ],
+  "expected_provenance": {
+    "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+    "manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+    "split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+    "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+    "population_rows_before_group_representatives": 1191679,
+    "transactions_after_representatives": 975463
+  },
+  "config": {
+    "min_confidence": 0.5,
+    "max_itemset_len": 4,
+    "min_price_lift_strictly_greater_than": 1.05,
+    "nonprice_min_confidence": 0.65,
+    "nonprice_min_lift": 1.25,
+    "global_item_columns": [
+      "price_band",
+      "age_band",
+      "mileage_band",
+      "power_band",
+      "fuel_std",
+      "transmission_std",
+      "body_type_std",
+      "seller_country"
+    ],
+    "price_antecedent_rules": "removed using the final development runner filter",
+    "population_built_once_and_reused": true
+  },
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "mlxtend": "0.25.0"
+  },
+  "verified_population": {
+    "dataset_path": "data/processed/d2_cleaned.parquet",
+    "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+    "manifest_path": "reports/experiments/module1-dev-groupcv-seed42-v2/manifest.json",
+    "manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+    "split_manifest_path": "reports/experiments/module1-dev-groupcv-seed42-v2/split_manifest.json",
+    "split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+    "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+    "population_rows_before_group_representatives": 1191679,
+    "transactions_after_representatives": 975463,
+    "excluded_partitions": [
+      "historical_calibration_seed42",
+      "historical_test_seed42",
+      "sensitivity_test_seed20261207"
+    ],
+    "preprocessing_audit": {
+      "invalid_negative_or_nonfinite_age": 0,
+      "invalid_mileage": 0,
+      "invalid_power_hp": 0,
+      "invalid_price_eur": 0,
+      "top_makes_global": [
+        "volkswagen",
+        "mercedes-benz",
+        "bmw",
+        "ford",
+        "audi",
+        "opel",
+        "peugeot",
+        "renault",
+        "skoda",
+        "fiat",
+        "hyundai",
+        "kia",
+        "toyota",
+        "citroen",
+        "seat"
+      ],
+      "retained_countries": [
+        "DE",
+        "NL",
+        "IT",
+        "AT",
+        "BE",
+        "CH",
+        "ES",
+        "FR",
+        "DK"
+      ]
+    }
+  },
+  "finished_at_utc": "2026-12-09T18:58:01.840599+00:00",
+  "runtime_seconds": 93.366,
+  "results": [
+    {
+      "scope": "global_brand_excluded",
+      "min_support": 0.05,
+      "min_confidence": 0.5,
+      "max_len": 4,
+      "runtime_seconds": 10.284,
+      "n_transactions": 975463,
+      "n_unique_items": 56,
+      "n_frequent_itemsets": 290,
+      "n_raw_rules": 223,
+      "n_price_rules_retained": 14,
+      "n_nonprice_rules_retained": 34,
+      "n_price_rules_before_filtering": 14,
+      "n_price_rules_removed_for_price_antecedents": 0,
+      "n_price_rules_retained_and_exported": 14,
+      "n_nonprice_rules_retained_and_exported": 34,
+      "n_frequent_itemsets_exported": 290
+    },
+    {
+      "scope": "global_brand_excluded",
+      "min_support": 0.03,
+      "min_confidence": 0.5,
+      "max_len": 4,
+      "runtime_seconds": 9.084,
+      "n_transactions": 975463,
+      "n_unique_items": 56,
+      "n_frequent_itemsets": 632,
+      "n_raw_rules": 535,
+      "n_price_rules_retained": 46,
+      "n_nonprice_rules_retained": 75,
+      "n_price_rules_before_filtering": 46,
+      "n_price_rules_removed_for_price_antecedents": 0,
+      "n_price_rules_retained_and_exported": 46,
+      "n_nonprice_rules_retained_and_exported": 75,
+      "n_frequent_itemsets_exported": 632
+    },
+    {
+      "scope": "global_brand_excluded",
+      "min_support": 0.02,
+      "min_confidence": 0.5,
+      "max_len": 4,
+      "runtime_seconds": 9.793,
+      "n_transactions": 975463,
+      "n_unique_items": 56,
+      "n_frequent_itemsets": 1165,
+      "n_raw_rules": 1085,
+      "n_price_rules_retained": 101,
+      "n_nonprice_rules_retained": 164,
+      "n_price_rules_before_filtering": 101,
+      "n_price_rules_removed_for_price_antecedents": 0,
+      "n_price_rules_retained_and_exported": 101,
+      "n_nonprice_rules_retained_and_exported": 164,
+      "n_frequent_itemsets_exported": 1165
+    }
+  ],
+  "outputs": [
+    "metrics/per_support_metrics.json",
+    "tables/support_sensitivity_comparison.csv",
+    "tables/support_0.05_frequent_itemsets.csv",
+    "tables/support_0.05_price_rules.csv",
+    "tables/support_0.05_nonprice_rules.csv",
+    "tables/support_0.03_frequent_itemsets.csv",
+    "tables/support_0.03_price_rules.csv",
+    "tables/support_0.03_nonprice_rules.csv",
+    "tables/support_0.02_frequent_itemsets.csv",
+    "tables/support_0.02_price_rules.csv",
+    "tables/support_0.02_nonprice_rules.csv"
+  ],
+  "source_sha256": {
+    "src/association_rules/run_module2_sensitivity.py": "9723e4ce499b8b6735e6db4eb2d88fe124e664aa3c4e83e2bccb0a7440141076",
+    "src/association_rules/run_module2_development.py": "9fe925eedeaa7edb1232f7d653d81b1ec23deba0401cead7fdec72d2177c256d",
+    "src/association_rules/mine_rules.py": "1066e64c5fdfa6040e2ece91ca1b1bbb3139b45fe5544ecbf149cc95ce312e5f",
+    "src/association_rules/prepare_transactions.py": "cea6b2cb60804f2ee9db42f35528e15275a49dfc53aa5166ffee7e8d2a3c3d52"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "artifact_load": "passed",
+  "representative_valid_inputs": [
+    {
+      "candidate_id": "ah_ah313332",
+      "score": 0.3198658125302768
+    },
+    {
+      "candidate_id": "ah_ah318856",
+      "score": 0.3154750156753841
+    },
+    {
+      "candidate_id": "ah_ah320064",
+      "score": 0.3166960220744033
+    }
+  ],
+  "missing_optional_features": {
+    "passed": true,
+    "score": 0.3314409868316827
+  },
+  "unseen_categories": {
+    "passed": true,
+    "score": 0.3237771757632645
+  },
+  "price_currency_invariance": {
+    "passed": true
+  },
+  "invalid_input_checks": [
+    {
+      "case": "malformed_mileage",
+      "rejected": true,
+      "exception": "ValueError"
+    },
+    {
+      "case": "missing_make",
+      "rejected": true,
+      "exception": "ValueError"
+    },
+    {
+      "case": "negative_mileage",
+      "rejected": true,
+      "exception": "ValueError"
+    }
+  ],
+  "feature_schema_count": 889,
+  "score_only_output": true,
+  "thresholds_or_flags_applied": false
+}

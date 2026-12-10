@@ -25,6 +25,7 @@ import pandas as pd
 import scipy
 import sklearn
 from sklearn.ensemble import IsolationForest
+from scipy.stats import spearmanr
 
 from src.evaluation.module1_stage2b_runner import load_frozen_development
 from src.evaluation.module8_dev_isolation_forest import (
@@ -76,7 +77,8 @@ def _safe(value: Any) -> Any:
 
 
 def build_artifact(root: str | Path = PROJECT_ROOT, artifact_path: str | Path | None = None,
-                   output_dir: str | Path | None = None) -> tuple[Path, Path]:
+                   output_dir: str | Path | None = None, *,
+                   allow_score_differences: bool = False) -> tuple[Path, Path]:
     root = Path(root).resolve()
     experiment_dir = root / "reports" / "experiments" / EXPERIMENT_ID
     experiment_metadata = json.loads((experiment_dir / "run_metadata.json").read_text(encoding="utf-8"))
@@ -139,12 +141,14 @@ def build_artifact(root: str | Path = PROJECT_ROOT, artifact_path: str | Path | 
         "max_absolute_difference": float(differences.max(initial=0.0)),
         "mean_absolute_difference": float(differences.mean()) if len(differences) else 0.0,
         "exact_match_count": int(np.equal(candidate_scores, expected_scores).sum()),
+        "spearman_rank_correlation": float(spearmanr(candidate_scores, expected_scores).statistic),
         "rtol": 1e-12,
         "atol": 1e-12,
         "passed": bool(np.allclose(candidate_scores, expected_scores, rtol=1e-12, atol=1e-12)),
+        "score_differences_allowed_for_runtime_compatibility": bool(allow_score_differences),
         "score_semantics": "negative Isolation Forest score_samples; larger means more unusual; not probabilities",
     }
-    if not parity["passed"]:
+    if not parity["passed"] and not allow_score_differences:
         raise AssertionError(f"Configuration A candidate-score parity failed: {parity}")
 
     artifact = {
@@ -203,6 +207,56 @@ def build_artifact(root: str | Path = PROJECT_ROOT, artifact_path: str | Path | 
     # the saved artifact, then record whole-fold parity evidence.
     from src.evaluation.module8_inference_artifact import load_artifact
     loaded = load_artifact(artifact_path)
+    valid_rows = candidates.head(3)
+    valid_scores = [score_configuration_a(loaded, row.to_dict()) for _, row in valid_rows.iterrows()]
+    if not np.isfinite(valid_scores).all():
+        raise AssertionError("representative valid vehicle inputs did not return finite scores")
+    base_vehicle = candidates.iloc[0].to_dict()
+    optional_missing_vehicle = dict(base_vehicle)
+    for column in ("mileage_km", "power_hp", "fuel", "transmission", "body_type", "seller_country"):
+        optional_missing_vehicle[column] = None
+    optional_missing_score = score_configuration_a(loaded, optional_missing_vehicle)
+    unseen_vehicle = dict(base_vehicle)
+    unseen_vehicle.update({
+        "make": "M8 Unseen Make", "model": "M8 Unseen Model", "fuel": "M8 Unseen Fuel",
+        "transmission": "M8 Unseen Transmission", "body_type": "M8 Unseen Body", "seller_country": "ZZ",
+    })
+    unseen_category_score = score_configuration_a(loaded, unseen_vehicle)
+    price_currency_vehicle = dict(base_vehicle)
+    price_currency_vehicle.update({"price_eur": 1e12, "asking_price": -1, "currency": "XYZ", "currency_code": "XXX"})
+    price_currency_invariant = score_configuration_a(loaded, price_currency_vehicle) == score_configuration_a(loaded, base_vehicle)
+    if not price_currency_invariant:
+        raise AssertionError("advertised price or currency changed the Configuration A score")
+    invalid_input_checks = []
+    for name, vehicle in (
+        ("malformed_mileage", {"make": "Toyota", "model": "Corolla", "mileage_km": "bad"}),
+        ("missing_make", {"model": "Corolla"}),
+        ("negative_mileage", {"make": "Toyota", "model": "Corolla", "mileage_km": -1}),
+    ):
+        try:
+            score_configuration_a(loaded, vehicle)
+        except (TypeError, ValueError) as exc:
+            invalid_input_checks.append({"case": name, "rejected": True, "exception": type(exc).__name__})
+        else:
+            invalid_input_checks.append({"case": name, "rejected": False, "exception": None})
+    if not all(item["rejected"] for item in invalid_input_checks):
+        raise AssertionError(f"invalid Configuration A inputs were accepted: {invalid_input_checks}")
+
+    packaged_matrix = loaded["feature_encoder"].transform(candidates, price_aware=False)
+    packaged_scores = -loaded["isolation_forest"].score_samples(packaged_matrix)
+    del packaged_matrix
+    packaged_differences = np.abs(packaged_scores - expected_scores)
+    packaged_parity = {
+        **parity,
+        "max_absolute_difference": float(packaged_differences.max(initial=0.0)),
+        "mean_absolute_difference": float(packaged_differences.mean()) if len(packaged_differences) else 0.0,
+        "exact_match_count": int(np.equal(packaged_scores, expected_scores).sum()),
+        "spearman_rank_correlation": float(spearmanr(packaged_scores, expected_scores).statistic),
+        "passed": bool(np.allclose(packaged_scores, expected_scores, rtol=1e-12, atol=1e-12)),
+        "validation_method": "full candidate fold scored after artifact serialization and reload",
+    }
+    if not packaged_parity["passed"] and not allow_score_differences:
+        raise AssertionError(f"serialized Configuration A candidate-score parity failed: {packaged_parity}")
     smoke_score = score_configuration_a(loaded, candidates.iloc[0].to_dict())
     if not np.isfinite(smoke_score):
         raise AssertionError("deserialized artifact did not produce a finite smoke-test score")
@@ -211,19 +265,33 @@ def build_artifact(root: str | Path = PROJECT_ROOT, artifact_path: str | Path | 
     sample_expected = saved_results.specification_only_anomaly_score.iloc[:len(sample_rows)].to_numpy(dtype=float)
     sample_differences = np.abs(sample_scores - sample_expected)
     sample_parity = bool(np.allclose(sample_scores, sample_expected, rtol=1e-12, atol=1e-12))
-    if not sample_parity:
+    if not sample_parity and not allow_score_differences:
         raise AssertionError("public packaged inference path failed candidate score parity")
     sample = sample_rows.reindex(columns=RAW_FEATURES).copy()
     sample["expected_experiment_score"] = sample_expected
     sample.to_csv(output_dir / "candidate_score_parity_sample.csv", index=False)
+    parity = packaged_parity
     parity.update({"artifact_smoke_test_score": smoke_score,
                    "public_inference_sample_rows": int(len(sample_rows)),
                    "public_inference_sample_max_absolute_difference": float(sample_differences.max(initial=0.0)),
                    "public_inference_sample_mean_absolute_difference": float(sample_differences.mean()) if len(sample_differences) else 0.0,
+                   "public_inference_sample_allclose": sample_parity,
                    "artifact_sha256": _sha256(artifact_path),
                    "artifact_path": str(artifact_path.resolve()),
                    "output_directory": str(output_dir.resolve())})
     (output_dir / "candidate_score_parity.json").write_text(json.dumps(parity, indent=2, default=_safe), encoding="utf-8")
+    (output_dir / "runtime_input_validation.json").write_text(json.dumps({
+        "artifact_load": "passed",
+        "representative_valid_inputs": [{"candidate_id": str(row.id), "score": float(score)}
+                                         for (_, row), score in zip(valid_rows.iterrows(), valid_scores)],
+        "missing_optional_features": {"passed": bool(np.isfinite(optional_missing_score)), "score": float(optional_missing_score)},
+        "unseen_categories": {"passed": bool(np.isfinite(unseen_category_score)), "score": float(unseen_category_score)},
+        "price_currency_invariance": {"passed": bool(price_currency_invariant)},
+        "invalid_input_checks": invalid_input_checks,
+        "feature_schema_count": len(loaded["ordered_feature_schema"]),
+        "score_only_output": True,
+        "thresholds_or_flags_applied": False,
+    }, indent=2, default=_safe), encoding="utf-8")
     (output_dir / "artifact_metadata.json").write_text(json.dumps({
         key: value for key, value in artifact.items() if key not in {"feature_encoder", "isolation_forest"}
     } | {"ordered_feature_schema_count": len(artifact["ordered_feature_schema"]),
@@ -236,8 +304,13 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=PROJECT_ROOT)
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--allow-score-differences", action="store_true",
+                        help="save an environment-compatible artifact and report measured score differences instead of requiring exact parity")
     args = parser.parse_args()
-    artifact_path, output_dir = build_artifact(args.root, args.artifact, args.output_dir)
+    artifact_path, output_dir = build_artifact(
+        args.root, args.artifact, args.output_dir,
+        allow_score_differences=args.allow_score_differences,
+    )
     print(json.dumps({"artifact_path": str(artifact_path), "output_directory": str(output_dir)}, indent=2))
 
 

@@ -1,0 +1,7 @@
+configuration,contamination,training_rows,candidate_rows,training_score_threshold,candidate_flagged_count,candidate_flagged_rate,threshold_calibrated_on
+specification_only,0.005,476671,238336,0.3446650135012209,1221,0.005123019602577873,training scores only
+specification_only,0.01,476671,238336,0.34275649808602376,2441,0.010241843447905479,training scores only
+specification_only,0.02,476671,238336,0.34041456726918046,5089,0.021352208646616543,training scores only
+price_aware,0.005,476671,238336,0.33854377417278037,1296,0.005437701396348013,training scores only
+price_aware,0.01,476671,238336,0.3361132101408924,2543,0.010669810687432868,training scores only
+price_aware,0.02,476671,238336,0.33373953050803207,5069,0.02126829350161117,training scores only

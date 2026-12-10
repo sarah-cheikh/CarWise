@@ -1,0 +1,28 @@
+{
+  "command": ".venv\\Scripts\\python.exe scripts\\run_module8_dev_experiment.py",
+  "execution_wrapper": "$env:UV_CACHE_DIR = Join-Path $env:TEMP 'carwise-uv-cache'; $env:PYTHONUNBUFFERED = '1'; $logPath = Join-Path (Get-Location) 'reports\\experiments\\module8-execution-console-20261210.log'; & .venv\\Scripts\\python.exe scripts\\run_module8_dev_experiment.py 2>&1 | Tee-Object -FilePath $logPath; $runExit = $LASTEXITCODE",
+  "working_directory": "C:\\Users\\Sarah\\Desktop\\CarWise",
+  "status": "completed",
+  "exit_code": 0,
+  "started_at_utc": "2026-12-10T11:01:52.446226+00:00",
+  "finished_at_utc": "2026-12-10T11:03:24.402049+00:00",
+  "runtime_seconds": 91.956,
+  "output_directory": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-dev-isolation-forest-20261210T110152Z",
+  "console_log": "C:\\Users\\Sarah\\Desktop\\CarWise\\reports\\experiments\\module8-dev-isolation-forest-20261210T110152Z\\execution_console.log",
+  "environment": {
+    "python": "3.15.2 (main, Nov 11 2026, 00:22:41) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1"
+  },
+  "source_sha256_at_execution": "150116e337a9468f811c6ff4d71948587fa6f48b5bd57c425591991a2a10cf24",
+  "current_runner_sha256_after_postrun_artifact_metadata_fixes": "d5ca513705c8cda3ff6e82360adae89c42b73d8c25b8fb66615cf114d61deb1c",
+  "postrun_artifact_updates": [
+    "Added per-fold and role population/group counts plus explicit passed group separation checks to run metadata.",
+    "Removed an internal representative-case sorting column and joined the two anomaly scores and 2% flags to those five rows.",
+    "Added score distribution and investigation outcome summaries to the Markdown report. The anomaly scores, model fits, flags, sensitivity CSV, and M3 investigation rows were not changed."
+  ]
+}

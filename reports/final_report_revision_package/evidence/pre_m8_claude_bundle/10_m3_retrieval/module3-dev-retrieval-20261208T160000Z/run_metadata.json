@@ -1,0 +1,53 @@
+{
+  "run_id": "module3-dev-retrieval-20261208T160000Z",
+  "status": "completed",
+  "started_at_utc": "2026-12-08T15:43:23.642939+00:00",
+  "scope": "frozen Stage 2A v2 development only; no historical calibration/test or sensitivity-test groups",
+  "relevance_labels": "none; all returned-feature metrics are diagnostic, not supervised quality measures",
+  "config": {
+    "outer_fold": 0,
+    "k": 20,
+    "query_seed": 20261208,
+    "query_selection": "30 per each of top 10 makes plus up to 200 from remaining makes",
+    "methods": {
+      "current_domain": {
+        "strategy": "domain",
+        "min_feature_coverage": null
+      },
+      "uniform_weight": {
+        "strategy": "uniform",
+        "min_feature_coverage": null
+      },
+      "domain_min_6_features": {
+        "strategy": "domain",
+        "min_feature_coverage": 6
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "memory": {
+      "available_gb": 18.65,
+      "rss_gb": 0.156
+    }
+  },
+  "finished_at_utc": "2026-12-08T15:44:28.034450+00:00",
+  "runtime_seconds": 64.391,
+  "dataset_sha256": "fac022d61b508c01967ae4661c7030516ea9f05e560eccce1329166f672e5e3f",
+  "manifest_sha256": "8103f15c7ab0c4dd1be672389cb441b1191e5d0a226b6f68b3cb2dc7d3efff25",
+  "split_manifest_sha256": "5b1874e7dfbe20b021dbe991ff71b23312b4e0304b4be6e061c96dc57eb0c544",
+  "fold_assignment_sha256": "42c95b558dd0a0a5dd8b9808c607efb382ebb4747ae0c22eb71cf444ef5df2df",
+  "fold_assignment_source": "frozen v2 runner reconstruction",
+  "available_memory_end": {
+    "available_gb": 17.131,
+    "rss_gb": 1.661
+  },
+  "source_sha256": {
+    "src/similarity/finder.py": "a58a25084414af9ba21fce5efed8777f2157a5fc8dad8876199507970240f1d5",
+    "src/evaluation/module3_dev_retrieval_diagnostics.py": "9cc12e38cf9aaa44c4abd28145d1e2635966e93456a327a33a900f22de4a6c73"
+  }
+}
